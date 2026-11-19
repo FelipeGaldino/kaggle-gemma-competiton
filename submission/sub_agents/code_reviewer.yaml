@@ -1,0 +1,7 @@
+name: code_reviewer_agent
+description: Read-only reviewer that checks a patch against the problem statement before submission. Returns a short PASS/FAIL verdict with concrete problems (file, line, one-line fix). Use it only when you already edited and have budget left, or when an approach has failed twice.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/reviewer.md
+tools:
+  - read_file
+generate_content_config: !include ../configs/sampling.yaml

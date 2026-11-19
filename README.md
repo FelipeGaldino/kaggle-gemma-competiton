@@ -64,6 +64,50 @@ harness/             pacotes oficiais do scorer (swegemma, adk-submission, adk-e
 - Skills ADK exigem nomes em kebab-case; sintaxe `{var?}` de template não é
   suportada pelo ADK 1.36.1 do scorer.
 
+## Loop de iteração (RSI) — inspirado no 1º lugar do ARC-AGI-3
+
+O campeão do ARC-AGI-3 venceu com harness + iteração, não só com o modelo:
+`Rodar → coletar traces → analisar falhas → propor mudança → revisão → A/B → aceitar/reverter`.
+Aqui o loop é:
+
+```bash
+# 1. roda o agente num subconjunto de tarefas públicas
+./experimentos/ab_test.sh <submissao_A> <submissao_B> <modelo_ollama> <task_id...>
+
+# 2. lê a taxonomia de falhas dos traces
+./.venv/bin/python src/analisar_traces.py artefatos/ab/A_<task>
+
+# 3. muda o prompt / sub-agentes e repete
+```
+
+O `analisar_traces.py` mede: chamadas por ferramenta, chamadas **redundantes**,
+em que chamada houve a 1ª edição, se chamou `submit_patch`, se perguntou ao
+usuário (anti-padrão: não há humano) e quantas vezes delegou ao analisador.
+
+Proxy local: Qwen 2.5:7b via Ollama (tool calling funciona e é rápido o
+suficiente). A qualidade não é a do Gemma 4 31B — serve para testar a
+**mecânica** e a obediência ao prompt, não a nota final.
+
+| Campeão ARC | Equivalente aqui |
+|---|---|
+| Reviewer system (agente read-only quando travado) | `sub_agents/code_reviewer.yaml` (chamado só após editar ou após 2 falhas) |
+| RSI com A/B | `experimentos/ab_test.sh` + `src/analisar_traces.py` |
+| RL para casos difíceis | LoRA com GRPO/SFT nas tarefas públicas (fase 3) |
+| Compressão/infra/speculative decoding | ❌ proibido: modelo e vLLM são fixos pelo Kaggle |
+
+## Fase 3: LoRA (aperfeiçoar o modelo)
+
+A competição aceita adapters PEFT (`adapters/<nome>/adapter_config.json` +
+`adapter_model.safetensors`, rank ≤ 128, zip < 3 GiB). O equivalente permitido
+ao que o campeão fez com o modelo:
+
+1. **SFT/destilação**: gerar trajetórias boas nas 129 tarefas públicas (com o
+   próprio Gemma 4 31B + verificação pelos testes) e treinar um LoRA nelas.
+2. **RL (GRPO)**: usar os testes públicos como recompensa verificável
+   (passa/não passa) para treinar raciocínio nos casos difíceis.
+3. Treino no Kaggle (GPU grátis), validação local com o harness, envio do
+   adapter junto com a submissão.
+
 ## Próximos passos
 
 1. Enviar o `submission.zip` e medir a nota real.
