@@ -1,0 +1,14 @@
+{
+  "id": "felipegaldinofolk/lora-treino-gemma-agent",
+  "title": "LoRA treino Gemma agent",
+  "code_file": "lora_treino.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "competition_sources": ["gemma-4-developer-agent"],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": ["google/gemma-4/transformers/gemma-4-12b-it/1"]
+}
