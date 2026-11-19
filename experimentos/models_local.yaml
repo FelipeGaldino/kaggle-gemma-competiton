@@ -1,5 +1,5 @@
 models:
   gemma-4-31b-it-qat-w4a16-ct:
-    path: openai/qwen2.5:3b
+    path: openai/qwen7b-32k:latest
     api_base: http://localhost:11434/v1
     api_key: ollama
