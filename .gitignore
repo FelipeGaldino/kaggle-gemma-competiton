@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# dados da competicao (pesados, ficam fora do git)
+dados/
+artefatos/
+
+# harness oficial (codigo de terceiros, extraido do wheelhouse da competicao)
+harness/
+

@@ -1,0 +1,10 @@
+name: code_analyzer_agent
+description: Read-only investigator that locates exact files, symbols and line ranges involved in a reported issue, using the repository's precomputed code graph. Returns a compact report so the coder agent does not need to explore.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/analyzer.md
+tools:
+  - read_file
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+generate_content_config: !include ../configs/sampling.yaml
