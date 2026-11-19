@@ -1,6 +1,8 @@
-# Parametros de geracao do Gemma 4 (vLLM nas 4x L4, max_model_len 32768).
-temperature: 0.4
+# Parametros de geracao recomendados pelo model card oficial do Gemma 4
+# (temperature=1.0, top_p=0.95, top_k=64). vLLM nas 4x L4, max_model_len 32768.
+temperature: 1.0
 top_p: 0.95
+top_k: 64
 max_output_tokens: 16384
 thinking_config:
   thinking_budget: 4096

@@ -10,5 +10,5 @@
   "competition_sources": ["gemma-4-developer-agent"],
   "dataset_sources": [],
   "kernel_sources": [],
-  "model_sources": ["google/gemma-4/transformers/gemma-4-12b-it/1"]
+  "model_sources": ["google/gemma-4/transformers/gemma-4-12b/2"]
 }
