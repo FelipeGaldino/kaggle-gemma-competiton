@@ -41,7 +41,9 @@ sys.path.insert(0, str(ROOT / "experimentos"))
 from opencode_teste import (  # noqa: E402
     MODELO_OPENCODE,
     PROMPT_PLANTILA,
+    diff_sem_testes,
     escrever_config_opencode,
+    executar_com_loop,
     extrair_snapshot,
 )
 from verificar_patch import verificar as verificar_swe  # noqa: E402
@@ -51,13 +53,6 @@ LOOP = ROOT / "artefatos" / "loop"
 LOOP_RAW = ROOT / "artefatos" / "loop_raw"
 
 VERIF_LOCK = threading.Lock()  # evita corrida na criacao do venv por repo
-
-# binario do opencode: persistente no volume (sobrevive a restart do pod)
-OP_BIN = "/root/.opencode/bin/opencode"
-if not Path(OP_BIN).exists():
-    OP_BIN = "/workspace/.opencode/bin/opencode"
-if not Path(OP_BIN).exists():
-    OP_BIN = "opencode"
 
 
 # -------------------------------------------------------------------------- #
@@ -72,21 +67,10 @@ def carregar_tarefas(pedidas: list[str]) -> list[dict]:
     return tarefas
 
 
-def diff_sem_testes(workspace: Path) -> str:
-    """git diff so de codigo-fonte (sem tests/, sem test_*.py, sem symlink espurio)."""
-    subprocess.run(["git", "checkout", "--", "tests/certs"], cwd=workspace,
-                   capture_output=True)  # restaura symlink mexido na extracao
-    r = subprocess.run(
-        ["git", "diff", "--", ".", ":(exclude)tests", ":(exclude)test",
-         ":(exclude)**/test_*.py", ":(exclude)**/*_test.py"],
-        cwd=workspace, capture_output=True, text=True)
-    return r.stdout
-
-
 # -------------------------------------------------------------------------- #
 def rodar_agente(tarefa: dict, i: int, porta: int, minutos: float,
-                 local: bool, base_url: str | None) -> dict:
-    """Um agente OpenCode resolvendo a tarefa em um workspace proprio."""
+                 local: bool, base_url: str | None, max_rodadas: int = 3) -> dict:
+    """Um agente OpenCode resolvendo a tarefa em um workspace proprio com loop de reparo."""
     task_id = tarefa["instance_id"]
     pasta = LOOP_RAW / task_id / f"agente_{i}"
     if (pasta / "resultado.json").exists() and not FORCAR:
@@ -101,32 +85,19 @@ def rodar_agente(tarefa: dict, i: int, porta: int, minutos: float,
     prompt = PROMPT_PLANTILA.format(
         problema=tarefa["problem_statement"].strip(),
         hints=(tarefa.get("hints_text") or "").strip() or "(no hints)",
-    ).replace("'", "'\\''")
+    )
 
-    sessao_arq = pasta / "session.jsonl"
-    cmd = ["bash", "-c",
-           f"{OP_BIN} run --format json --model {MODELO_OPENCODE} --auto "
-           f"--title 'swe-{task_id}-a{i}' '{prompt}'"]
-    inicio = time.time()
-    stdout = ""
-    erro = None
-    try:
-        r = subprocess.run(cmd, cwd=workspace, capture_output=True, text=True,
-                           timeout=minutos * 60)
-        stdout = r.stdout or ""
-        sessao_arq.write_text(stdout)
-        if r.returncode != 0:
-            erro = (r.stderr or "")[-500:]
-    except subprocess.TimeoutExpired as e:
-        out = e.stdout
-        if isinstance(out, bytes):
-            out = out.decode(errors="replace")
-        stdout = out or ""
-        sessao_arq.write_text(stdout)
-        erro = "TIMEOUT do opencode"
-    duracao = time.time() - inicio
-
-    patch = diff_sem_testes(workspace)
+    exec_res = executar_com_loop(
+        workspace=workspace,
+        pasta=pasta,
+        prompt_inicial=prompt,
+        titulo=f"swe-{task_id}-a{i}",
+        minutos=minutos,
+        modelo=MODELO_OPENCODE,
+        max_rodadas=max_rodadas,
+    )
+    patch = exec_res["patch"]
+    duracao = exec_res["duracao_s"]
     (pasta / "patch.diff").write_text(patch)
 
     # veredito robusto (baseline vs patch)
@@ -141,18 +112,20 @@ def rodar_agente(tarefa: dict, i: int, porta: int, minutos: float,
         "task": task_id,
         "agente": i,
         "repo": tarefa["repo"],
-        "duracao_s": round(duracao, 1),
+        "duracao_s": duracao,
+        "rodadas": exec_res["rodadas"],
         "patch_bytes": len(patch.encode()),
         "pytest_ok": bool(verif.get("resolved")),
         "fail_to_pass": verif.get("fail_to_pass", []),
         "regressoes": verif.get("regressoes", []),
         "verificacao_erro": verif.get("erro"),
-        "opencode_erro": erro,
+        "opencode_erro": exec_res["erro"],
     }
     (pasta / "resultado.json").write_text(
         json.dumps(resultado, indent=2, ensure_ascii=False))
     marca = "✓ PASSOU" if resultado["pytest_ok"] else "✗"
-    print(f"    [a{i}] {marca} | patch={resultado['patch_bytes']}B | {duracao:.0f}s")
+    print(f"    [a{i}] {marca} | rodadas={resultado['rodadas']} | "
+          f"patch={resultado['patch_bytes']}B | {duracao:.0f}s")
     return resultado
 
 
@@ -185,10 +158,11 @@ def main() -> None:
     parser.add_argument("--agentes", type=int, default=3, help="agentes em paralelo por tarefa")
     parser.add_argument("--minutos", type=float, default=15, help="tempo maximo por agente")
     parser.add_argument("--porta", type=int, default=8139, help="porta do proxy")
-    parser.add_argument("--destino", choices=["studio", "openrouter"], default="studio")
+    parser.add_argument("--destino", choices=["studio", "openrouter"], default="openrouter")
     parser.add_argument("--modelo", default=None, help="provider/modelo para o opencode")
     parser.add_argument("--local", action="store_true", help="usa Ollama local")
     parser.add_argument("--base-url", default=None, help="endpoint OpenAI-compativel (vLLM)")
+    parser.add_argument("--rodadas", type=int, default=3, help="max rodadas de reparo por agente")
     parser.add_argument("--refazer", action="store_true", help="refaz tarefas ja resolvidas")
     args = parser.parse_args()
     FORCAR = args.refazer
@@ -231,7 +205,7 @@ def main() -> None:
             inicio_task = time.time()
             with ThreadPoolExecutor(max_workers=args.agentes) as pool:
                 futs = [pool.submit(rodar_agente, t, i, args.porta, args.minutos,
-                                    args.local, args.base_url)
+                                    args.local, args.base_url, args.rodadas)
                         for i in range(args.agentes)]
                 resultados = [f.result() for f in as_completed(futs)]
             melhor = consolidar(task_id, resultados)

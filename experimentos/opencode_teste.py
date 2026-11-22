@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -38,13 +39,15 @@ PY = str(ROOT / ".venv" / "bin" / "python")
 
 MODELO_OPENCODE = "studio/gemma31b"  # o proxy reescreve para google/gemma-4-31b-it
 
-OP_BIN = "/root/.opencode/bin/opencode"
+OP_BIN = str(ROOT / "bin" / "opencode-swe")
+if not Path(OP_BIN).exists():
+    OP_BIN = "/root/.opencode/bin/opencode"
 if not Path(OP_BIN).exists():
     OP_BIN = "/workspace/.opencode/bin/opencode"
 if not Path(OP_BIN).exists():
     OP_BIN = "opencode"
 
-PROMPT_PLANTILA = """You are an autonomous software engineer fixing a real GitHub issue in the Python repository located at the CURRENT DIRECTORY (your working directory). Work directly here.
+PROMPT_PLANTILA = """You are an autonomous software engineer fixing a real GitHub issue in the Python repository located at the CURRENT DIRECTORY (your working directory). Work directly here; there is no human to answer questions.
 
 ## Problem statement
 {problema}
@@ -52,11 +55,14 @@ PROMPT_PLANTILA = """You are an autonomous software engineer fixing a real GitHu
 ## Hints
 {hints}
 
-## Rules
-- Fix the issue by editing implementation source files. NEVER modify test files (tests/ or test_*.py).
-- Keep the change minimal and focused, matching the repository's style.
-- Do not create scratch files in the repo; use /tmp if you need to test something.
-- When done, briefly summarize the root cause and the fix (2-3 lines).
+## Workflow & Hard Rules
+1. **Locate**: use `grep` / `glob` or `git grep -n -F` via `shell` to pinpoint the implementation file and symbol.
+2. **Read**: read the target function/class and any relevant existing unit test (read-only) to confirm contracts and edge cases.
+3. **Edit minimally**: apply a surgical fix to library implementation source files using `edit`.
+   - NEVER modify, add, or delete test files (`tests/`, `test/`, `test_*.py`, `*_test.py`) or runner configs (`conftest.py`, `pytest.ini`, `tox.ini`).
+   - Do not create scratch files in the repository; put reproductions in `/tmp/repro.py` via `shell`.
+4. **Verify**: run `python3 -m py_compile <changed_files>` AND one targeted test (`timeout 90 python3 -m pytest <test_file> -k <keyword> -x -q`) when available.
+5. **Diff check**: run `git diff --stat` and `git diff` to ensure every requirement in the issue is satisfied cleanly, then summarize root cause + fix in 3 lines.
 """
 
 
@@ -216,9 +222,128 @@ def verificar(workspace: Path, test_patch: str, nomes_testes: list[str]) -> dict
     return res
 
 
+def diff_sem_testes(workspace: Path) -> str:
+    """git diff apenas de codigo-fonte de implementacao (limpa symlinks/testes/configs)."""
+    subprocess.run(["git", "checkout", "--", "tests/certs"], cwd=workspace,
+                   capture_output=True)
+    r = subprocess.run(
+        ["git", "diff", "--", ".",
+         ":(exclude)tests", ":(exclude)test", ":(exclude)testing",
+         ":(exclude)**/test_*.py", ":(exclude)**/*_test.py",
+         ":(exclude)opencode.json", ":(exclude)**/conftest.py"],
+        cwd=workspace, capture_output=True, text=True)
+    return r.stdout
+
+
+def checar_sintaxe_patch(workspace: Path, patch: str) -> str | None:
+    """Roda py_compile nos arquivos .py alterados; devolve None se ok ou o erro."""
+    py_files = [
+        f for f in arquivos_do_patch(patch)
+        if f.endswith(".py") and (workspace / f).exists()
+    ]
+    if not py_files:
+        return None
+    r = subprocess.run([sys.executable, "-m", "py_compile", *py_files],
+                       cwd=workspace, capture_output=True, text=True, timeout=30)
+    if r.returncode == 0:
+        return None
+    return (r.stderr or r.stdout or "SyntaxError")[-800:].strip()
+
+
+def executar_com_loop(workspace: Path, pasta: Path, prompt_inicial: str,
+                      titulo: str, minutos: float, modelo: str,
+                      max_rodadas: int = 3) -> dict:
+    """Executa o OpenCode em loop fechado de verificacao/reparo (sem usar test_patch).
+
+    Continua a MESMA sessao (--continue no OPENCODE_SWE_HOME isolado da pasta) se:
+      1. terminar sem alterar arquivos de implementacao (patch vazio), ou
+      2. deixar erro de sintaxe/indentacao em algum .py alterado (py_compile).
+    """
+    sessao_arq = pasta / "session.jsonl"
+    sessao_arq.write_text("")
+    op_home = pasta / ".opencode_home"
+    op_home.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env["OPENCODE_SWE_HOME"] = str(op_home)
+    env["OPENCODE_SWE_GUARD"] = "1"
+
+    inicio = time.time()
+    prazo = inicio + minutos * 60
+    prompt_atual = prompt_inicial
+    erro_final = None
+    saida_final = ""
+    rodadas = 0
+    patch = ""
+
+    for rodada in range(1, max_rodadas + 1):
+        restante = prazo - time.time()
+        if restante < 25:
+            break
+        rodadas = rodada
+        cmd = [OP_BIN, "run", "--format", "json", "--model", modelo, "--auto"]
+        if rodada == 1:
+            cmd += ["--title", titulo, prompt_atual]
+        else:
+            cmd += ["--continue", prompt_atual]
+
+        try:
+            r = subprocess.run(cmd, cwd=workspace, env=env,
+                               capture_output=True, text=True, timeout=restante)
+            chunk = r.stdout or ""
+            with sessao_arq.open("a") as f:
+                f.write(chunk)
+                if chunk and not chunk.endswith("\n"):
+                    f.write("\n")
+            saida_final = chunk[-2000:]
+            if r.returncode != 0:
+                erro_final = (r.stderr or "")[-500:] or f"returncode={r.returncode}"
+        except subprocess.TimeoutExpired as e:
+            out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+            with sessao_arq.open("a") as f:
+                f.write(out)
+                if out and not out.endswith("\n"):
+                    f.write("\n")
+            saida_final = out[-1000:]
+            erro_final = "TIMEOUT do opencode"
+            break
+
+        patch = diff_sem_testes(workspace)
+        if not patch.strip():
+            prompt_atual = (
+                "No library implementation source files have been modified yet (`git diff` on "
+                "source files is empty). Do NOT stop at exploration: apply your minimal fix to "
+                "the implementation source file now using `edit`, run `python3 -m py_compile` "
+                "on the changed file, and summarize the fix."
+            )
+            continue
+
+        erro_sintaxe = checar_sintaxe_patch(workspace, patch)
+        if erro_sintaxe:
+            prompt_atual = (
+                "Your edit introduced a Python syntax or indentation error:\n"
+                f"```\n{erro_sintaxe}\n```\n"
+                "Fix the syntax/indentation in that file now using `edit`, verify with "
+                "`python3 -m py_compile`, and summarize."
+            )
+            continue
+
+        # patch nao vazio e sem erro de sintaxe -> pronto
+        erro_final = None
+        break
+
+    patch = diff_sem_testes(workspace)
+    return {
+        "patch": patch,
+        "duracao_s": round(time.time() - inicio, 1),
+        "rodadas": rodadas,
+        "erro": erro_final,
+        "saida_final": saida_final,
+    }
+
+
 def rodar_tarefa(tarefa: dict, porta: int, minutos: float, local: bool = False,
-                 base_url: str | None = None) -> dict:
-    """Fluxo completo para uma tarefa: extrair, rodar opencode, diff, verificar."""
+                 base_url: str | None = None, max_rodadas: int = 3) -> dict:
+    """Fluxo completo para uma tarefa: extrair, rodar opencode com loop, diff, verificar."""
     task_id = tarefa["instance_id"]
     pasta = BASE / task_id
     pasta.mkdir(parents=True, exist_ok=True)
@@ -232,35 +357,22 @@ def rodar_tarefa(tarefa: dict, porta: int, minutos: float, local: bool = False,
         hints=(tarefa.get("hints_text") or "").strip() or "(no hints)",
     )
 
-    inicio = time.time()
-    prompt = prompt.replace("'", "'\\''")
-    sessao_arq = pasta / "session.jsonl"
-    cmd = ["bash", "-c",
-           f"{OP_BIN} run --format json --model {MODELO_OPENCODE} --auto --title 'swe-{task_id}' '{prompt}'"]
-    print(f"    rodando opencode (ate {minutos:.0f} min)...")
-    stdout_completo = ""
-    try:
-        r = subprocess.run(cmd, cwd=workspace, capture_output=True, text=True,
-                           timeout=minutos * 60)
-        stdout_completo = r.stdout or ""
-        sessao_arq.write_text(stdout_completo)
-        saida = r.stdout[-2000:]
-        erro = r.stderr[-500:] if r.returncode != 0 else ""
-    except subprocess.TimeoutExpired as e:
-        out = e.stdout
-        if isinstance(out, bytes):
-            out = out.decode(errors="replace")
-        stdout_completo = out or ""
-        sessao_arq.write_text(stdout_completo)
-        saida = stdout_completo[-1000:]
-        erro = "TIMEOUT do opencode"
-    duracao = time.time() - inicio
-
-    # patch = git diff (testes nunca devem aparecer; se aparecer, marca)
-    rdiff = subprocess.run(["git", "diff"], cwd=workspace, capture_output=True, text=True)
-    patch = rdiff.stdout
+    print(f"    rodando opencode-swe com loop (ate {minutos:.0f} min, max {max_rodadas} rodadas)...")
+    exec_res = executar_com_loop(
+        workspace=workspace,
+        pasta=pasta,
+        prompt_inicial=prompt,
+        titulo=f"swe-{task_id}",
+        minutos=minutos,
+        modelo=MODELO_OPENCODE,
+        max_rodadas=max_rodadas,
+    )
+    patch = exec_res["patch"]
+    duracao = exec_res["duracao_s"]
     (pasta / "patch.diff").write_text(patch)
-    tocou_testes = bool(re.search(r"^diff --git a/(tests?/|.*test_)", patch, re.MULTILINE))
+
+    rdiff_bruto = subprocess.run(["git", "diff"], cwd=workspace, capture_output=True, text=True)
+    tocou_testes = bool(re.search(r"^diff --git a/(tests?/|.*test_)", rdiff_bruto.stdout, re.MULTILINE))
 
     # verificacao robusta (baseline vs patch, estilo SWE-Bench)
     nomes_testes = extrair_nomes_testes(tarefa.get("test_patch", ""))
@@ -273,11 +385,12 @@ def rodar_tarefa(tarefa: dict, porta: int, minutos: float, local: bool = False,
     resultado = {
         "task": task_id,
         "repo": tarefa["repo"],
-        "duracao_s": round(duracao, 1),
+        "duracao_s": duracao,
+        "rodadas": exec_res["rodadas"],
         "patch_bytes": len(patch.encode()),
         "tocou_testes": tocou_testes,
-        "opencode_erro": erro or None,
-        "opencode_saida_final": saida[-400:],
+        "opencode_erro": exec_res["erro"],
+        "opencode_saida_final": exec_res["saida_final"][-400:],
         "testes": nomes_testes,
         "pytest_ok": verif.get("resolved"),
         "fail_to_pass": verif.get("fail_to_pass", []),
@@ -287,8 +400,8 @@ def rodar_tarefa(tarefa: dict, porta: int, minutos: float, local: bool = False,
     (pasta / "resultado.json").write_text(json.dumps(resultado, indent=2, ensure_ascii=False))
     status = ("✓ PASSOU" if verif.get("resolved") else
               "✗ falhou nos testes" if patch.strip() else "✗ sem patch")
-    print(f"    {status} | patch={resultado['patch_bytes']}B | {duracao:.0f}s | "
-          f"f2p={len(resultado['fail_to_pass'])} regressoes={len(resultado['regressoes'])}")
+    print(f"    {status} | rodadas={resultado['rodadas']} | patch={resultado['patch_bytes']}B | "
+          f"{duracao:.0f}s | f2p={len(resultado['fail_to_pass'])} regressoes={len(resultado['regressoes'])}")
     return resultado
 
 
@@ -304,6 +417,8 @@ def main() -> None:
                         help="usa Ollama local (localhost:11434) em vez do proxy do AI Studio")
     parser.add_argument("--base-url", default=None,
                         help="endpoint OpenAI-compativel (ex.: vLLM http://127.0.0.1:8000/v1)")
+    parser.add_argument("--rodadas", type=int, default=3,
+                        help="max rodadas do loop de verificacao/reparo por tarefa")
     args = parser.parse_args()
     if args.modelo:
         MODELO_OPENCODE = args.modelo
@@ -325,7 +440,8 @@ def main() -> None:
         for t in tarefas:
             try:
                 resultados.append(rodar_tarefa(t, args.porta, args.minutos,
-                                               local=args.local, base_url=args.base_url))
+                                               local=args.local, base_url=args.base_url,
+                                               max_rodadas=args.rodadas))
             except Exception as e:  # noqa: BLE001
                 print(f"    ERRO inesperado: {e}")
     finally:
