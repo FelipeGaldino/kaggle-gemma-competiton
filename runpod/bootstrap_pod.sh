@@ -76,7 +76,7 @@ done
 curl -fsS "http://127.0.0.1:$VLLM_PORT/v1/models" | head -c 200; echo
 
 echo "== 5/6 loop paralelo (OpenCode) =="
-./.venv/bin/python experimentos/loop_paralelo.py \
+python experimentos/loop_paralelo.py \
   --base-url "http://127.0.0.1:$VLLM_PORT/v1" \
   --agentes "$AGENTES" --minutos "$MINUTOS" 2>&1 | tee "$WORKDIR/loop_run.log"
 
