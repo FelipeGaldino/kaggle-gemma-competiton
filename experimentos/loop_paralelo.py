@@ -104,13 +104,6 @@ def rodar_agente(tarefa: dict, i: int, porta: int, minutos: float,
     ).replace("'", "'\\''")
 
     sessao_arq = pasta / "session.jsonl"
-OP_BIN = "/root/.opencode/bin/opencode"
-if not Path(OP_BIN).exists():
-    OP_BIN = "/workspace/.opencode/bin/opencode"
-if not Path(OP_BIN).exists():
-    OP_BIN = "opencode"
-
-    # ... in rodar_agente:
     cmd = ["bash", "-c",
            f"{OP_BIN} run --format json --model {MODELO_OPENCODE} --auto "
            f"--title 'swe-{task_id}-a{i}' '{prompt}'"]

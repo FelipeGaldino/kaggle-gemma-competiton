@@ -38,6 +38,12 @@ PY = str(ROOT / ".venv" / "bin" / "python")
 
 MODELO_OPENCODE = "studio/gemma31b"  # o proxy reescreve para google/gemma-4-31b-it
 
+OP_BIN = "/root/.opencode/bin/opencode"
+if not Path(OP_BIN).exists():
+    OP_BIN = "/workspace/.opencode/bin/opencode"
+if not Path(OP_BIN).exists():
+    OP_BIN = "opencode"
+
 PROMPT_PLANTILA = """You are an autonomous software engineer fixing a real GitHub issue in the Python repository located at the CURRENT DIRECTORY (your working directory). Work directly here.
 
 ## Problem statement
@@ -230,7 +236,7 @@ def rodar_tarefa(tarefa: dict, porta: int, minutos: float, local: bool = False,
     prompt = prompt.replace("'", "'\\''")
     sessao_arq = pasta / "session.jsonl"
     cmd = ["bash", "-c",
-           f"opencode run --format json --model {MODELO_OPENCODE} --auto --title 'swe-{task_id}' '{prompt}'"]
+           f"{OP_BIN} run --format json --model {MODELO_OPENCODE} --auto --title 'swe-{task_id}' '{prompt}'"]
     print(f"    rodando opencode (ate {minutos:.0f} min)...")
     stdout_completo = ""
     try:
