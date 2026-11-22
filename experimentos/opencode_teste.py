@@ -63,6 +63,11 @@ PROMPT_PLANTILA = """You are an autonomous software engineer fixing a real GitHu
    - Do not create scratch files in the repository; put reproductions in `/tmp/repro.py` via `shell`.
 4. **Verify**: run `python3 -m py_compile <changed_files>` AND one targeted test (`timeout 90 python3 -m pytest <test_file> -k <keyword> -x -q`) when available.
 5. **Diff check**: run `git diff --stat` and `git diff` to ensure every requirement in the issue is satisfied cleanly, then summarize root cause + fix in 3 lines.
+
+## NEVER give up
+- NEVER stop with "due to budget constraints I cannot implement" — a partial fix in the right file still scores.
+- NEVER stop after analysis: only code in the final diff scores. If unsure, make the minimal edit you believe in and finish.
+- Implement EVERY behavior the issue names (write a mental checklist and check `git diff` against it).
 """
 
 
