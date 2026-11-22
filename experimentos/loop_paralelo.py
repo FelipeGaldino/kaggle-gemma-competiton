@@ -52,6 +52,13 @@ LOOP_RAW = ROOT / "artefatos" / "loop_raw"
 
 VERIF_LOCK = threading.Lock()  # evita corrida na criacao do venv por repo
 
+# binario do opencode: persistente no volume (sobrevive a restart do pod)
+OP_BIN = "/root/.opencode/bin/opencode"
+if not Path(OP_BIN).exists():
+    OP_BIN = "/workspace/.opencode/bin/opencode"
+if not Path(OP_BIN).exists():
+    OP_BIN = "opencode"
+
 
 # -------------------------------------------------------------------------- #
 def carregar_tarefas(pedidas: list[str]) -> list[dict]:
@@ -97,8 +104,15 @@ def rodar_agente(tarefa: dict, i: int, porta: int, minutos: float,
     ).replace("'", "'\\''")
 
     sessao_arq = pasta / "session.jsonl"
+OP_BIN = "/root/.opencode/bin/opencode"
+if not Path(OP_BIN).exists():
+    OP_BIN = "/workspace/.opencode/bin/opencode"
+if not Path(OP_BIN).exists():
+    OP_BIN = "opencode"
+
+    # ... in rodar_agente:
     cmd = ["bash", "-c",
-           f"opencode run --format json --model {MODELO_OPENCODE} --auto "
+           f"{OP_BIN} run --format json --model {MODELO_OPENCODE} --auto "
            f"--title 'swe-{task_id}-a{i}' '{prompt}'"]
     inicio = time.time()
     stdout = ""
