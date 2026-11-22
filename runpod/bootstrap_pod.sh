@@ -25,6 +25,9 @@ if ! command -v opencode >/dev/null 2>&1; then
   curl -fsSL https://opencode.ai/install | bash || true
 fi
 export PATH="$HOME/.opencode/bin:$PATH"
+# persiste o binario no volume (sobrevive a restart do pod)
+mkdir -p /workspace/.opencode/bin
+cp -f /root/.opencode/bin/opencode /workspace/.opencode/bin/opencode 2>/dev/null || true
 command -v opencode || { echo "OpenCode nao instalou"; exit 1; }
 opencode --version || true
 
