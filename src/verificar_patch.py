@@ -98,14 +98,29 @@ def _venv_para(repo: str) -> Path:
     return venv_dir
 
 
-def _instalar_repo(venv: Path, workspace: Path) -> tuple[bool, str]:
+def _instalar_repo(venv: Path, workspace: Path, reinstalar: bool = False) -> tuple[bool, str]:
+    """Instala o workspace como editavel. `reinstalar=True` força re-install.
+
+    IMPORTANTE (viés corrigido em 22/11/2026): com venv reutilizado por repo, o
+    `pip install -e` antigo aponta para uma COPIA ESTATICA do repo no site-packages.
+    Sem reinstalar depois de aplicar o patch do agente, o pytest roda contra o
+    codigo VELHO e fail_to_pass sai sempre vazio (falso negativo sistematico).
+    """
     pip = str(venv / "bin" / "pip")
+    if reinstalar:
+        subprocess.run([pip, "uninstall", "-y", "-q", Path(workspace).name],
+                       capture_output=True, text=True, timeout=120)
     r = subprocess.run([pip, "install", "--quiet", "pytest"], capture_output=True,
                        text=True, timeout=300)
     if r.returncode != 0:
         return False, r.stderr[-200:]
-    r = subprocess.run([pip, "install", "--quiet", "-e", str(workspace)],
+    flag = "--force-reinstall --no-deps" if reinstalar else ""
+    r = subprocess.run([pip, "install", "--quiet", *flag.split(), "-e", str(workspace)],
                        capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        # fallback sem flags (alguns setups rejeitam --force-reinstall com -e)
+        r = subprocess.run([pip, "install", "--quiet", "-e", str(workspace)],
+                           capture_output=True, text=True, timeout=600)
     return r.returncode == 0, (r.stderr[-300:] if r.returncode else "")
 
 
@@ -202,6 +217,12 @@ def verificar(snapshot: Path, test_patch: str, patch_agente: str = "",
             resultado["erro"] = f"patch do agente nao aplicou ({metodo_ag})"
             return resultado
         resultado["patch_aplicado"] = True
+        # RE-INSTALA o repo: o `-e` antigo aponta para copia estatica; sem isso o
+        # pytest do "depois" roda contra o codigo antigo e o patch nunca e exercitado
+        ok_re, msg_re = _instalar_repo(venv, ws_base, reinstalar=True)
+        if not ok_re:
+            resultado["erro"] = f"reinstalacao pos-patch falhou: {msg_re}"
+            return resultado
 
     r_depois = _rodar_pytest(venv, ws_base, arquivos, None)
     resultado["depois_total"] = len(r_depois)
