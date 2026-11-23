@@ -97,11 +97,22 @@ def extrair_snapshot(task_id: str, pasta: Path) -> Path:
 def escrever_config_opencode(workspace: Path, porta: int, local: bool = False,
                             base_url: str | None = None) -> None:
     """Config do OpenCode dentro do workspace: provider custom + permissoes allow."""
-    if base_url:
+    zai_key = os.environ.get("SWE_RUN_ZAI_KEY")
+    if zai_key:
+        # GLM via API do Z.ai coding plan (provider declarado no config porque o
+        # catalogo models.dev nao carrega nas homes isoladas dos runs)
+        base = "https://api.z.ai/api/coding/paas/v4"
+        provider = "zcoding"
+        model_id = os.environ.get("SWE_RUN_ZAI_MODEL", "glm-5.3-flash")
+        model_name = f"GLM ({model_id})"
+        api_key = zai_key
+    elif base_url:
         base = base_url
         provider = "local"
-        model_id = "gemma"
-        model_name = "Gemma (vLLM local)"
+        # id do modelo no endpoint OpenAI-compativel (ex.: ollama) — configuravel
+        # por env para testar modelos diferentes sem tocar no codigo
+        model_id = os.environ.get("SWE_RUN_LOCAL_MODEL", "gemma")
+        model_name = f"Local ({model_id})"
         api_key = "none"
     elif local:
         base = "http://localhost:11434/v1"
@@ -268,6 +279,16 @@ def executar_com_loop(workspace: Path, pasta: Path, prompt_inicial: str,
     sessao_arq.write_text("")
     op_home = pasta / ".opencode_home"
     op_home.mkdir(parents=True, exist_ok=True)
+    # auth para providers do models.dev (o catalogo so expoe modelos com chave
+    # configurada; env var solta nao basta): ZAI_API_KEY -> zai-coding-plan/zai
+    zai = os.environ.get("ZAI_API_KEY")
+    if zai:
+        pasta_auth = op_home / "data" / "opencode"
+        pasta_auth.mkdir(parents=True, exist_ok=True)
+        (pasta_auth / "auth.json").write_text(json.dumps({
+            "zai-coding-plan": {"type": "api", "key": zai},
+            "zai": {"type": "api", "key": zai},
+        }))
     env = os.environ.copy()
     env["OPENCODE_SWE_HOME"] = str(op_home)
     env["OPENCODE_SWE_GUARD"] = "1"
