@@ -25,9 +25,17 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "experimentos"))
-sys.path.insert(0, str(ROOT / "src"))
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # avaliar_local na mesma pasta
+sys.path.insert(0, str(ROOT / "experimentos" / "comum" / "src"))
 
 from avaliar_local import (  # noqa: E402
     gerar_models_yaml,
@@ -37,8 +45,8 @@ from avaliar_local import (  # noqa: E402
     tarefas_com_snapshot,
 )
 
-VARIANTES = ROOT / "artefatos" / "gate" / "variantes"
-GATE = ROOT / "artefatos" / "gate"
+VARIANTES = ROOT / "experimentos" / "comum" / "artefatos" / "gate" / "variantes"
+GATE = ROOT / "experimentos" / "comum" / "artefatos" / "gate"
 
 
 def carregar_budget_variante(nome: str, padrao: dict) -> dict:

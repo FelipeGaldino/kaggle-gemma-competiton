@@ -2,10 +2,10 @@
 """Baixa os dados da competicao Gemma 4 Developer Agent do Kaggle.
 
 Uso:
-  python src/baixar_dados.py                 # baixa tudo, MENOS snapshots/
-  python src/baixar_dados.py --so <filtro>   # baixa so arquivos que contem <filtro>
-  python src/baixar_dados.py --tudo          # inclui snapshots/ (21.5 GB)
-  python src/baixar_dados.py --um <nome>     # baixa um arquivo exato
+   python experimentos/comum/src/baixar_dados.py                 # baixa tudo, MENOS snapshots/
+   python experimentos/comum/src/baixar_dados.py --so <filtro>   # baixa so arquivos que contem <filtro>
+   python experimentos/comum/src/baixar_dados.py --tudo          # inclui snapshots/ (21.5 GB)
+   python experimentos/comum/src/baixar_dados.py --um <nome>     # baixa um arquivo exato
 
 Retoma de onde parou: arquivos ja baixados com tamanho certo sao pulados.
 """
@@ -14,9 +14,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DADOS = ROOT / "dados"
-LISTA = ROOT / "artefatos" / "lista_arquivos.json"
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
+DADOS = ROOT / "experimentos" / "comum" / "dados"
+LISTA = ROOT / "experimentos" / "comum" / "artefatos" / "lista_arquivos.json"
 COMP = "gemma-4-developer-agent"
 URL_BASE = f"https://www.kaggle.com/api/v1/competitions/data/download/{COMP}"
 

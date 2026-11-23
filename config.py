@@ -5,12 +5,17 @@ Desafio: Google - The Gemma 4 Developer Agent Competition (Kaggle).
 Objetivo: post-treinar/configurar um agente Gemma 4 que corrige bugs reais
 em repositorios Python (estilo SWE-Bench), entregando submission.zip.
 
-Metodologia herdada do text-work:
-  dados/        -> dados da competicao (tasks.jsonl, snapshots, grafos, ...)
-  artefatos/    -> saidas geradas (analises, patches, resultados de avaliacao)
-  src/          -> codigo do nucleo (download, analise, montagem da submissao)
-  experimentos/ -> scripts de estudo/avaliacao
-  submission/   -> a submissao em si (agent.yaml, prompts, skills, adapters)
+Organizacao por experimentos (2026-11):
+  experimentos/01_submissao_adk/  -> linha ADK do Kaggle (v1 0.12, v3 enviada)
+  experimentos/02_lora/           -> treino do LoRA (kaggle/, runpod/, SFT)
+  experimentos/03_opencode/       -> OpenCode melhorado (fork, loops de agente)
+  experimentos/04_nova_solucao/   -> linha nova (design, swe-kit, repos estudados)
+  experimentos/comum/             -> serve a todos:
+      src/       nucleo compartilhado (juiz verificar_patch, download de dados)
+      avaliacao/ gate do A/B e avaliador ADK local
+      dados/     dados da competicao (tasks.jsonl, snapshots, grafos, ...)
+      artefatos/ saidas geradas (avaliacoes, gate, datasets SFT, submission.zip)
+      harness/   pacotes oficiais do scorer (swegemma, adk-submission, adk-eval-core)
 
 Estrutura da submissao exigida pelo Kaggle:
   submission.zip
@@ -33,19 +38,25 @@ if _home:
     ROOT = Path(_home).expanduser().resolve()
 else:
     ROOT = Path(__file__).resolve().parent
-DADOS = ROOT / "dados"
-ARTEFATOS = ROOT / "artefatos"
-SRC = ROOT / "src"
-EXPERIMENTOS = ROOT / "experimentos"
-SUBMISSION = ROOT / "submission"
 
-for p in (DADOS, ARTEFATOS, SRC, EXPERIMENTOS, SUBMISSION):
+# pastas compartilhadas (experimentos/comum/)
+COMUM = ROOT / "experimentos" / "comum"
+DADOS = COMUM / "dados"
+ARTEFATOS = COMUM / "artefatos"
+HARNESS = COMUM / "harness"
+NUCLEO = COMUM / "src"
+AVALIACAO = COMUM / "avaliacao"
+
+# submissao ADK atual (experimento 01)
+SUBMISSION = ROOT / "experimentos" / "01_submissao_adk" / "submission"
+
+for p in (DADOS, ARTEFATOS, HARNESS, NUCLEO, AVALIACAO, SUBMISSION):
     p.mkdir(exist_ok=True)
 
 
 def resolver(nome, pasta="artefatos"):
-    """Resolve um caminho: procura em submission/, dados/, artefatos/ e na raiz."""
-    for base in (SUBMISSION, DADOS, ARTEFATOS, ROOT, SRC):
+    """Resolve um caminho: procura em submission/, dados/, artefatos/, nucleo e na raiz."""
+    for base in (SUBMISSION, DADOS, ARTEFATOS, NUCLEO, ROOT):
         p = base / nome
         if p.exists():
             return p

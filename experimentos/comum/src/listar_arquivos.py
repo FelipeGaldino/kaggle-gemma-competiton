@@ -24,7 +24,7 @@ while True:
     if not token:
         break
 
-with open(sys.argv[1] if len(sys.argv) > 1 else "artefatos/lista_arquivos.json", "w") as f:
+with open(sys.argv[1] if len(sys.argv) > 1 else "experimentos/comum/artefatos/lista_arquivos.json", "w") as f:
     json.dump(todos, f, indent=1)
 
 por_pasta = {}

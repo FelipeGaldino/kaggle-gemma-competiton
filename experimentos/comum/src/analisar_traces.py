@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Analisa traces do harness (ATIF) e classifica as falhas do agente.
 
-Uso: .venv/bin/python src/analisar_traces.py artefatos/resultados_xxx
+Uso: .venv/bin/python experimentos/comum/src/analisar_traces.py experimentos/comum/artefatos/resultados_xxx
 
 Le cada trace_<task>.json e calcula:
   - chamadas por ferramenta (e chamadas redundantes: mesmo nome+argumentos)

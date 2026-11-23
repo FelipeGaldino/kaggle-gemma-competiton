@@ -14,8 +14,8 @@ Uso em codigo:
     print(r["pensamento"])  # raciocinio do modo thinking, se houver
 
 CLI:
-    ./.venv/bin/python src/gemma_api.py "sua pergunta"
-    ./.venv/bin/python src/gemma_api.py --stats "sua pergunta"
+    ./.venv/bin/python experimentos/comum/src/gemma_api.py "sua pergunta"
+    ./.venv/bin/python experimentos/comum/src/gemma_api.py --stats "sua pergunta"
 """
 
 from __future__ import annotations
@@ -29,7 +29,15 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 MODELO_PADRAO = "gemma-4-31b-it"
 

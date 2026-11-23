@@ -10,9 +10,9 @@ Gera: artefatos/avaliacao/<task_id>/{summary.json, traces/, logs/}
       artefatos/avaliacao/relatorio_local.md
 
 Uso:
-    ./.venv/bin/python experimentos/avaliar_local.py                  # todas com snapshot
-    ./.venv/bin/python experimentos/avaliar_local.py requests_6592    # tarefas especificas
-    ./.venv/bin/python experimentos/avaliar_local.py --chamadas 15    # budget menor
+    ./.venv/bin/python experimentos/comum/avaliacao/avaliar_local.py                  # todas com snapshot
+    ./.venv/bin/python experimentos/comum/avaliacao/avaliar_local.py requests_6592    # tarefas especificas
+    ./.venv/bin/python experimentos/comum/avaliacao/avaliar_local.py --chamadas 15    # budget menor
 """
 
 from __future__ import annotations
@@ -23,11 +23,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
 
-SNAPSHOTS = ROOT / "dados" / "snapshots"
-RESULTADOS = ROOT / "artefatos" / "avaliacao"
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
+COMUM = ROOT / "experimentos" / "comum"
+sys.path.insert(0, str(COMUM / "src"))
+
+SNAPSHOTS = COMUM / "dados" / "snapshots"
+RESULTADOS = COMUM / "artefatos" / "avaliacao"
 PY = str(ROOT / ".venv" / "bin" / "python")
 
 # budget padrao por tarefa (moderado: free tier tem limite de taxa)
@@ -41,7 +51,7 @@ BUDGET = {
 
 def gerar_models_yaml(proxy_porta: int, modelo: str = "gemma-4-31b-it") -> Path:
     """Escreve o registro de modelos apontando para o proxy local do AI Studio."""
-    destino = ROOT / "artefatos" / "models_studio.yaml"
+    destino = COMUM / "artefatos" / "models_studio.yaml"
     destino.write_text(
         "models:\n"
         "  gemma-4-31b-it-qat-w4a16-ct:\n"
@@ -54,7 +64,7 @@ def gerar_models_yaml(proxy_porta: int, modelo: str = "gemma-4-31b-it") -> Path:
 
 def gerar_models_yaml_remoto(api_base: str, modelo: str = "main_lora") -> Path:
     """Registro de modelos apontando para um vLLM remoto (ex.: RunPod)."""
-    destino = ROOT / "artefatos" / "models_remoto.yaml"
+    destino = COMUM / "artefatos" / "models_remoto.yaml"
     destino.write_text(
         "models:\n"
         "  gemma-4-31b-it-qat-w4a16-ct:\n"
@@ -71,7 +81,7 @@ def iniciar_proxy(porta: int, destino: str = "studio") -> subprocess.Popen:
     import time
 
     proc = subprocess.Popen(
-        [PY, str(ROOT / "experimentos" / "proxy_studio.py"), "--porta", str(porta), "--destino", destino],
+        [PY, str(ROOT / "experimentos" / "03_opencode" / "scripts" / "proxy_studio.py"), "--porta", str(porta), "--destino", destino],
         cwd=ROOT,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.STDOUT,
@@ -84,7 +94,7 @@ def iniciar_proxy(porta: int, destino: str = "studio") -> subprocess.Popen:
         except OSError:
             time.sleep(0.5)
     proc.terminate()
-    raise SystemExit(f"Proxy nao abriu a porta {porta}; rode experimentos/proxy_studio.py para ver o erro.")
+    raise SystemExit(f"Proxy nao abriu a porta {porta}; rode experimentos/03_opencode/scripts/proxy_studio.py para ver o erro.")
 
 
 def tarefas_com_snapshot(pedidas: list[str]) -> list[str]:
@@ -108,9 +118,9 @@ def rodar_tarefa(task_id: str, models_yaml: Path,
     b = {**BUDGET, **(budget or {})}
     cmd = [
         PY, "-m", "swegemma.cli", "eval",
-        "--tasks", str(ROOT / "dados" / "tasks.jsonl"),
+        "--tasks", str(COMUM / "dados" / "tasks.jsonl"),
         "--snapshots-dir", str(SNAPSHOTS),
-        "--submission-dir", str(submissao or (ROOT / "submission")),
+        "--submission-dir", str(submissao or (ROOT / "experimentos" / "01_submissao_adk" / "submission")),
         "--results-dir", str(pasta),
         "--task-id", task_id,
         "--sandbox", "subprocess",
@@ -121,7 +131,7 @@ def rodar_tarefa(task_id: str, models_yaml: Path,
         "--max-turns", str(b["max_turns"]),
     ]
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(ROOT / "harness")
+    env["PYTHONPATH"] = str(COMUM / "harness")
     print(f"\n=== Rodando {task_id} (pode levar ate {b['max_time_minutes']} min) ===")
     with open(pasta / "execucao.log", "w") as log:
         proc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
@@ -147,15 +157,15 @@ def resumo_tarefa(task_id: str, resultados_dir: Path | None = None) -> dict:
     patch_arq = pasta / "patches" / f"{task_id}.patch"
     if patch_arq.exists() and patch_arq.read_text().strip():
         try:
-            sys.path.insert(0, str(ROOT / "src"))
+            sys.path.insert(0, str(COMUM / "src"))
             from verificar_patch import verificar as verificar_swe
             test_patch = ""
-            for linha in (ROOT / "dados" / "tasks.jsonl").read_text().splitlines():
+            for linha in (COMUM / "dados" / "tasks.jsonl").read_text().splitlines():
                 d = json.loads(linha)
                 if d["instance_id"] == task_id:
                     test_patch = d.get("test_patch", "")
                     break
-            v = verificar_swe(ROOT / "dados" / "snapshots" / f"{task_id}.tgz",
+            v = verificar_swe(SNAPSHOTS / f"{task_id}.tgz",
                               test_patch, patch_arq.read_text())
             res["resolved_robusto"] = v.get("resolved")
             res["fail_to_pass"] = v.get("fail_to_pass", [])
@@ -172,7 +182,7 @@ def taxonomia(pasta: Path) -> str:
         return ""
     try:
         proc = subprocess.run(
-            [PY, str(ROOT / "src" / "analisar_traces.py"), str(pasta)],
+            [PY, str(COMUM / "src" / "analisar_traces.py"), str(pasta)],
             capture_output=True, text=True, timeout=120,
         )
         return proc.stdout.strip()

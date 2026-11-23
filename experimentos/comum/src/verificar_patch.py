@@ -18,7 +18,7 @@ Uso:
     # r["resolved"], r["fail_to_pass"], r["regressoes"], ...
 
 CLI:
-    ./.venv/bin/python src/verificar_patch.py <snapshot.tgz> \
+    ./.venv/bin/python experimentos/comum/src/verificar_patch.py <snapshot.tgz> \
         [--test-patch arquivo.diff | --task-id id] [--patch arquivo.diff]
 """
 
@@ -36,8 +36,16 @@ import uuid
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent.parent
-DADOS = ROOT / "dados"
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
+DADOS = ROOT / "experimentos" / "comum" / "dados"
 
 # venv de verificacao reaproveitado por repositorio (rapido nas rodadas seguintes)
 VENVS = Path(tempfile.gettempdir()) / "swe_verificacao_venvs"
