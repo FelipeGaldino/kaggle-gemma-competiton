@@ -61,7 +61,7 @@ def carregar_budget_variante(nome: str, padrao: dict) -> dict:
 
 
 def rodar_variante(nome: str, tarefas: list[str], porta: int, pasta_gate: Path,
-                   budget: dict) -> list[dict]:
+                   budget: dict, modelo: str = "gemma-4-31b-it") -> list[dict]:
     """Roda todas as tarefas de uma variante (budget proprio da variante)."""
     submissao = VARIANTES / nome
     if not (submissao / "agent.yaml").exists():
@@ -70,7 +70,7 @@ def rodar_variante(nome: str, tarefas: list[str], porta: int, pasta_gate: Path,
     print(f"[{nome}] budget do eval_config: {budget_var}")
     resultados = pasta_gate / nome
     resultados.mkdir(parents=True, exist_ok=True)
-    models_yaml = gerar_models_yaml(porta)
+    models_yaml = gerar_models_yaml(porta, modelo=modelo)
     resumos = []
     for task_id in tarefas:
         rodar_tarefa(task_id, models_yaml, submissao=submissao,
@@ -110,6 +110,8 @@ def main() -> None:
     parser.add_argument("--minutos", type=float, default=7,
                         help="fallback de minutos quando a variante nao define eval_config")
     parser.add_argument("--porta", type=int, default=8143)
+    parser.add_argument("--modelo-api", default="gemma-4-31b-it",
+                        help="id do modelo no provedor (ex.: gemma-4-31b-it:free para o canal gratuito)")
     args = parser.parse_args()
 
     tarefas = tarefas_com_snapshot(args.tarefas)
@@ -127,7 +129,8 @@ def main() -> None:
     try:
         for nome in args.variantes:
             print(f"\n########## VARIANTE: {nome} ##########")
-            resumos = rodar_variante(nome, tarefas, args.porta, pasta_gate, budget)
+            resumos = rodar_variante(nome, tarefas, args.porta, pasta_gate, budget,
+                                     modelo=args.modelo_api)
             agregados[nome] = pontuar(resumos)
             por_tarefa[nome] = resumos
     finally:
@@ -137,7 +140,7 @@ def main() -> None:
     linhas = [
         "# Portao de promocao — A/B de variantes",
         "",
-        f"Subset fixo: {len(tarefas)} tarefas | modelo: google/gemma-4-31b-it via OpenRouter",
+        f"Subset fixo: {len(tarefas)} tarefas | modelo: google/{args.modelo_api} via OpenRouter",
         f"Budget: {args.chamadas} chamadas / {args.minutos} min por tarefa",
         "",
         "| variante | resolvidas | patches vazios | regressoes | erros de credito |",

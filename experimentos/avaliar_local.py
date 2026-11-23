@@ -39,13 +39,13 @@ BUDGET = {
 }
 
 
-def gerar_models_yaml(proxy_porta: int) -> Path:
+def gerar_models_yaml(proxy_porta: int, modelo: str = "gemma-4-31b-it") -> Path:
     """Escreve o registro de modelos apontando para o proxy local do AI Studio."""
     destino = ROOT / "artefatos" / "models_studio.yaml"
     destino.write_text(
         "models:\n"
         "  gemma-4-31b-it-qat-w4a16-ct:\n"
-        "    path: openai/gemma-4-31b-it\n"
+        f"    path: openai/{modelo}\n"
         f"    api_base: http://127.0.0.1:{proxy_porta}/v1\n"
         "    api_key: via-proxy\n"
     )
