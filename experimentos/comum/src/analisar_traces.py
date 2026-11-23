@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-PASTA = Path(sys.argv[1] if len(sys.argv) > 1 else "artefatos/resultados_agente")
+PASTA = Path(sys.argv[1] if len(sys.argv) > 1 else "experimentos/comum/artefatos/resultados_agente")
 traces = sorted((PASTA / "traces").glob("trace_*.json")) if (PASTA / "traces").exists() else []
 
 if not traces:

@@ -190,7 +190,7 @@ def diagnosticar(pasta: Path) -> dict:
 
 
 def main() -> None:
-    pasta = Path(sys.argv[1] if len(sys.argv) > 1 else "artefatos/avaliacao")
+    pasta = Path(sys.argv[1] if len(sys.argv) > 1 else "experimentos/comum/artefatos/avaliacao")
     saida = diagnosticar(pasta)
     out = pasta / "diagnostico_harness.json"
     out.write_text(json.dumps(saida, indent=2, ensure_ascii=False))

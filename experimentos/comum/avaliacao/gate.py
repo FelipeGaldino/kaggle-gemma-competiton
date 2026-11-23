@@ -10,9 +10,9 @@ modelo/canal, e decide a campea pelo veredito robusto (baseline vs patch):
                     zero patches vazios NOVOS e custo/tempo <= --fator-lento x o campeao
 
 Uso:
-    ./.venv/bin/python experimentos/gate.py v3_commit v3_nova
-    ./.venv/bin/python experimentos/gate.py v3_nova --campeao v3_commit
-    ./.venv/bin/python experimentos/gate.py v3_commit v3_nova --tarefas requests_6592 rich_3469
+    ./.venv/bin/python experimentos/comum/avaliacao/gate.py v3_commit v3_nova
+    ./.venv/bin/python experimentos/comum/avaliacao/gate.py v3_nova --campeao v3_commit
+    ./.venv/bin/python experimentos/comum/avaliacao/gate.py v3_commit v3_nova --tarefas requests_6592 rich_3469
 
 Saidas: artefatos/gate/<data_hora>/{<variante>/<tarefa>/..., relatorio.md, resultado.json}
 """
