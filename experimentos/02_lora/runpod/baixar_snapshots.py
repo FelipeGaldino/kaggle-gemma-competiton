@@ -6,15 +6,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DADOS = ROOT / "dados"
+ROOT = Path(__file__).resolve().parents[3]
+DADOS = ROOT / "experimentos" / "comum" / "dados"
 SNAPS = DADOS / "snapshots"
 LISTA = Path(__file__).resolve().parent / "snapshots_lista.txt"
 COMP = "gemma-4-developer-agent"
 
 # lista oficial de tamanhos (baixada pelo competidor)
 TAMANHOS = {}
-lista_json = ROOT / "artefatos" / "lista_arquivos.json"
+lista_json = ROOT / "experimentos" / "comum" / "artefatos" / "lista_arquivos.json"
 if lista_json.exists():
     for f in json.loads(lista_json.read_text()):
         TAMANHOS[f["name"]] = f["totalBytes"]

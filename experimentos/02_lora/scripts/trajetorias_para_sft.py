@@ -27,9 +27,9 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-TAREFAS = ROOT / "dados" / "tasks.jsonl"
-ARTEFATOS = ROOT / "artefatos"
+ROOT = Path(__file__).resolve().parents[3]
+TAREFAS = ROOT / "experimentos" / "comum" / "dados" / "tasks.jsonl"
+ARTEFATOS = ROOT / "experimentos" / "comum" / "artefatos"
 
 # argumentos que o ADK espera como inteiro (corrige o erro FileReadError visto)
 ARGS_INT = {"start_line", "end_line", "line", "timeout", "max_lines"}

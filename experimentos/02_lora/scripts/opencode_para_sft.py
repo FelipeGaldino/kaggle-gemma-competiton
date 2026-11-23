@@ -22,10 +22,10 @@ import shlex
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-TAREFAS = ROOT / "dados" / "tasks.jsonl"
-ARTEFATOS = ROOT / "artefatos"
-SYSTEM_PROMPT_PATH = ROOT / "submission" / "prompts" / "system.md"
+ROOT = Path(__file__).resolve().parents[3]
+TAREFAS = ROOT / "experimentos" / "comum" / "dados" / "tasks.jsonl"
+ARTEFATOS = ROOT / "experimentos" / "comum" / "artefatos"
+SYSTEM_PROMPT_PATH = ROOT / "experimentos" / "01_submissao_adk" / "submission" / "prompts" / "system.md"
 
 ARGS_INT = {"start_line", "end_line", "line", "timeout", "max_lines"}
 
