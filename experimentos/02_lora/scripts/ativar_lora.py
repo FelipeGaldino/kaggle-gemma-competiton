@@ -44,11 +44,11 @@ def ativar(origem: Path) -> None:
         print(f"adapter ativado em {y.relative_to(SUBMISSION)}")
 
     import subprocess
-    r = subprocess.run([sys.executable, str(SUBMISSION.parent / "src" / "validar_submissao.py")])
+    r = subprocess.run([sys.executable, str(SUBMISSION.parent / "scripts" / "validar_submissao.py")])
     if r.returncode != 0:
         sys.exit("validacao falhou")
 
-    r = subprocess.run([sys.executable, str(SUBMISSION.parent / "src" / "montar_submissao.py")])
+    r = subprocess.run([sys.executable, str(SUBMISSION.parent / "scripts" / "montar_submissao.py")])
     if r.returncode != 0:
         sys.exit("montagem falhou")
 

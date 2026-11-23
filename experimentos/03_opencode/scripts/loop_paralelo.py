@@ -186,7 +186,7 @@ def main() -> None:
     if not tarefas:
         raise SystemExit(
             "Nenhuma tarefa com snapshot local.\n"
-            "Dica: rode ./experimentos/baixar_tudo.sh para baixar os snapshots que faltam.")
+            "Dica: rode ./experimentos/comum/src/baixar_tudo.sh para baixar os snapshots que faltam.")
 
     # pula tarefas ja resolvidas (a menos que --refazer)
     pendentes = []

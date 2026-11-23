@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from config import TAREFAS, ARTEFATOS
 
 tarefas = [json.loads(l) for l in TAREFAS.open()]
