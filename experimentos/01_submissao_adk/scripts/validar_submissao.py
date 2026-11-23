@@ -6,15 +6,15 @@ Roda exatamente o que o scorer roda antes de servir o modelo:
   2. validate_single_declared_model() um unico modelo em toda a arvore
   3. compile_submission()             compila a arvore ADK de verdade
 
-Uso: .venv/bin/python src/validar_submissao.py [pasta]
+Uso: .venv/bin/python experimentos/01_submissao_adk/scripts/validar_submissao.py [pasta]
 """
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 # pacotes oficiais extraidos do wheelhouse da competicao
-HARNESS = Path(__file__).resolve().parent.parent / "harness"
+HARNESS = Path(__file__).resolve().parents[3] / "experimentos" / "comum" / "harness"
 sys.path.insert(0, str(HARNESS))
 
 from config import SUBMISSION, MODELO

@@ -13,7 +13,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from config import SUBMISSION, ARTEFATOS, LIMITE_ZIP
 
 EXTENSOES_OK = {".yaml", ".yml", ".md", ".txt", ".py", ".json", ".safetensors"}
