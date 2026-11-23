@@ -8,7 +8,7 @@ encaminha para generativelanguage.googleapis.com, com retry em 429/5xx.
 Suporta streaming SSE (o agente ADK usa stream=True).
 
 Uso:
-    ./.venv/bin/python experimentos/proxy_studio.py --porta 8138
+    ./.venv/bin/python experimentos/03_opencode/scripts/proxy_studio.py --porta 8138
 
 Depois aponte o models.yaml para http://localhost:8138/v1 (o avaliar_local.py
 faz isso automaticamente).
@@ -27,8 +27,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "experimentos" / "comum" / "src"))
 from gemma_api import carregar_env  # noqa: E402
 
 DESTINOS = {

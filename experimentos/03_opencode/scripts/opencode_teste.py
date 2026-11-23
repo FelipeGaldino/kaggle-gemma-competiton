@@ -11,9 +11,9 @@ Saidas por tarefa em artefatos/opencode/<task>/:
     resultado.json  patch, testes novos, pass/fail, tempo
 
 Uso:
-    ./.venv/bin/python experimentos/opencode_teste.py                  # todas com snapshot
-    ./.venv/bin/python experimentos/opencode_teste.py requests_6592    # tarefas especificas
-    ./.venv/bin/python experimentos/opencode_teste.py --minutos 15 --porta 8139
+    ./.venv/bin/python experimentos/03_opencode/scripts/opencode_teste.py                  # todas com snapshot
+    ./.venv/bin/python experimentos/03_opencode/scripts/opencode_teste.py requests_6592    # tarefas especificas
+    ./.venv/bin/python experimentos/03_opencode/scripts/opencode_teste.py --minutos 15 --porta 8139
 """
 
 from __future__ import annotations
@@ -28,18 +28,27 @@ import tarfile
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
+COMUM = ROOT / "experimentos" / "comum"
+sys.path.insert(0, str(COMUM / "src"))
 
 from verificar_patch import verificar as verificar_swe  # noqa: E402
 
-BASE = ROOT / "artefatos" / "opencode"
-SNAPSHOTS = ROOT / "dados" / "snapshots"
+BASE = COMUM / "artefatos" / "opencode"
+SNAPSHOTS = COMUM / "dados" / "snapshots"
 PY = str(ROOT / ".venv" / "bin" / "python")
 
 MODELO_OPENCODE = "studio/gemma31b"  # o proxy reescreve para google/gemma-4-31b-it
 
-OP_BIN = str(ROOT / "bin" / "opencode-swe")
+OP_BIN = str(ROOT / "experimentos" / "03_opencode" / "bin" / "opencode-swe")
 if not Path(OP_BIN).exists():
     OP_BIN = "/root/.opencode/bin/opencode"
 if not Path(OP_BIN).exists():
@@ -75,7 +84,7 @@ def carregar_tarefas(pedidas: list[str]) -> list[dict]:
     """Carrega as tarefas pedidas que tenham snapshot local."""
     com_snapshot = {p.stem for p in SNAPSHOTS.glob("*.tgz")}
     tarefas = []
-    for linha in (ROOT / "dados" / "tasks.jsonl").read_text().splitlines():
+    for linha in (COMUM / "dados" / "tasks.jsonl").read_text().splitlines():
         d = json.loads(linha)
         if d["instance_id"] in com_snapshot and (not pedidas or d["instance_id"] in pedidas):
             tarefas.append(d)
@@ -458,7 +467,7 @@ def main() -> None:
 
     proxy = None
     if not args.local and not args.base_url:
-        sys.path.insert(0, str(ROOT / "experimentos"))
+        sys.path.insert(0, str(COMUM / "avaliacao"))
         from avaliar_local import iniciar_proxy  # reutiliza o mesmo proxy
         proxy = iniciar_proxy(args.porta, destino=args.destino)
     resultados = []

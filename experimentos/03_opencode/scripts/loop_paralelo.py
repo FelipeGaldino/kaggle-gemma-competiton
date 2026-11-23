@@ -16,10 +16,10 @@ O session.jsonl do melhor agente vira dado de treino do LoRA (formato que o
 src/opencode_para_sft.py ja consome).
 
 Uso:
-  ./.venv/bin/python experimentos/loop_paralelo.py                    # todas com snapshot
-  ./.venv/bin/python experimentos/loop_paralelo.py requests_6592 httpx_3672
-  ./.venv/bin/python experimentos/loop_paralelo.py --agentes 4 --minutos 12
-  ./.venv/bin/python experimentos/loop_paralelo.py --refazer           # ignora tarefas ja resolvidas
+  ./.venv/bin/python experimentos/03_opencode/scripts/loop_paralelo.py                    # todas com snapshot
+  ./.venv/bin/python experimentos/03_opencode/scripts/loop_paralelo.py requests_6592 httpx_3672
+  ./.venv/bin/python experimentos/03_opencode/scripts/loop_paralelo.py --agentes 4 --minutos 12
+  ./.venv/bin/python experimentos/03_opencode/scripts/loop_paralelo.py --refazer           # ignora tarefas ja resolvidas
 """
 
 from __future__ import annotations
@@ -34,9 +34,19 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "experimentos"))
+def _achar_raiz() -> Path:
+    p = Path(__file__).resolve()
+    for pai in (p, *p.parents):
+        if (pai / "config.py").exists():
+            return pai
+    raise RuntimeError("raiz do projeto (config.py) nao encontrada")
+
+
+ROOT = _achar_raiz()
+COMUM = ROOT / "experimentos" / "comum"
+sys.path.insert(0, str(COMUM / "src"))
+sys.path.insert(0, str(COMUM / "avaliacao"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # opencode_teste na mesma pasta
 
 from opencode_teste import (  # noqa: E402
     MODELO_OPENCODE,
@@ -48,9 +58,9 @@ from opencode_teste import (  # noqa: E402
 )
 from verificar_patch import verificar as verificar_swe  # noqa: E402
 
-SNAPSHOTS = ROOT / "dados" / "snapshots"
-LOOP = ROOT / "artefatos" / "loop"
-LOOP_RAW = ROOT / "artefatos" / "loop_raw"
+SNAPSHOTS = COMUM / "dados" / "snapshots"
+LOOP = COMUM / "artefatos" / "loop"
+LOOP_RAW = COMUM / "artefatos" / "loop_raw"
 
 VERIF_LOCK = threading.Lock()  # evita corrida na criacao do venv por repo
 
@@ -60,7 +70,7 @@ def carregar_tarefas(pedidas: list[str]) -> list[dict]:
     """Tarefas pedidas que tenham snapshot local."""
     com_snapshot = {p.stem for p in SNAPSHOTS.glob("*.tgz")}
     tarefas = []
-    for linha in (ROOT / "dados" / "tasks.jsonl").read_text().splitlines():
+    for linha in (COMUM / "dados" / "tasks.jsonl").read_text().splitlines():
         d = json.loads(linha)
         if d["instance_id"] in com_snapshot and (not pedidas or d["instance_id"] in pedidas):
             tarefas.append(d)
@@ -230,9 +240,9 @@ def main() -> None:
     (LOOP / "resumo.json").write_text(json.dumps(placar, indent=2, ensure_ascii=False))
     print("Proximos passos:")
     print("  1. converter resolvidas em dados de treino: "
-          "./.venv/bin/python src/opencode_para_sft.py artefatos/loop")
+          "./.venv/bin/python experimentos/02_lora/scripts/opencode_para_sft.py experimentos/comum/artefatos/loop")
     print("  2. treinar o LoRA (Kaggle/RunPod) e montar: "
-          "./.venv/bin/python src/montar_submissao.py")
+          "./.venv/bin/python experimentos/01_submissao_adk/scripts/montar_submissao.py")
     print("  3. enviar: kaggle competitions submit gemma-4-developer-agent "
           "-f artefatos/submission.zip -m 'loop opencode'")
 
