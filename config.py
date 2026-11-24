@@ -48,10 +48,14 @@ HARNESS = COMUM / "harness"
 NUCLEO = COMUM / "src"
 AVALIACAO = COMUM / "avaliacao"
 
+# conjunto de testes local (dados publicos da competicao, na raiz)
+TESTES = ROOT / "data-tests"
+SNAPSHOTS = TESTES / "snapshots"
+
 # submissao ADK atual (experimento 01)
 SUBMISSION = ROOT / "experimentos" / "01_submissao_adk" / "submission"
 
-for p in (DADOS, ARTEFATOS, HARNESS, NUCLEO, AVALIACAO, SUBMISSION):
+for p in (DADOS, ARTEFATOS, HARNESS, NUCLEO, AVALIACAO, SUBMISSION, TESTES):
     p.mkdir(exist_ok=True)
 
 
@@ -66,7 +70,7 @@ def resolver(nome, pasta="artefatos"):
 
 
 # caminhos principais
-TAREFAS = DADOS / "tasks.jsonl"           # 129 tarefas publicas (com patch+testes)
+TAREFAS = TESTES / "tasks.jsonl"          # 129 tarefas publicas (com patch+testes)
 HARNESS_README = DADOS / "HARNESS_README.md"  # guia tecnico do harness
 LISTA_ARQUIVOS = ARTEFATOS / "lista_arquivos.json"
 SUBMISSION_ZIP = ARTEFATOS / "submission.zip"  # zip final para enviar

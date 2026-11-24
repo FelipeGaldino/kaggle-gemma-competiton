@@ -36,7 +36,7 @@ ROOT = _achar_raiz()
 COMUM = ROOT / "experimentos" / "comum"
 sys.path.insert(0, str(COMUM / "src"))
 
-SNAPSHOTS = COMUM / "dados" / "snapshots"
+SNAPSHOTS = ROOT / "data-tests" / "snapshots"
 RESULTADOS = COMUM / "artefatos" / "avaliacao"
 PY = str(ROOT / ".venv" / "bin" / "python")
 
@@ -118,7 +118,7 @@ def rodar_tarefa(task_id: str, models_yaml: Path,
     b = {**BUDGET, **(budget or {})}
     cmd = [
         PY, "-m", "swegemma.cli", "eval",
-        "--tasks", str(COMUM / "dados" / "tasks.jsonl"),
+        "--tasks", str(ROOT / "data-tests" / "tasks.jsonl"),
         "--snapshots-dir", str(SNAPSHOTS),
         "--submission-dir", str(submissao or (ROOT / "experimentos" / "01_submissao_adk" / "submission")),
         "--results-dir", str(pasta),
@@ -160,7 +160,7 @@ def resumo_tarefa(task_id: str, resultados_dir: Path | None = None) -> dict:
             sys.path.insert(0, str(COMUM / "src"))
             from verificar_patch import verificar as verificar_swe
             test_patch = ""
-            for linha in (COMUM / "dados" / "tasks.jsonl").read_text().splitlines():
+            for linha in (TESTES / "tasks.jsonl").read_text().splitlines():
                 d = json.loads(linha)
                 if d["instance_id"] == task_id:
                     test_patch = d.get("test_patch", "")

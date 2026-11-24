@@ -46,6 +46,7 @@ def _achar_raiz() -> Path:
 
 ROOT = _achar_raiz()
 DADOS = ROOT / "experimentos" / "comum" / "dados"
+TESTES = ROOT / "data-tests"          # snapshots + tasks.jsonl (dados publicos)
 
 # venv de verificacao reaproveitado por repositorio (rapido nas rodadas seguintes)
 VENVS = Path(tempfile.gettempdir()) / "swe_verificacao_venvs"
@@ -272,7 +273,7 @@ def main() -> None:
     args = parser.parse_args()
 
     snap = Path(args.snapshot)
-    candidata = DADOS / "snapshots" / f"{args.snapshot}.tgz"
+    candidata = TESTES / "snapshots" / f"{args.snapshot}.tgz"
     if candidata.exists():
         snap = candidata
 
@@ -281,12 +282,12 @@ def main() -> None:
     task_id = args.task_id
     # se o argumento corresponde a um task_id conhecido, usa como task_id
     if not task_id:
-        for linha in (DADOS / "tasks.jsonl").read_text().splitlines():
+        for linha in (TESTES / "tasks.jsonl").read_text().splitlines():
             if args.snapshot in linha:
                 task_id = args.snapshot
                 break
     if task_id:
-        for linha in (DADOS / "tasks.jsonl").read_text().splitlines():
+        for linha in (TESTES / "tasks.jsonl").read_text().splitlines():
             d = json.loads(linha)
             if d["instance_id"] == task_id:
                 test_patch = d.get("test_patch", "")
