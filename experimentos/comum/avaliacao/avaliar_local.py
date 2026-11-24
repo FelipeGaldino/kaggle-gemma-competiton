@@ -36,7 +36,8 @@ ROOT = _achar_raiz()
 COMUM = ROOT / "experimentos" / "comum"
 sys.path.insert(0, str(COMUM / "src"))
 
-SNAPSHOTS = ROOT / "data-tests" / "snapshots"
+TESTES = ROOT / "data-tests"
+SNAPSHOTS = TESTES / "snapshots"
 RESULTADOS = COMUM / "artefatos" / "avaliacao"
 PY = str(ROOT / ".venv" / "bin" / "python")
 
