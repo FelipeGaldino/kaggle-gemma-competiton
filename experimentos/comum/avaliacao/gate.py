@@ -118,6 +118,8 @@ def main() -> None:
     parser.add_argument("--minutos", type=float, default=7,
                         help="fallback de minutos quando a variante nao define eval_config")
     parser.add_argument("--porta", type=int, default=8143)
+    parser.add_argument("--canal", choices=["openrouter", "zai", "studio"], default="openrouter",
+                        help="openrouter (pago) | zai (GLM via chave glm do .env) | studio (cota 16K TPM)")
     parser.add_argument("--modelo-api", default="gemma-4-31b-it",
                         help="id do modelo no provedor (ex.: gemma-4-31b-it:free para o canal gratuito)")
     args = parser.parse_args()
@@ -131,7 +133,7 @@ def main() -> None:
     pasta_gate.mkdir(parents=True, exist_ok=True)
     budget = {"max_tool_calls": args.chamadas, "max_time_minutes": args.minutos}
 
-    proxy = iniciar_proxy(args.porta, destino="openrouter")
+    proxy = iniciar_proxy(args.porta, destino=args.canal)
     agregados: dict[str, dict] = {}
     por_tarefa: dict[str, list[dict]] = {}
     try:
@@ -148,7 +150,7 @@ def main() -> None:
     linhas = [
         "# Portao de promocao — A/B de variantes",
         "",
-        f"Subset fixo: {len(tarefas)} tarefas | modelo: google/{args.modelo_api} via OpenRouter",
+        f"Subset fixo: {len(tarefas)} tarefas | canal {args.canal} (modelo-api: {args.modelo_api})",
         f"Budget: {args.chamadas} chamadas / {args.minutos} min por tarefa",
         "",
         "| variante | resolvidas | patches vazios | regressoes | erros de credito |",

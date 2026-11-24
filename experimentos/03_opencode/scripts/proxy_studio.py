@@ -34,6 +34,7 @@ from gemma_api import carregar_env  # noqa: E402
 DESTINOS = {
     "studio": "https://generativelanguage.googleapis.com/v1beta",
     "openrouter": "https://openrouter.ai/api/v1",
+    "zai": "https://api.z.ai/api/coding/paas/v4",
 }
 DESTINO = DESTINOS["studio"]
 MODELO_REESCRITO = None  # quando o destino exige outro id de modelo
@@ -227,6 +228,14 @@ def main() -> None:
         COTA_LIGADA = False
         if not Handler.api_key:
             raise SystemExit("chave openrouter nao encontrada no .env da raiz.")
+    elif args.destino == "zai":
+        # GLM via API do Z.ai (mesma chave/modelo do placar do swe-kit: glm-5.3-flash)
+        import os
+        Handler.api_key = env.get("glm") or ""
+        MODELO_REESCRITO = os.environ.get("SWE_RUN_ZAI_MODEL", "glm-5.3-flash")
+        COTA_LIGADA = False
+        if not Handler.api_key:
+            raise SystemExit("chave glm nao encontrada no .env da raiz.")
     else:
         Handler.api_key = env.get("key_studio") or ""
         # o opencode manda o apelido "gemma31b"; o AI Studio exige o nome real
