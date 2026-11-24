@@ -10,6 +10,7 @@ Organizacao por experimentos (2026-11):
   experimentos/02_lora/           -> treino do LoRA (kaggle/, runpod/, SFT)
   experimentos/03_opencode/       -> OpenCode melhorado (fork, loops de agente)
   experimentos/04_nova_solucao/   -> linha nova (design, swe-kit, repos estudados)
+  experimentos/05_adapter_oficial/-> adapters oficiais (baseline 0.20 + v3 por cima)
   experimentos/comum/             -> serve a todos:
       src/       nucleo compartilhado (juiz verificar_patch, download de dados)
       avaliacao/ gate do A/B e avaliador ADK local
