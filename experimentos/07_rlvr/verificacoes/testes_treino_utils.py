@@ -1,0 +1,121 @@
+"""Testes dos utilitários puros de treino do experimento 07 (sem torch/GPU).
+
+Nome fora do padrao pytest de proposito: o plugin swe-kit do OpenCode bloqueia
+arquivos test_*/pasta tests (guard global para snapshots SWE). Por isso este
+arquivo roda SEMPRE por caminho explicito:
+  ./.venv/bin/python -m pytest experimentos/07_rlvr/verificacoes/testes_treino_utils.py -v
+"""
+import sys
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(SRC))
+
+from treino_utils import (  # noqa: E402
+    PROMPT_TEMPLATE,
+    CacheVereditos,
+    batch_plan,
+    chave_cache,
+    escolher_tarefas_smoke,
+    extrair_patch,
+    montar_prompt,
+    selecionar_precisao,
+)
+
+
+def test_montar_prompt():
+    p = montar_prompt("Erro no parser")
+    assert p == PROMPT_TEMPLATE.format(prompt="Erro no parser")
+    assert "Erro no parser" in p
+    assert "git diff" in p
+
+
+def test_extrair_patch_multifile():
+    texto = (
+        "Analisei o codigo.\n\n"
+        "diff --git a/a.py b/a.py\n--- a/a.py\n+++ b/a.py\n@@ -1 +1 @@\n-x\n+y\n\n"
+        "diff --git a/b.py b/b.py\n--- a/b.py\n+++ b/b.py\n@@ -1 +1 @@\n-p\n+q\n"
+    )
+    patch = extrair_patch(texto)
+    # a linha em branco entre os blocos NÃO trunca: os DOIS saem completos
+    assert patch.startswith("diff --git a/a.py")
+    assert "diff --git a/b.py" in patch
+    assert "+q" in patch
+    assert "Analisei" not in patch
+
+
+def test_extrair_patch_ausente():
+    assert extrair_patch("resolvi assim: mudei o arquivo") == ""
+    assert extrair_patch("") == ""
+
+
+def test_chave_cache_deterministica():
+    k1 = chave_cache("t1", "diff --git a/x b/x")
+    k2 = chave_cache("t1", "diff --git a/x b/x")
+    k3 = chave_cache("t2", "diff --git a/x b/x")
+    assert k1 == k2
+    assert k1 != k3
+    assert len(k1) == 64  # sha256 hex
+
+
+def test_cache_vereditos_roundtrip(tmp_path):
+    caminho = tmp_path / "cache.json"
+    c1 = CacheVereditos(caminho)
+    c1.set("abc", {"resolved": True, "fail_to_pass": ["t"]})
+    c1.salvar()
+    c2 = CacheVereditos(caminho)
+    assert c2.get("abc") == {"resolved": True, "fail_to_pass": ["t"]}
+
+
+def test_cache_corrompido(tmp_path):
+    caminho = tmp_path / "cache.json"
+    caminho.write_text("{lixo nao json")
+    c = CacheVereditos(caminho)
+    c.carregar()  # não pode levantar
+    assert c.get("qualquer") is None
+
+
+def test_cache_arquivo_ausente(tmp_path):
+    c = CacheVereditos(tmp_path / "nao_existe.json")
+    c.carregar()
+    assert c.get("x") is None
+    c.set("x", {"resolved": False})
+    c.salvar()
+    assert CacheVereditos(tmp_path / "nao_existe.json").get("x") == {"resolved": False}
+
+
+def test_batch_plan():
+    assert batch_plan(4, 2) == (2, 2)
+    assert batch_plan(8, 8) == (8, 1)
+    # micro ajusta para BAIXO até dividir rollouts; produto == rollouts sempre
+    assert batch_plan(8, 3) == (2, 4)
+    assert batch_plan(8, 100) == (8, 1)
+    per, acc = batch_plan(6, 4)
+    assert per * acc == 6
+
+
+def test_selecionar_precisao():
+    assert selecionar_precisao(True) == {"bf16": True, "fp16": False}
+    assert selecionar_precisao(False) == {"bf16": False, "fp16": True}
+
+
+def test_escolher_tarefas_smoke():
+    rollouts = [
+        {"task_id": "a1", "reward": 1.0, "repo": "A", "patch_bytes": 500},
+        {"task_id": "a2", "reward": 1.0, "repo": "A", "patch_bytes": 100},
+        {"task_id": "b1", "reward": 1.0, "repo": "B", "patch_bytes": 10},
+        {"task_id": "a3", "reward": 0.3, "repo": "A", "patch_bytes": 5},
+    ]
+    tasks = [
+        {"instance_id": "a1", "repo": "A", "tem_snapshot": True},
+        {"instance_id": "a2", "repo": "A", "tem_snapshot": True},
+        {"instance_id": "b1", "repo": "B", "tem_snapshot": True},
+        {"instance_id": "a3", "repo": "A", "tem_snapshot": True},
+    ]
+    # repo mais comum entre reward 1.0 é A; patch_bytes crescente
+    assert escolher_tarefas_smoke(rollouts, tasks, 2) == ["a2", "a1"]
+    # sem snapshot, a tarefa sai
+    tasks_sem = [dict(t, tem_snapshot=False) if t["instance_id"] == "a2" else t for t in tasks]
+    assert escolher_tarefas_smoke(rollouts, tasks_sem, 2) == ["a1"]
+    # n maior que o disponível devolve o que tem
+    assert escolher_tarefas_smoke(rollouts, tasks_sem, 5) == ["a1"]

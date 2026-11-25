@@ -1,0 +1,106 @@
+"""Utilitários puros do treino GRPO (experimento 07) — só stdlib, sem torch.
+
+Tudo aqui é testável no Mac sem GPU; o treino (scripts/treinar_grpo.py)
+importa este módulo tanto no repo quanto no bundle flat do Colab.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+PROMPT_TEMPLATE = "{prompt}\n\nRespond with ONLY the git diff patch that fixes the bug. Do not explain."
+
+
+def montar_prompt(problem: str) -> str:
+    return PROMPT_TEMPLATE.format(prompt=problem)
+
+
+def extrair_patch(texto: str) -> str:
+    """Do 1º `diff --git` até o fim do texto (o regex antigo truncava na 1ª
+    linha em branco e quebrava patch multi-arquivo). "" se não tem diff."""
+    idx = texto.find("diff --git")
+    if idx < 0:
+        return ""
+    return texto[idx:].strip()
+
+
+def chave_cache(task_id: str, patch: str) -> str:
+    return hashlib.sha256(f"{task_id}\x00{patch}".encode("utf-8")).hexdigest()
+
+
+class CacheVereditos:
+    """Cache de vereditos do juiz em JSON (sobrevive a restart da sessão).
+
+    Atômico no salvar (tmp + rename); arquivo ausente ou corrompido vira
+    cache vazio, sem exceção — treino nunca morre por cache ruim.
+    """
+
+    def __init__(self, caminho: Path):
+        self.caminho = Path(caminho)
+        self._dados: dict = {}
+        self.carregar()  # carrega na construção: sem risco de sobrescrever esquecido
+
+    def carregar(self) -> None:
+        self._dados = {}
+        try:
+            bruto = json.loads(self.caminho.read_text())
+            if isinstance(bruto, dict):
+                self._dados = bruto
+        except (OSError, ValueError):
+            pass
+
+    def get(self, chave: str) -> dict | None:
+        v = self._dados.get(chave)
+        return v if isinstance(v, dict) else None
+
+    def set(self, chave: str, veredito: dict) -> None:
+        self._dados[chave] = veredito
+
+    def salvar(self) -> None:
+        self.caminho.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.caminho.with_suffix(self.caminho.suffix + ".tmp")
+        tmp.write_text(json.dumps(self._dados, ensure_ascii=False))
+        tmp.replace(self.caminho)
+
+
+def batch_plan(rollouts: int, micro: int) -> tuple[int, int]:
+    """(per_device_train_batch_size, gradient_accumulation_steps) tal que o
+    produto == rollouts (o GRPOTrainer exige num_generations dividindo o batch
+    efetivo). micro maior que rollouts é capado; micro que não divide rollouts
+    ajusta para BAIXO até dividir."""
+    if rollouts < 1:
+        raise ValueError("rollouts >= 1")
+    micro = max(1, min(micro, rollouts))
+    while rollouts % micro:
+        micro -= 1
+    return micro, rollouts // micro
+
+
+def selecionar_precisao(bf16_suportado: bool) -> dict:
+    """T4 (Colab grátis) não tem bf16 → fp16; L4/A100 → bf16."""
+    return {"bf16": bool(bf16_suportado), "fp16": not bf16_suportado}
+
+
+def escolher_tarefas_smoke(
+    linhas_rollouts: list[dict], linhas_tasks: list[dict], n: int
+) -> list[str]:
+    """Escolhe as tarefas do smoke: reward == 1.0 → repo mais comum entre elas
+    (desempate alfabético) → precisa tem_snapshot → patch_bytes crescente → n.
+    Espera rollouts de UMA variante só (arquivo rollouts_<run>_<variante>.jsonl).
+    """
+    boas = [r for r in linhas_rollouts if r.get("reward") == 1.0]
+    if not boas or n <= 0:
+        return []
+    por_id = {t["instance_id"]: t for t in linhas_tasks}
+    contagem = Counter(r.get("repo") or "?" for r in boas)
+    repo = sorted(contagem.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    candidatos = [
+        r
+        for r in boas
+        if (r.get("repo") or "?") == repo
+        and (por_id.get(r["task_id"]) or {}).get("tem_snapshot", True)
+    ]
+    candidatos.sort(key=lambda r: (r.get("patch_bytes") or 0, r["task_id"]))
+    return [r["task_id"] for r in candidatos[:n]]
