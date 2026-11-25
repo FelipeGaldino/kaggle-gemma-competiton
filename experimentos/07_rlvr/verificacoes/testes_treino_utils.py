@@ -23,6 +23,7 @@ from treino_utils import (  # noqa: E402
     aplicar_patch_turing,
     dtype_modelo,
     montar_prompt,
+    patchar_kernel_turing,
     selecionar_precisao,
     tem_bf16_real,
     texto_de_completion,
@@ -197,6 +198,29 @@ def test_aplicar_patch_turing():
     mudou2 = aplicar_patch_turing(modulo2, True, torch_falso)
     assert mudou2 is False
     assert modulo2._addmm_fp32("x", "y", "z") == "original"
+
+
+def test_patchar_kernel_turing(tmp_path):
+    MARCA = "torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
+    kernel = tmp_path / "chunked_logprob.py"
+    kernel.write_text(f"def backward():\n    {MARCA}\n")
+
+    # sem bf16: remove o out_dtype do arquivo
+    assert patchar_kernel_turing(kernel, False) is True
+    texto = kernel.read_text()
+    assert "out_dtype" not in texto
+    assert "torch.addmm(acc, a, b, out=acc)" in texto
+
+    # idempotente: rodar de novo não duplica nem quebra
+    assert patchar_kernel_turing(kernel, False) is False
+
+    # com bf16 (L4/A100): não mexe no arquivo
+    kernel.write_text(f"def backward():\n    {MARCA}\n")
+    assert patchar_kernel_turing(kernel, True) is False
+    assert "out_dtype" in kernel.read_text()
+
+    # arquivo ausente: falso sem explodir
+    assert patchar_kernel_turing(tmp_path / "nao_existe.py", False) is False
 
 
 def test_vereditos_do_batch_dedup_e_cache(tmp_path):

@@ -53,7 +53,6 @@ def main() -> None:
     parser.add_argument("--peft", choices=["dora", "lora"], default="dora", help="DoRA e o alvo (paper ICML 2026); lora e fallback no 4-bit")
     parser.add_argument("--4bit", dest="quant4", action="store_true", help="QLoRA (base em 4-bit NF4)")
     parser.add_argument("--cache", help="cache de vereditos (default: <saida.parent>/cache_vereditos.json)")
-    parser.add_argument("--sem-pinos", action="store_true", help="não fixa a pilha antiga em GPU sem bf16 (use em L4/A100)")
     parser.add_argument("--aceito", action="store_true", help="confirma: quero gastar GPU de verdade")
     args = parser.parse_args()
 
@@ -65,23 +64,19 @@ def main() -> None:
     except ImportError as e:
         sys.exit(f"dependencia ausente ({e}); pip install torch")
 
-    from treino_utils import selecionar_precisao, tem_bf16_real  # noqa: E402
+    from treino_utils import patchar_kernel_turing, selecionar_precisao, tem_bf16_real  # noqa: E402
     capability = torch.cuda.get_device_capability() if torch.cuda.is_available() else None
     precisao = selecionar_precisao(tem_bf16_real(capability))
 
-    if not precisao["bf16"] and not args.sem_pinos:
-        # T4/Turing: o trl 1.x usa kernels bf16 que exigem Ampere+ (cc>=8).
-        # Fixa a pilha comprovada em Turing antes de importar trl.
-        import subprocess
+    # T4/Turing (cc<8): o kernel de log-prob do trl 1.x usa addmm bf16->fp32,
+    # que só existe em Ampere+. Patch NO ARQUIVO (antes de importar trl):
+    # sem out_dtype, acumula em bf16 — suportado em Turing.
+    import sysconfig
 
-        print("GPU sem bf16 real (capability", capability, ") — fixando pilha compatível (trl 0.17 / peft 0.14 / transformers 4.55)...")
-        resultado = subprocess.run(
-            [sys.executable, "-m", "pip", "install", "-q",
-             "trl==0.17.0", "peft==0.14.0", "transformers==4.55.4"],
-            check=False,
-        )
-        if resultado.returncode != 0:
-            sys.exit("o pip do pin falhou — rode 'pip install trl==0.17.0 peft==0.14.0 transformers==4.55.4' manualmente e re-execute")
+    patchar_kernel_turing(
+        Path(sysconfig.get_paths()["purelib"]) / "trl" / "kernels" / "chunked_logprob.py",
+        precisao["bf16"],
+    )
 
     try:
         import transformers
@@ -89,12 +84,11 @@ def main() -> None:
         from peft import LoraConfig
         from trl import GRPOConfig, GRPOTrainer
     except ImportError as e:
-        sys.exit(f"dependencia ausente ({e}); pip install 'trl>=0.17' 'peft>=0.14' bitsandbytes datasets")
+        sys.exit(f"dependencia ausente ({e}); pip install 'trl>=1.16' 'peft>=0.14' bitsandbytes datasets")
 
     from reward import reward_de_veredito, veredito_de_patch  # noqa: E402
     from treino_utils import (  # noqa: E402
         CacheVereditos,
-        aplicar_patch_turing,
         batch_plan,
         chave_cache,
         extrair_patch,
@@ -203,18 +197,6 @@ def main() -> None:
         train_dataset=dataset,
         peft_config=peft_config,
     )
-
-    # T4/Turing (cc<8): o kernel de log-prob do trl usa addmm bf16->fp32, que
-    # só existe em Ampere+. Sem GPU bf16, trocamos por variante sem out_dtype.
-    # Em trl antigo (0.x) o módulo nem existe: silencioso.
-    try:
-        aplicar_patch_turing(
-            __import__("trl.kernels.chunked_logprob", fromlist=["_addmm_fp32"]),
-            precisao["bf16"],
-            torch,
-        )
-    except (ImportError, AttributeError, KeyError):
-        pass
 
     checkpoints = sorted(
         Path(config.output_dir).glob("checkpoint-*"),

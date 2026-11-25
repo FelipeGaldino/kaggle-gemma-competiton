@@ -158,6 +158,26 @@ def dtype_modelo(bf16_suportado: bool) -> str:
     return "auto" if bf16_suportado else "float16"
 
 
+MARCA_OUT_DTYPE = "torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
+
+
+def patchar_kernel_turing(caminho, bf16_suportado: bool) -> bool:
+    """Remove o `out_dtype=torch.float32` do addmm no kernel de log-prob do
+    trl 1.x (chunked_logprob.py) — bf16->fp32 em gemm só existe em Ampere+;
+    sem o out_dtype acumula em bf16, que Turing executa (precisão menor,
+    mecânica igual). Patch NO ARQUIVO: sobrevive a qualquer binding de
+    import. Rodar ANTES de importar trl. Idempotente. Devolve True se mexeu.
+    """
+    caminho = Path(caminho)
+    if bf16_suportado or not caminho.exists():
+        return False
+    texto = caminho.read_text()
+    if MARCA_OUT_DTYPE not in texto:
+        return False
+    caminho.write_text(texto.replace(MARCA_OUT_DTYPE, "torch.addmm(acc, a, b, out=acc)"))
+    return True
+
+
 def aplicar_patch_turing(modulo, bf16_suportado: bool, torch_mod) -> bool:
     """Substitui _addmm_fp32 do trl.kernels.chunked_logprob por uma variante
     sem out_dtype=fp32 quando a GPU não tem bf16 nativo (T4, cc 7.5) — o
