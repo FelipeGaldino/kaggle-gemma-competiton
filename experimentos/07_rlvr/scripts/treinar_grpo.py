@@ -75,11 +75,13 @@ def main() -> None:
         import subprocess
 
         print("GPU sem bf16 real (capability", capability, ") — fixando pilha compatível (trl 0.17 / peft 0.14 / transformers 4.55)...")
-        subprocess.run(
+        resultado = subprocess.run(
             [sys.executable, "-m", "pip", "install", "-q",
              "trl==0.17.0", "peft==0.14.0", "transformers==4.55.4"],
             check=False,
         )
+        if resultado.returncode != 0:
+            sys.exit("o pip do pin falhou — rode 'pip install trl==0.17.0 peft==0.14.0 transformers==4.55.4' manualmente e re-execute")
 
     try:
         import transformers
