@@ -165,7 +165,8 @@ def main() -> None:
         "seed": 42,
         "logging_steps": 5,
         "save_steps": 10,
-        "report_to": [],
+        "report_to": ["tensorboard"],  # métricas (loss/reward) persistidas no Drive
+        "logging_dir": str(Path(args.saida) / "logs"),
         "model_init_kwargs": init_kwargs,
     }
     config = GRPOConfig(**kws_validos(config_kwargs, set(inspect.signature(GRPOConfig.__init__).parameters)))
