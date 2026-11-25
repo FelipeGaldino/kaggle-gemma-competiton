@@ -1,30 +1,39 @@
 #!/usr/bin/env python3
-"""Treino GRPO com DoRA sobre o base QAT da competicao (experimento 07, fase F3).
+"""Treino GRPO com PEFT sobre o base da competicao (experimento 07, fase F3).
 
-DEVE rodar numa maquina com GPU (RunPad/Kaggle), NAO no Mac. Requer:
-  pip install trl peft transformers datasets torch   (versoes em docs/DECISOES.md)
+Roda em GPU (Colab L4/T4, RunPod), NAO no Mac. A recompensa e o juiz
+(comum/src/verificar_patch.py via reward.py) com CACHE EM DISCO por hash do
+patch — patch identico nao re-julga — e julgamento em 2 threads (o juiz e
+subprocess; threads bastam). Retomada: re-executar com a mesma --saida
+continua do ultimo checkpoint-*.
 
-Recompensa: reward_de_veredito (src/reward.py) — o juiz verificar_patch roda
-DENTRO do treino (1 chamada por rollout). Custa ~1-2 min/rollout: planejar
-batch x epocas com esse custo em mente (docs/DECISOES.md tem a conta).
+Layouts suportados (sys.path inclui a pasta do proprio script e ../src):
+  repo:   experimentos/07_rlvr/scripts/treinar_grpo.py  (+ ../src)
+  bundle: flat no Colab — todos os .py na MESMA pasta do script
 
-Guarda: exige --aceito para iniciar (treino e caro e irreversivel em quota).
+Uso (smoke no Colab, T4, 12b):
+  python treinar_grpo.py --modelo google/gemma-4-12b-it \
+    --dados /content/smoke/tasks_subset.jsonl --testes /content/smoke \
+    --saida /content/drive/MyDrive/rlvr_smoke/run1 --passos 20 \
+    --rollouts 4 --micro-batch 2 --peft lora --4bit --aceito
 
-Uso (exemplo RunPod, 1x L4 24GB, QLoRA/DoRA 4-bit):
-  python3 scripts/treinar_grpo.py \
-    --modelo google/gemma-4-31b-it-qat-w4a16-ct \
-    --dados experimentos/07_rlvr/dados/tarefas_prompts.jsonl \
-    --saida experimentos/07_rlvr/adapters/lora_v7_run1 \
-    --rank 16 --passos 150 --aceito
+Uso (treino real, L4/A100, 31B QAT):
+  python treinar_grpo.py --modelo google/gemma-4-31b-it-qat-w4a16-ct \
+    --dados tarefas_prompts.jsonl --passos 50 --rollouts 8 --micro-batch 4 \
+    --peft dora --4bit --aceito
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RAIZ / "experimentos" / "07_rlvr" / "src"))
+PROPRIO = Path(__file__).resolve().parent
+sys.path.insert(0, str(PROPRIO))
+sys.path.insert(0, str(PROPRIO.parent / "src"))
 
 
 def main() -> None:
@@ -32,12 +41,18 @@ def main() -> None:
     parser.add_argument("--modelo", default="google/gemma-4-31b-it-qat-w4a16-ct")
     parser.add_argument("--dados", default=str(RAIZ / "experimentos/07_rlvr/dados/tarefas_prompts.jsonl"))
     parser.add_argument("--saida", default=str(RAIZ / "experimentos/07_rlvr/adapters/lora_v7_run1"))
-    parser.add_argument("--rank", type=int, default=16, help="rank do DoRA (8-16 por docs/DECISOES.md)")
+    parser.add_argument("--testes", default=str(RAIZ / "data-tests"), help="pasta com tasks.jsonl + snapshots/")
+    parser.add_argument("--rank", type=int, default=16, help="rank do PEFT (8-16 por docs/DECISOES.md)")
     parser.add_argument("--alfa", type=int, default=16)
-    parser.add_argument("--rollouts", type=int, default=8, help="rollouts por prompt (G do GRPO)")
+    parser.add_argument("--rollouts", type=int, default=4, help="rollouts por prompt (G do GRPO)")
+    parser.add_argument("--micro-batch", type=int, default=2, help="batch por passo de GPU (ajustado ate dividir rollouts)")
     parser.add_argument("--passos", type=int, default=150)
     parser.add_argument("--lr", type=float, default=1e-5)
-    parser.add_argument("--4bit", dest="quant4", action="store_true", help="QLoRA (base em 4-bit, -69%% VRAM)")
+    parser.add_argument("--max-prompt", type=int, default=2048)
+    parser.add_argument("--max-completion", type=int, default=1024)
+    parser.add_argument("--peft", choices=["dora", "lora"], default="dora", help="DoRA e o alvo (paper ICML 2026); lora e fallback no 4-bit")
+    parser.add_argument("--4bit", dest="quant4", action="store_true", help="QLoRA (base em 4-bit NF4)")
+    parser.add_argument("--cache", help="cache de vereditos (default: <saida.parent>/cache_vereditos.json)")
     parser.add_argument("--aceito", action="store_true", help="confirma: quero gastar GPU de verdade")
     args = parser.parse_args()
 
@@ -50,37 +65,31 @@ def main() -> None:
         from peft import LoraConfig
         from trl import GRPOConfig, GRPOTrainer
     except ImportError as e:
-        sys.exit(f"dependencia ausente ({e}); veja docs/DECISOES.md § ambiente")
+        sys.exit(f"dependencia ausente ({e}); pip install 'trl>=1.16' 'peft>=0.14' bitsandbytes datasets")
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "experimentos" / "comum" / "src"))
-    sys.path.insert(0, str(RAIZ / "experimentos" / "07_rlvr" / "src"))
     from reward import reward_de_veredito, veredito_de_patch  # noqa: E402
+    from treino_utils import (  # noqa: E402
+        CacheVereditos,
+        batch_plan,
+        chave_cache,
+        extrair_patch,
+        montar_prompt,
+        selecionar_precisao,
+    )
 
-    # ---- dataset: prompt por linha ----
+    testes = Path(args.testes)
+    cache = CacheVereditos(Path(args.cache) if args.cache else Path(args.saida).parent / "cache_vereditos.json")
+    precisao = selecionar_precisao(torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False)
+
+    # ---- dataset: prompt por linha (aceita tarefas_prompts.jsonl e tasks_subset.jsonl) ----
     registros = [json.loads(l) for l in Path(args.dados).read_text().splitlines()]
-    dataset = Dataset.from_list([{"prompt": r["prompt"], "task_id": r["task_id"]} for r in registros])
-
-    # ---- reward: o juiz, com caminho do snapshot resolvido por task_id ----
-    testes = RAIZ / "data-tests"
-
-    def reward_func(prompts=None, completions=None, task_id=None, **_):
-        rewards = []
-        for tid, completion in zip(task_id, completions):
-            patch = extrair_patch(completion)
-            if not patch.strip():
-                rewards.append(0.0)
-                continue
-            test_patch = _test_patch_de(tid)
-            veredito = veredito_de_patch(testes / "snapshots" / f"{tid}.tgz", test_patch, patch)
-            nota = reward_de_veredito(veredito, patch_bytes=len(patch))
-            rewards.append(0.0 if nota is None else nota)
-        return rewards
-
-    # extrai o diff do texto final do agente (imita o submit_patch: git diff HEAD)
-    def extrair_patch(texto: str) -> str:
-        import re
-        m = re.search(r"(diff --git.*?)(?:\n\n|$)", texto, flags=re.S)
-        return m.group(1) if m else ""
+    dataset = Dataset.from_list([
+        {
+            "prompt": montar_prompt(r.get("prompt") or r.get("problem_statement", "")),
+            "task_id": r["task_id"],
+        }
+        for r in registros
+    ])
 
     _cache_test_patch: dict[str, str] = {}
 
@@ -94,28 +103,74 @@ def main() -> None:
             _cache_test_patch.setdefault(task_id, "")
         return _cache_test_patch[task_id]
 
-    # ---- configuracao DoRA (paper ICML 2026: DoRA > LoRA sob RLVR) ----
+    def _julgar(tid: str, patch: str) -> dict:
+        return veredito_de_patch(testes / "snapshots" / f"{tid}.tgz", _test_patch_de(tid), patch)
+
+    # ---- reward: o juiz, com cache em disco e 2 threads ----
+    def reward_func(prompts=None, completions=None, task_id=None, **_):
+        patches = [extrair_patch(c) for c in completions]
+        tids = list(task_id)
+        a_julgar = [
+            (i, tid, p)
+            for i, (tid, p) in enumerate(zip(tids, patches))
+            if p.strip() and cache.get(chave_cache(tid, p)) is None
+        ]
+        if a_julgar:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                fut_para_i = {pool.submit(_julgar, tid, p): i for i, tid, p in a_julgar}
+                vereditos = {fut_para_i[fut]: fut.result() for fut in fut_para_i}
+            for i, tid, p in a_julgar:
+                cache.set(chave_cache(tid, p), vereditos[i])
+            cache.salvar()  # a cada batch: sessao pode cair a qualquer momento
+        rewards = []
+        for tid, p in zip(tids, patches):
+            if not p.strip():
+                rewards.append(0.0)
+                continue
+            nota = reward_de_veredito(cache.get(chave_cache(tid, p)), patch_bytes=len(p))
+            rewards.append(0.0 if nota is None else nota)
+        return rewards
+
+    # ---- configuracao PEFT (DoRA por padrao: paper ICML 2026) ----
     peft_config = LoraConfig(
         r=args.rank,
         lora_alpha=args.alfa,
         lora_dropout=0.05,
         bias="none",
         task_type="CAUSAL_LM",
-        use_dora=True,
+        use_dora=(args.peft == "dora"),
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     )
+
+    micro, accum = batch_plan(args.rollouts, args.micro_batch)
+    init_kwargs: dict = {"torch_dtype": "auto", "device_map": "auto"}
+    if args.quant4:
+        from transformers import BitsAndBytesConfig
+
+        init_kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.bfloat16 if precisao["bf16"] else torch.float16,
+        )
 
     config = GRPOConfig(
         output_dir=str(Path(args.saida) / "checkpoint"),
         num_generations=args.rollouts,
+        per_device_train_batch_size=micro,
+        gradient_accumulation_steps=accum,
         max_steps=args.passos,
         learning_rate=args.lr,
-        per_device_train_batch_size=max(2, args.rollouts // 2),
+        max_prompt_length=args.max_prompt,
+        max_completion_length=args.max_completion,
         gradient_checkpointing=True,
-        bf16=True,
+        bf16=precisao["bf16"],
+        fp16=precisao["fp16"] and torch.cuda.is_available(),
+        seed=42,
         logging_steps=5,
-        save_steps=25,
+        save_steps=10,
         report_to=[],
+        model_init_kwargs=init_kwargs,
     )
 
     trainer = GRPOTrainer(
@@ -125,7 +180,12 @@ def main() -> None:
         train_dataset=dataset,
         peft_config=peft_config,
     )
-    trainer.train()
+
+    checkpoints = sorted(
+        Path(config.output_dir).glob("checkpoint-*"),
+        key=lambda p: int(p.name.rsplit("-", 1)[-1]) if p.name.rsplit("-", 1)[-1].isdigit() else 0,
+    )
+    trainer.train(resume_from_checkpoint=str(checkpoints[-1]) if checkpoints else None)
     trainer.save_model(str(Path(args.saida) / "adapter_final"))
     print(f"adapter salvo em {args.saida}/adapter_final — empacote com scripts/empacotar_adapter.py")
 
