@@ -184,11 +184,15 @@ def main() -> None:
 
     # T4/Turing (cc<8): o kernel de log-prob do trl usa addmm bf16->fp32, que
     # só existe em Ampere+. Sem GPU bf16, trocamos por variante sem out_dtype.
-    aplicar_patch_turing(
-        __import__("trl.kernels.chunked_logprob", fromlist=["_addmm_fp32"]),
-        precisao["bf16"],
-        torch,
-    )
+    # Em trl antigo (0.x) o módulo nem existe: silencioso.
+    try:
+        aplicar_patch_turing(
+            __import__("trl.kernels.chunked_logprob", fromlist=["_addmm_fp32"]),
+            precisao["bf16"],
+            torch,
+        )
+    except (ImportError, AttributeError, KeyError):
+        pass
 
     checkpoints = sorted(
         Path(config.output_dir).glob("checkpoint-*"),
