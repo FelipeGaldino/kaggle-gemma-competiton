@@ -20,6 +20,7 @@ from treino_utils import (  # noqa: E402
     extrair_patch,
     id_da_tarefa,
     kws_validos,
+    aplicar_patch_turing,
     dtype_modelo,
     montar_prompt,
     selecionar_precisao,
@@ -157,6 +158,34 @@ def test_dtype_modelo():
     assert dtype_modelo(False) == "float16"
     # L4/A100 (cc 8.0+): deixa o checkpoint no dtype nativo (bf16)
     assert dtype_modelo(True) == "auto"
+
+
+def test_aplicar_patch_turing():
+    import types
+
+    from treino_utils import aplicar_patch_turing
+
+    calls = []
+
+    def fake_addmm(acc, a, b, **kw):
+        calls.append(kw)
+        return acc
+
+    modulo = types.SimpleNamespace(_addmm_fp32=lambda acc, a, b: "original")
+    torch_falso = types.SimpleNamespace(addmm=fake_addmm)
+
+    # GPU sem bf16 (T4): patch aplicado, SEM out_dtype fp32
+    mudou = aplicar_patch_turing(modulo, False, torch_falso)
+    assert mudou is True
+    resultado = modulo._addmm_fp32("acc", "a", "b")
+    assert resultado == "acc"
+    assert calls == [{"out": "acc"}]  # out vai, mas NENHUM out_dtype fp32
+
+    # GPU com bf16 (L4/A100): patch NÃO aplica
+    modulo2 = types.SimpleNamespace(_addmm_fp32=lambda acc, a, b: "original")
+    mudou2 = aplicar_patch_turing(modulo2, True, torch_falso)
+    assert mudou2 is False
+    assert modulo2._addmm_fp32("x", "y", "z") == "original"
 
 
 def test_vereditos_do_batch_dedup_e_cache(tmp_path):

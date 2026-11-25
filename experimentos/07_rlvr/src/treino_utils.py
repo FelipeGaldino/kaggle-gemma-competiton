@@ -149,6 +149,21 @@ def dtype_modelo(bf16_suportado: bool) -> str:
     return "auto" if bf16_suportado else "float16"
 
 
+def aplicar_patch_turing(modulo, bf16_suportado: bool, torch_mod) -> bool:
+    """Substitui _addmm_fp32 do trl.kernels.chunked_logprob por uma variante
+    sem out_dtype=fp32 quando a GPU não tem bf16 nativo (T4, cc 7.5) — o
+    addmm bf16->fp32 só existe em Ampere+; sem o out_dtype, acumula em bf16
+    (precisão menor, mecânica igual). Devolve True se o patch foi aplicado."""
+    if bf16_suportado:
+        return False
+
+    def _addmm_turing(acc, a, b):
+        return torch_mod.addmm(acc, a, b, out=acc)
+
+    modulo._addmm_fp32 = _addmm_turing
+    return True
+
+
 def escolher_tarefas_smoke(
     linhas_rollouts: list[dict], linhas_tasks: list[dict], n: int
 ) -> list[str]:

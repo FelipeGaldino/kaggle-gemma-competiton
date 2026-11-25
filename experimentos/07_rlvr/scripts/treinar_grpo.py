@@ -71,9 +71,9 @@ def main() -> None:
     from reward import reward_de_veredito, veredito_de_patch  # noqa: E402
     from treino_utils import (  # noqa: E402
         CacheVereditos,
+        aplicar_patch_turing,
         batch_plan,
         chave_cache,
-        dtype_modelo,
         extrair_patch,
         id_da_tarefa,
         kws_validos,
@@ -138,10 +138,11 @@ def main() -> None:
     )
 
     micro, accum = batch_plan(args.rollouts, args.micro_batch)
-    # transformers >= 5 renomeou torch_dtype -> dtype
+    # transformers >= 5 renomeou torch_dtype -> dtype; e em T4 (sem bf16) o
+    # dtype precisa ser OBJETO torch.float16 (string pode ser ignorada)
     chave_dtype = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-    # T4 (sem bf16): modelo INTEIRO em fp16 — lm_head em bf16 quebra o kernel de log-prob do trl 1.18 em Turing
-    init_kwargs: dict = {chave_dtype: dtype_modelo(precisao["bf16"]), "device_map": "auto"}
+    valor_dtype = "auto" if precisao["bf16"] else torch.float16
+    init_kwargs: dict = {chave_dtype: valor_dtype, "device_map": "auto"}
     if args.quant4:
         from transformers import BitsAndBytesConfig
 
@@ -179,6 +180,14 @@ def main() -> None:
         args=config,
         train_dataset=dataset,
         peft_config=peft_config,
+    )
+
+    # T4/Turing (cc<8): o kernel de log-prob do trl usa addmm bf16->fp32, que
+    # só existe em Ampere+. Sem GPU bf16, trocamos por variante sem out_dtype.
+    aplicar_patch_turing(
+        __import__("trl.kernels.chunked_logprob", fromlist=["_addmm_fp32"]),
+        precisao["bf16"],
+        torch,
     )
 
     checkpoints = sorted(
