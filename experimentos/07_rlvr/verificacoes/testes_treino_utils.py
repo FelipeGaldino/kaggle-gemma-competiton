@@ -19,6 +19,7 @@ from treino_utils import (  # noqa: E402
     escolher_tarefas_smoke,
     extrair_patch,
     id_da_tarefa,
+    kws_validos,
     montar_prompt,
     selecionar_precisao,
     texto_de_completion,
@@ -141,6 +142,13 @@ def test_id_da_tarefa():
     # task_id tem prioridade quando os dois existem
     assert id_da_tarefa({"task_id": "a", "instance_id": "b"}) == "a"
     assert id_da_tarefa({}) == ""
+
+
+def test_kws_validos():
+    d = {"a": 1, "b": 2, "c": 3}
+    assert kws_validos(d, {"a", "c"}) == {"a": 1, "c": 3}
+    assert kws_validos(d, {"z"}) == {}
+    assert kws_validos({}, {"a"}) == {}
 
 
 def test_vereditos_do_batch_dedup_e_cache(tmp_path):

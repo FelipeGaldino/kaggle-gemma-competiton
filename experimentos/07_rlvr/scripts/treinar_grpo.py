@@ -25,6 +25,7 @@ Uso (treino real, L4/A100, 31B QAT):
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -60,6 +61,7 @@ def main() -> None:
 
     try:
         import torch
+        import transformers
         from datasets import Dataset
         from peft import LoraConfig
         from trl import GRPOConfig, GRPOTrainer
@@ -73,6 +75,7 @@ def main() -> None:
         chave_cache,
         extrair_patch,
         id_da_tarefa,
+        kws_validos,
         montar_prompt,
         selecionar_precisao,
         texto_de_completion,
@@ -134,7 +137,9 @@ def main() -> None:
     )
 
     micro, accum = batch_plan(args.rollouts, args.micro_batch)
-    init_kwargs: dict = {"torch_dtype": "auto", "device_map": "auto"}
+    # transformers >= 5 renomeou torch_dtype -> dtype
+    chave_dtype = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
+    init_kwargs: dict = {chave_dtype: "auto", "device_map": "auto"}
     if args.quant4:
         from transformers import BitsAndBytesConfig
 
@@ -145,24 +150,25 @@ def main() -> None:
             bnb_4bit_compute_dtype=torch.bfloat16 if precisao["bf16"] else torch.float16,
         )
 
-    config = GRPOConfig(
-        output_dir=str(Path(args.saida) / "checkpoint"),
-        num_generations=args.rollouts,
-        per_device_train_batch_size=micro,
-        gradient_accumulation_steps=accum,
-        max_steps=args.passos,
-        learning_rate=args.lr,
-        max_prompt_length=args.max_prompt,
-        max_completion_length=args.max_completion,
-        gradient_checkpointing=True,
-        bf16=precisao["bf16"],
-        fp16=precisao["fp16"] and torch.cuda.is_available(),
-        seed=42,
-        logging_steps=5,
-        save_steps=10,
-        report_to=[],
-        model_init_kwargs=init_kwargs,
-    )
+    config_kwargs = {
+        "output_dir": str(Path(args.saida) / "checkpoint"),
+        "num_generations": args.rollouts,
+        "per_device_train_batch_size": micro,
+        "gradient_accumulation_steps": accum,
+        "max_steps": args.passos,
+        "learning_rate": args.lr,
+        "max_prompt_length": args.max_prompt,
+        "max_completion_length": args.max_completion,
+        "gradient_checkpointing": True,
+        "bf16": precisao["bf16"],
+        "fp16": precisao["fp16"] and torch.cuda.is_available(),
+        "seed": 42,
+        "logging_steps": 5,
+        "save_steps": 10,
+        "report_to": [],
+        "model_init_kwargs": init_kwargs,
+    }
+    config = GRPOConfig(**kws_validos(config_kwargs, set(inspect.signature(GRPOConfig.__init__).parameters)))
 
     trainer = GRPOTrainer(
         model=args.modelo,

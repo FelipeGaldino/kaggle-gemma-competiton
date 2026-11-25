@@ -24,6 +24,12 @@ def id_da_tarefa(r: dict) -> str:
     return r.get("task_id") or r.get("instance_id") or ""
 
 
+def kws_validos(d: dict, assinatura) -> dict:
+    """Filtra kwargs para só passar os que a assinatura aceita — o Colab roda
+    TRL novo demais para o script: max_prompt_length saiu do GRPOConfig."""
+    return {k: v for k, v in d.items() if k in assinatura}
+
+
 def extrair_patch(texto: str) -> str:
     """Do 1º `diff --git` até o fim do texto (o regex antigo truncava na 1ª
     linha em branco e quebrava patch multi-arquivo). "" se não tem diff."""
