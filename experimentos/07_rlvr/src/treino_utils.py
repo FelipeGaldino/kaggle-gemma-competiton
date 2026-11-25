@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 PROMPT_TEMPLATE = "{prompt}\n\nRespond with ONLY the git diff patch that fixes the bug. Do not explain."
@@ -24,6 +25,51 @@ def extrair_patch(texto: str) -> str:
     if idx < 0:
         return ""
     return texto[idx:].strip()
+
+
+def texto_de_completion(c) -> str:
+    """Normaliza uma completion do TRL para texto puro.
+
+    Dataset texto (o nosso) entrega str; dataset chat entrega lista de
+    mensagens — nesse caso vale o conteúdo do último turno.
+    """
+    if isinstance(c, str):
+        return c
+    if isinstance(c, list) and c:
+        ultimo = c[-1]
+        if isinstance(ultimo, dict):
+            return str(ultimo.get("content") or "")
+        return str(ultimo)
+    return ""
+
+
+def vereditos_do_batch(
+    tids: list[str],
+    patches: list[str],
+    cache: CacheVereditos,
+    julgar,
+    workers: int = 2,
+) -> dict[str, dict]:
+    """Julga em pool os patches ausentes do cache, com DEDUP por chave (patch
+    idêntico no mesmo batch julga UMA vez — evita contenção no venv do juiz),
+    grava cada veredito no cache e salva ao fim. Devolve {chave: veredito}
+    só das chaves presentes; patch vazio não entra."""
+    chaves = {
+        i: chave_cache(t, p) for i, (t, p) in enumerate(zip(tids, patches)) if p.strip()
+    }
+    faltando: dict[str, int] = {}
+    for i, k in chaves.items():
+        if cache.get(k) is None:
+            faltando.setdefault(k, i)  # 1º índice de cada chave nova
+    if faltando:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            fut_para_k = {
+                pool.submit(julgar, tids[i], patches[i]): k for k, i in faltando.items()
+            }
+            for fut, k in fut_para_k.items():
+                cache.set(k, fut.result())
+        cache.salvar()  # a sessão pode cair a qualquer momento
+    return {k: v for k in set(chaves.values()) if (v := cache.get(k)) is not None}
 
 
 def chave_cache(task_id: str, patch: str) -> str:

@@ -20,6 +20,8 @@ from treino_utils import (  # noqa: E402
     extrair_patch,
     montar_prompt,
     selecionar_precisao,
+    texto_de_completion,
+    vereditos_do_batch,
 )
 
 
@@ -119,3 +121,38 @@ def test_escolher_tarefas_smoke():
     assert escolher_tarefas_smoke(rollouts, tasks_sem, 2) == ["a1"]
     # n maior que o disponível devolve o que tem
     assert escolher_tarefas_smoke(rollouts, tasks_sem, 5) == ["a1"]
+
+
+def test_texto_de_completion_formatos():
+    # TRL entrega completions como str (dataset texto) ou lista de mensagens (dataset chat)
+    assert texto_de_completion("diff --git a/x b/x") == "diff --git a/x b/x"
+    chat = [{"role": "user", "content": "q"}, {"role": "assistant", "content": "diff --git a/x b/x"}]
+    assert texto_de_completion(chat) == "diff --git a/x b/x"
+    assert texto_de_completion([]) == ""
+    assert texto_de_completion(None) == ""
+    assert texto_de_completion([{"role": "assistant"}]) == ""  # sem content
+
+
+def test_vereditos_do_batch_dedup_e_cache(tmp_path):
+    cache = CacheVereditos(tmp_path / "c.json")
+    chamadas = []
+
+    def julgar(tid, patch):
+        chamadas.append((tid, patch))
+        return {"resolved": True, "task": tid}
+
+    tids = ["t1", "t1", "t2"]
+    patches = ["diff --git A", "diff --git A", "diff --git B"]
+    vereditos = vereditos_do_batch(tids, patches, cache, julgar)
+    # patch idêntico no MESMO batch julga UMA vez (antes do cache existir)
+    assert len(chamadas) == 2, chamadas
+    assert vereditos[chave_cache("t1", "diff --git A")] == {"resolved": True, "task": "t1"}
+    assert cache.get(chave_cache("t2", "diff --git B"))["resolved"] is True
+    # segunda rodada: tudo do cache, zero chamadas novas
+    chamadas.clear()
+    vereditos_do_batch(tids, patches, cache, julgar)
+    assert chamadas == []
+    # patch vazio: não julga, não entra no mapa
+    chamadas.clear()
+    assert vereditos_do_batch(["t3"], [""], cache, julgar) == {}
+    assert chamadas == []

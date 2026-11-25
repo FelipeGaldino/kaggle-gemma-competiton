@@ -27,7 +27,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -75,6 +74,8 @@ def main() -> None:
         extrair_patch,
         montar_prompt,
         selecionar_precisao,
+        texto_de_completion,
+        vereditos_do_batch,
     )
 
     testes = Path(args.testes)
@@ -106,28 +107,17 @@ def main() -> None:
     def _julgar(tid: str, patch: str) -> dict:
         return veredito_de_patch(testes / "snapshots" / f"{tid}.tgz", _test_patch_de(tid), patch)
 
-    # ---- reward: o juiz, com cache em disco e 2 threads ----
+    # ---- reward: o juiz, com cache em disco, dedup por patch e 2 threads ----
     def reward_func(prompts=None, completions=None, task_id=None, **_):
-        patches = [extrair_patch(c) for c in completions]
         tids = list(task_id)
-        a_julgar = [
-            (i, tid, p)
-            for i, (tid, p) in enumerate(zip(tids, patches))
-            if p.strip() and cache.get(chave_cache(tid, p)) is None
-        ]
-        if a_julgar:
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                fut_para_i = {pool.submit(_julgar, tid, p): i for i, tid, p in a_julgar}
-                vereditos = {fut_para_i[fut]: fut.result() for fut in fut_para_i}
-            for i, tid, p in a_julgar:
-                cache.set(chave_cache(tid, p), vereditos[i])
-            cache.salvar()  # a cada batch: sessao pode cair a qualquer momento
+        patches = [extrair_patch(texto_de_completion(c)) for c in completions]
+        vereditos = vereditos_do_batch(tids, patches, cache, _julgar, workers=2)
         rewards = []
         for tid, p in zip(tids, patches):
             if not p.strip():
                 rewards.append(0.0)
                 continue
-            nota = reward_de_veredito(cache.get(chave_cache(tid, p)), patch_bytes=len(p))
+            nota = reward_de_veredito(vereditos.get(chave_cache(tid, p)), patch_bytes=len(p))
             rewards.append(0.0 if nota is None else nota)
         return rewards
 
