@@ -18,6 +18,12 @@ def montar_prompt(problem: str) -> str:
     return PROMPT_TEMPLATE.format(prompt=problem)
 
 
+def id_da_tarefa(r: dict) -> str:
+    """ID da tarefa em qualquer schema: tarefas_prompts.jsonl usa `task_id`;
+    tasks.jsonl (dados públicos, base do bundle do smoke) usa `instance_id`."""
+    return r.get("task_id") or r.get("instance_id") or ""
+
+
 def extrair_patch(texto: str) -> str:
     """Do 1º `diff --git` até o fim do texto (o regex antigo truncava na 1ª
     linha em branco e quebrava patch multi-arquivo). "" se não tem diff."""

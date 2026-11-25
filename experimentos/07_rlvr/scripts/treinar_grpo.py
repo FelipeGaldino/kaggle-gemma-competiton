@@ -72,6 +72,7 @@ def main() -> None:
         batch_plan,
         chave_cache,
         extrair_patch,
+        id_da_tarefa,
         montar_prompt,
         selecionar_precisao,
         texto_de_completion,
@@ -87,7 +88,7 @@ def main() -> None:
     dataset = Dataset.from_list([
         {
             "prompt": montar_prompt(r.get("prompt") or r.get("problem_statement", "")),
-            "task_id": r["task_id"],
+            "task_id": id_da_tarefa(r),
         }
         for r in registros
     ])
