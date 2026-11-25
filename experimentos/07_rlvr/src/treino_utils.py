@@ -141,6 +141,14 @@ def selecionar_precisao(bf16_suportado: bool) -> dict:
     return {"bf16": bool(bf16_suportado), "fp16": not bf16_suportado}
 
 
+def dtype_modelo(bf16_suportado: bool) -> str:
+    """dtype de carregamento do modelo. Em GPU sem bf16 (T4, cc 7.5) o modelo
+    vai INTEIRO para float16 — incluindo o lm_head, senão o kernel de log-prob
+    do trl 1.18 (bf16->fp32) quebra em Turing. Com bf16 (L4/A100, cc 8+), usa o
+    dtype nativo do checkpoint."""
+    return "auto" if bf16_suportado else "float16"
+
+
 def escolher_tarefas_smoke(
     linhas_rollouts: list[dict], linhas_tasks: list[dict], n: int
 ) -> list[str]:

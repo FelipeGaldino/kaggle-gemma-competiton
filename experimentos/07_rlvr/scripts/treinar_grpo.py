@@ -73,6 +73,7 @@ def main() -> None:
         CacheVereditos,
         batch_plan,
         chave_cache,
+        dtype_modelo,
         extrair_patch,
         id_da_tarefa,
         kws_validos,
@@ -139,7 +140,8 @@ def main() -> None:
     micro, accum = batch_plan(args.rollouts, args.micro_batch)
     # transformers >= 5 renomeou torch_dtype -> dtype
     chave_dtype = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-    init_kwargs: dict = {chave_dtype: "auto", "device_map": "auto"}
+    # T4 (sem bf16): modelo INTEIRO em fp16 — lm_head em bf16 quebra o kernel de log-prob do trl 1.18 em Turing
+    init_kwargs: dict = {chave_dtype: dtype_modelo(precisao["bf16"]), "device_map": "auto"}
     if args.quant4:
         from transformers import BitsAndBytesConfig
 

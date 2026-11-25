@@ -20,6 +20,7 @@ from treino_utils import (  # noqa: E402
     extrair_patch,
     id_da_tarefa,
     kws_validos,
+    dtype_modelo,
     montar_prompt,
     selecionar_precisao,
     texto_de_completion,
@@ -149,6 +150,13 @@ def test_kws_validos():
     assert kws_validos(d, {"a", "c"}) == {"a": 1, "c": 3}
     assert kws_validos(d, {"z"}) == {}
     assert kws_validos({}, {"a"}) == {}
+
+
+def test_dtype_modelo():
+    # T4 (cc 7.5) não roda o kernel bf16 do trl 1.18: modelo inteiro em float16
+    assert dtype_modelo(False) == "float16"
+    # L4/A100 (cc 8.0+): deixa o checkpoint no dtype nativo (bf16)
+    assert dtype_modelo(True) == "auto"
 
 
 def test_vereditos_do_batch_dedup_e_cache(tmp_path):
