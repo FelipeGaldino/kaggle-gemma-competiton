@@ -158,25 +158,35 @@ def dtype_modelo(bf16_suportado: bool) -> str:
     return "auto" if bf16_suportado else "float16"
 
 
-MARCA_OUT_DTYPE = "torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
+MARCA_OUT_DTYPE = "out_dtype=torch.float32"
+LINHA_V1 = "torch.addmm(acc, a, b, out=acc)"
 LINHA_TURING = "return acc + (a @ b)"
 
 
 def patchar_kernel_turing(caminho, bf16_suportado: bool) -> bool:
-    """Troca o addmm com `out_dtype=fp32` do kernel de log-prob do trl 1.x
-    (chunked_logprob.py) pela variante Turing: produto em meia precisão somado
-    ao acumulador fp32 — bf16/fp16->fp32 via out_dtype só existe em Ampere+.
-    Patch NO ARQUIVO: sobrevive a qualquer binding de import. Rodar ANTES de
-    importar trl. Idempotente. Devolve True se mexeu.
+    """Converte o addmm do kernel de log-prob do trl 1.x (chunked_logprob.py)
+    para a variante Turing: produto em meia precisão somado ao acumulador
+    fp32 — a forma `out_dtype=fp32` só existe em Ampere+. Lida com os DOIS
+    estados que o arquivo pode ter na VM (original e patch v1 antigo). Patch
+    NO ARQUIVO, antes de importar trl. Idempotente. True se mexeu.
     """
     caminho = Path(caminho)
     if bf16_suportado or not caminho.exists():
         return False
-    texto = caminho.read_text()
-    if MARCA_OUT_DTYPE not in texto:
-        return False
-    caminho.write_text(texto.replace(MARCA_OUT_DTYPE, LINHA_TURING))
-    return True
+    linhas = caminho.read_text().splitlines()
+    mudou = False
+    for i, linha in enumerate(linhas):
+        if LINHA_TURING in linha:
+            continue
+        if MARCA_OUT_DTYPE in linha:
+            linhas[i] = linha.replace("torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)", LINHA_TURING)
+            mudou = True
+        elif LINHA_V1 in linha:
+            linhas[i] = linha.replace(LINHA_V1, LINHA_TURING)
+            mudou = True
+    if mudou:
+        caminho.write_text("\n".join(linhas) + "\n")
+    return mudou
 
 
 def aplicar_patch_turing(modulo, bf16_suportado: bool, torch_mod) -> bool:

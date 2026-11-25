@@ -202,16 +202,23 @@ def test_aplicar_patch_turing():
 
 def test_patchar_kernel_turing(tmp_path):
     LINHA_ORIGINAL = "    torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
+    LINHA_V1 = "    torch.addmm(acc, a, b, out=acc)"
     kernel = tmp_path / "chunked_logprob.py"
-    kernel.write_text(f"def backward():\n{LINHA_ORIGINAL}\n    return acc\n")
 
-    # sem bf16: troca a linha pela variante Turing
+    # estado ORIGINAL (nunca patchado)
+    kernel.write_text(f"def backward():\n{LINHA_ORIGINAL}\n    return acc\n")
     assert patchar_kernel_turing(kernel, False) is True
     texto = kernel.read_text()
     assert "out_dtype" not in texto
     assert "return acc + (a @ b)" in texto
+    assert "torch.addmm(acc" not in texto
 
-    # idempotente: rodar de novo não duplica nem quebra
+    # estado V1 (arquivo que ficou na VM com o patch antigo): também converte
+    kernel.write_text(f"def backward():\n{LINHA_V1}\n    return acc\n")
+    assert patchar_kernel_turing(kernel, False) is True
+    assert "return acc + (a @ b)" in kernel.read_text()
+
+    # idempotente: já está no estado novo
     assert patchar_kernel_turing(kernel, False) is False
 
     # com bf16 (L4/A100): não mexe no arquivo
