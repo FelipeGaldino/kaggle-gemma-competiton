@@ -24,6 +24,7 @@ from treino_utils import (  # noqa: E402
     dtype_modelo,
     montar_prompt,
     selecionar_precisao,
+    tem_bf16_real,
     texto_de_completion,
     vereditos_do_batch,
 )
@@ -158,6 +159,16 @@ def test_dtype_modelo():
     assert dtype_modelo(False) == "float16"
     # L4/A100 (cc 8.0+): deixa o checkpoint no dtype nativo (bf16)
     assert dtype_modelo(True) == "auto"
+
+
+def test_tem_bf16_real():
+    # is_bf16_supported() mente na T4 (emulação CUDA 11+): o teste honesto é a capability
+    assert tem_bf16_real((7, 5)) is False   # T4/Turing
+    assert tem_bf16_real((8, 0)) is True    # A100/Ampere
+    assert tem_bf16_real((8, 9)) is True    # L4/Ada
+    assert tem_bf16_real((9, 0)) is True    # Hopper
+    assert tem_bf16_real(None) is False     # sem GPU
+    assert tem_bf16_real(()) is False
 
 
 def test_aplicar_patch_turing():

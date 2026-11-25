@@ -65,15 +65,16 @@ def main() -> None:
     except ImportError as e:
         sys.exit(f"dependencia ausente ({e}); pip install torch")
 
-    from treino_utils import selecionar_precisao  # noqa: E402
-    precisao = selecionar_precisao(torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False)
+    from treino_utils import selecionar_precisao, tem_bf16_real  # noqa: E402
+    capability = torch.cuda.get_device_capability() if torch.cuda.is_available() else None
+    precisao = selecionar_precisao(tem_bf16_real(capability))
 
     if not precisao["bf16"] and not args.sem_pinos:
         # T4/Turing: o trl 1.x usa kernels bf16 que exigem Ampere+ (cc>=8).
         # Fixa a pilha comprovada em Turing antes de importar trl.
         import subprocess
 
-        print("GPU sem bf16 — fixando pilha compatível (trl 0.17 / peft 0.14 / transformers 4.55)...")
+        print("GPU sem bf16 real (capability", capability, ") — fixando pilha compatível (trl 0.17 / peft 0.14 / transformers 4.55)...")
         subprocess.run(
             [sys.executable, "-m", "pip", "install", "-q",
              "trl==0.17.0", "peft==0.14.0", "transformers==4.55.4"],

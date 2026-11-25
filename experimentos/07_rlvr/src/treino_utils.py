@@ -141,6 +141,15 @@ def selecionar_precisao(bf16_suportado: bool) -> dict:
     return {"bf16": bool(bf16_suportado), "fp16": not bf16_suportado}
 
 
+def tem_bf16_real(capability) -> bool:
+    """`torch.cuda.is_bf16_supported()` MENTE na T4 (devolve True por emulação
+    CUDA 11+), mas o hardware Turing não executa gemm bf16->fp32. O teste
+    honesto é a capability da GPU: Ampere (8.0) ou mais novo."""
+    if not capability:
+        return False
+    return tuple(capability) >= (8, 0)
+
+
 def dtype_modelo(bf16_suportado: bool) -> str:
     """dtype de carregamento do modelo. Em GPU sem bf16 (T4, cc 7.5) o modelo
     vai INTEIRO para float16 — incluindo o lm_head, senão o kernel de log-prob
