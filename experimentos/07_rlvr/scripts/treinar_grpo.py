@@ -53,6 +53,7 @@ def main() -> None:
     parser.add_argument("--peft", choices=["dora", "lora"], default="dora", help="DoRA e o alvo (paper ICML 2026); lora e fallback no 4-bit")
     parser.add_argument("--4bit", dest="quant4", action="store_true", help="QLoRA (base em 4-bit NF4)")
     parser.add_argument("--cache", help="cache de vereditos (default: <saida.parent>/cache_vereditos.json)")
+    parser.add_argument("--sem-pinos", action="store_true", help="não fixa a pilha antiga em GPU sem bf16 (use em L4/A100)")
     parser.add_argument("--aceito", action="store_true", help="confirma: quero gastar GPU de verdade")
     args = parser.parse_args()
 
@@ -61,12 +62,31 @@ def main() -> None:
 
     try:
         import torch
+    except ImportError as e:
+        sys.exit(f"dependencia ausente ({e}); pip install torch")
+
+    from treino_utils import selecionar_precisao  # noqa: E402
+    precisao = selecionar_precisao(torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False)
+
+    if not precisao["bf16"] and not args.sem_pinos:
+        # T4/Turing: o trl 1.x usa kernels bf16 que exigem Ampere+ (cc>=8).
+        # Fixa a pilha comprovada em Turing antes de importar trl.
+        import subprocess
+
+        print("GPU sem bf16 — fixando pilha compatível (trl 0.17 / peft 0.14 / transformers 4.55)...")
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "-q",
+             "trl==0.17.0", "peft==0.14.0", "transformers==4.55.4"],
+            check=False,
+        )
+
+    try:
         import transformers
         from datasets import Dataset
         from peft import LoraConfig
         from trl import GRPOConfig, GRPOTrainer
     except ImportError as e:
-        sys.exit(f"dependencia ausente ({e}); pip install 'trl>=1.16' 'peft>=0.14' bitsandbytes datasets")
+        sys.exit(f"dependencia ausente ({e}); pip install 'trl>=0.17' 'peft>=0.14' bitsandbytes datasets")
 
     from reward import reward_de_veredito, veredito_de_patch  # noqa: E402
     from treino_utils import (  # noqa: E402
@@ -85,7 +105,6 @@ def main() -> None:
 
     testes = Path(args.testes)
     cache = CacheVereditos(Path(args.cache) if args.cache else Path(args.saida).parent / "cache_vereditos.json")
-    precisao = selecionar_precisao(torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False)
 
     # ---- dataset: prompt por linha (aceita tarefas_prompts.jsonl e tasks_subset.jsonl) ----
     registros = [json.loads(l) for l in Path(args.dados).read_text().splitlines()]
