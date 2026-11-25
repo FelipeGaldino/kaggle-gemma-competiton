@@ -159,14 +159,15 @@ def dtype_modelo(bf16_suportado: bool) -> str:
 
 
 MARCA_OUT_DTYPE = "torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
+LINHA_TURING = "return acc + (a @ b)"
 
 
 def patchar_kernel_turing(caminho, bf16_suportado: bool) -> bool:
-    """Remove o `out_dtype=torch.float32` do addmm no kernel de log-prob do
-    trl 1.x (chunked_logprob.py) — bf16->fp32 em gemm só existe em Ampere+;
-    sem o out_dtype acumula em bf16, que Turing executa (precisão menor,
-    mecânica igual). Patch NO ARQUIVO: sobrevive a qualquer binding de
-    import. Rodar ANTES de importar trl. Idempotente. Devolve True se mexeu.
+    """Troca o addmm com `out_dtype=fp32` do kernel de log-prob do trl 1.x
+    (chunked_logprob.py) pela variante Turing: produto em meia precisão somado
+    ao acumulador fp32 — bf16/fp16->fp32 via out_dtype só existe em Ampere+.
+    Patch NO ARQUIVO: sobrevive a qualquer binding de import. Rodar ANTES de
+    importar trl. Idempotente. Devolve True se mexeu.
     """
     caminho = Path(caminho)
     if bf16_suportado or not caminho.exists():
@@ -174,7 +175,7 @@ def patchar_kernel_turing(caminho, bf16_suportado: bool) -> bool:
     texto = caminho.read_text()
     if MARCA_OUT_DTYPE not in texto:
         return False
-    caminho.write_text(texto.replace(MARCA_OUT_DTYPE, "torch.addmm(acc, a, b, out=acc)"))
+    caminho.write_text(texto.replace(MARCA_OUT_DTYPE, LINHA_TURING))
     return True
 
 

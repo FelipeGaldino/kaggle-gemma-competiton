@@ -201,21 +201,21 @@ def test_aplicar_patch_turing():
 
 
 def test_patchar_kernel_turing(tmp_path):
-    MARCA = "torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
+    LINHA_ORIGINAL = "    torch.addmm(acc, a, b, out_dtype=torch.float32, out=acc)"
     kernel = tmp_path / "chunked_logprob.py"
-    kernel.write_text(f"def backward():\n    {MARCA}\n")
+    kernel.write_text(f"def backward():\n{LINHA_ORIGINAL}\n    return acc\n")
 
-    # sem bf16: remove o out_dtype do arquivo
+    # sem bf16: troca a linha pela variante Turing
     assert patchar_kernel_turing(kernel, False) is True
     texto = kernel.read_text()
     assert "out_dtype" not in texto
-    assert "torch.addmm(acc, a, b, out=acc)" in texto
+    assert "return acc + (a @ b)" in texto
 
     # idempotente: rodar de novo não duplica nem quebra
     assert patchar_kernel_turing(kernel, False) is False
 
     # com bf16 (L4/A100): não mexe no arquivo
-    kernel.write_text(f"def backward():\n    {MARCA}\n")
+    kernel.write_text(f"def backward():\n{LINHA_ORIGINAL}\n    return acc\n")
     assert patchar_kernel_turing(kernel, True) is False
     assert "out_dtype" in kernel.read_text()
 
