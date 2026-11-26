@@ -94,7 +94,7 @@ def main() -> None:
         extrair_patch,
         id_da_tarefa,
         kws_validos,
-        montar_prompt,
+        montar_mensagens,
         selecionar_precisao,
         texto_de_completion,
         vereditos_do_batch,
@@ -107,7 +107,7 @@ def main() -> None:
     registros = [json.loads(l) for l in Path(args.dados).read_text().splitlines()]
     dataset = Dataset.from_list([
         {
-            "prompt": montar_prompt(r.get("prompt") or r.get("problem_statement", "")),
+            "prompt": montar_mensagens(r.get("prompt") or r.get("problem_statement", "")),
             "task_id": id_da_tarefa(r),
         }
         for r in registros
