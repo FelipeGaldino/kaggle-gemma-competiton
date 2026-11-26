@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -51,12 +52,25 @@ TESTES = ROOT / "data-tests"          # snapshots + tasks.jsonl (dados publicos)
 # venv de verificacao reaproveitado por repositorio (rapido nas rodadas seguintes)
 VENVS = Path(tempfile.gettempdir()) / "swe_verificacao_venvs"
 
+# a criacao do venv TEM que ser serializada: o juiz roda em 2 threads e duas
+# criacoes concorrentes do MESMO venv (mesmo repo) disputam o clear/recria ->
+# FileExistsError -> venv sem pip -> 'bin/pip not found' (smoke L4, 26/11)
+_VENV_LOCK = threading.Lock()
+
 
 # -------------------------------------------------------------------------- #
 def aplicar_patch(repo: Path, patch: str) -> tuple[bool, str]:
-    """Pipeline robusta (a mesma do harness oficial, resumida)."""
+    """Pipeline robusta — alinhada com o scorer oficial (swegemma
+    container_setup.py usa git apply --recount na 1a estrategia)."""
     if not patch.strip():
         return False, "patch vazio"
+    # 1a estrategia IGUAL ao scorer oficial: --recount recalcula a contagem de
+    # linhas do hunk — o bug classico de LLM ('malformed patch') deixa de
+    # matar patches com caminhos e contexto corretos
+    r = subprocess.run(["git", "apply", "--recount", "-p1"], input=patch,
+                       cwd=repo, capture_output=True, text=True)
+    if r.returncode == 0:
+        return True, "git apply --recount"
     for tentativa in (patch, patch + "\n"):
         r = subprocess.run(["git", "apply", "-p1"], input=tentativa, cwd=repo,
                            capture_output=True, text=True)
@@ -90,26 +104,30 @@ def _venv_para(repo: str) -> Path:
     py = venv_dir / "bin" / "python"
     if py.exists():
         return venv_dir
-    venv_dir.mkdir(parents=True, exist_ok=True)
-    # replica a estrategia do harness: symlinks=True com fallback
-    import venv as venv_mod
+    with _VENV_LOCK:  # 2 threads do juiz podem chegar juntos no MESMO venv
+        py = venv_dir / "bin" / "python"  # re-checa: outra thread pode ter criado
+        if py.exists():
+            return venv_dir
+        venv_dir.mkdir(parents=True, exist_ok=True)
+        # replica a estrategia do harness: symlinks=True com fallback
+        import venv as venv_mod
 
-    for symlinks in (True, False):
-        try:
-            venv_mod.create(venv_dir, system_site_packages=True, with_pip=True,
-                            clear=True, symlinks=symlinks)
-            if py.exists():
-                break
-        except Exception:
-            # nunca engolir em silêncio: na VM o create falhava dentro do
-            # processo de treino e a causa ficava invisível (26/11)
-            import traceback
+        for symlinks in (True, False):
+            try:
+                venv_mod.create(venv_dir, system_site_packages=True, with_pip=True,
+                                clear=True, symlinks=symlinks)
+                if py.exists():
+                    break
+            except Exception:
+                # nunca engolir em silêncio: na VM o create falhava dentro do
+                # processo de treino e a causa ficava invisível (26/11)
+                import traceback
 
-            print(f"[verificar_patch] venv.create falhou ({symlinks=}):\n"
-                  f"{traceback.format_exc()}", file=sys.stderr, flush=True)
-            continue
-    if not py.exists():  # ultimo recurso: python3 do sistema
-        subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+                print(f"[verificar_patch] venv.create falhou ({symlinks=}):\n"
+                      f"{traceback.format_exc()}", file=sys.stderr, flush=True)
+                continue
+        if not py.exists():  # ultimo recurso: python3 do sistema
+            subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
     return venv_dir
 
 
