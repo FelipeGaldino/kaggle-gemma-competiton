@@ -227,6 +227,8 @@ def main() -> None:
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=torch.bfloat16 if precisao["bf16"] else torch.float16,
+            # offload de modulo p/ CPU (embed) com bnb: embed fica 32-bit na CPU
+            llm_int8_enable_fp32_cpu_offload=True,
         )
 
     config_kwargs = {
