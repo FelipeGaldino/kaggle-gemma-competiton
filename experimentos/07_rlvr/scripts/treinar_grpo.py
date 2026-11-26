@@ -89,6 +89,23 @@ def main() -> None:
     except ImportError as e:
         sys.exit(f"dependencia ausente ({e}); pip install 'trl>=1.16' 'peft>=0.14' bitsandbytes datasets")
 
+    # O check de tie_weights do transformers 5 materializa 2 copias bf16 do
+    # embedding (vocab ~262k = 1.31 GiB cada) so para comparar via torch.equal
+    # e OOMA na L4 com o 31B QAT (~22GiB em uso na carga). Para o Gemma a
+    # igualdade e garantida pelo checkpoint (config tie_word_embeddings=True,
+    # uma unica tensor) — pular o check economiza o pico E evita duplicar o
+    # embedding na VRAM (lm_head passa a compartilhar storage).
+    def _tied_iguais(*_a, **_k):
+        return True
+
+    import transformers.distributed.sharding_utils as _shard
+
+    _shard._tied_params_are_equal = _tied_iguais
+    import transformers.modeling_utils as _mm
+
+    if hasattr(_mm, "_tied_params_are_equal"):
+        _mm._tied_params_are_equal = _tied_iguais
+
     from reward import reward_de_veredito, veredito_de_patch  # noqa: E402
     from treino_utils import (  # noqa: E402
         CacheVereditos,
@@ -173,7 +190,13 @@ def main() -> None:
     # dtype precisa ser OBJETO torch.float16 (string pode ser ignorada)
     chave_dtype = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
     valor_dtype = "auto" if precisao["bf16"] else torch.float16
-    init_kwargs: dict = {chave_dtype: valor_dtype, "device_map": "auto"}
+    init_kwargs: dict = {chave_dtype: valor_dtype, "device_map": "auto",
+                         "low_cpu_mem_usage": True}
+    if torch.cuda.is_available():
+        # cap de VRAM na carga: sem margem, o check de tie_weights estoura
+        # OOM materializando o lm_head (vocab ~262k) — real no 31B QAT na L4
+        total = torch.cuda.get_device_properties(0).total_memory
+        init_kwargs["max_memory"] = {0: int(total * 0.80)}
     if args.quant4:
         from transformers import BitsAndBytesConfig
 
