@@ -210,15 +210,12 @@ def main() -> None:
     # nao ha nada a converter. low_cpu_mem_usage evita copia integral em RAM.
     init_kwargs: dict = {chave_dtype: valor_dtype, "low_cpu_mem_usage": True}
     if args.quant4:
-        # QLoRA bnb (checkpoint bf16): quantiza na carga direto no GPU. Mapa
-        # auto com CAP de VRAM: sem cap, a geracao do 31b (KV de 2 seqs de
-        # ~4.6k tokens + transientes de dequant) estoura os 22GB da L4 — o cap
-        # forcara o accelerate a offloadar embed (~2.1GB bf16) e o excedente
-        # para CPU, deixando headroom para o KV cache.
-        total = torch.cuda.get_device_properties(0).total_memory if torch.cuda.is_available() else 0
-        init_kwargs["device_map"] = "auto"
-        if total:
-            init_kwargs["max_memory"] = {0: int(total * 0.72)}
+        # QLoRA bnb (checkpoint bf16): quantiza na carga direto no GPU, UM
+        # device. Offload em CPU e PROIBIDO para treino 4-bit (accelerate
+        # rejeita), entao a conta tem que fechar inteira na VRAM: modelo nf4
+        # ~18GB (embed bf16 2.8GB incluido) + KV G=2 com prompts slim ~1.2GB
+        # + transientes — cabe em 22GB com ~1.5GB de margem.
+        init_kwargs["device_map"] = {"": 0}
     if args.quant4:
         from transformers import BitsAndBytesConfig
 
