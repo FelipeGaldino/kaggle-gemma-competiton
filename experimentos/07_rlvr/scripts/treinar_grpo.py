@@ -20,7 +20,10 @@ Uso (smoke no Colab, T4, 12b):
 Uso (treino real, L4/A100, 31B QAT):
   python treinar_grpo.py --modelo google/gemma-4-31b-it-qat-w4a16-ct \
     --dados tarefas_prompts.jsonl --passos 50 --rollouts 8 --micro-batch 4 \
-    --peft dora --4bit --aceito
+    --peft lora --4bit --max-completion 2048 --aceito
+  # --peft lora e OBRIGATORIO: o serving do Kaggle e vLLM 0.19.1 modificado e
+  # o vLLM recusa adapter DoRA ("vLLM does not yet support DoRA") — docs/DECISOES.md D8.
+  # use um --saida NOVO: retomar checkpoints do smoke antigo (era reward 0) contamina o treino.
 """
 from __future__ import annotations
 
@@ -92,6 +95,7 @@ def main() -> None:
         batch_plan,
         chave_cache,
         extrair_patch,
+        filtrar_com_snapshot,
         id_da_tarefa,
         kws_validos,
         montar_mensagens,
@@ -105,6 +109,12 @@ def main() -> None:
 
     # ---- dataset: prompt por linha (aceita tarefas_prompts.jsonl e tasks_subset.jsonl) ----
     registros = [json.loads(l) for l in Path(args.dados).read_text().splitlines()]
+    registros, sem_snapshot = filtrar_com_snapshot(registros)
+    if sem_snapshot:
+        print(f"AVISO: {sem_snapshot} registros sem snapshot ficam FORA do treino "
+              "(o juiz precisa de snapshots/<id>.tgz; ausente crasharia o treino).")
+    if not registros:
+        sys.exit("nenhuma tarefa julgável nos dados; gere snapshots antes de treinar")
     dataset = Dataset.from_list([
         {
             "prompt": montar_mensagens(r.get("prompt") or r.get("problem_statement", "")),
@@ -126,7 +136,12 @@ def main() -> None:
         return _cache_test_patch[task_id]
 
     def _julgar(tid: str, patch: str) -> dict:
-        return veredito_de_patch(testes / "snapshots" / f"{tid}.tgz", _test_patch_de(tid), patch)
+        snap = testes / "snapshots" / f"{tid}.tgz"
+        if not snap.exists():
+            # erro de infra e não de patch: reward None -> amostra não ensina;
+            # sem esta guarda o FileNotFoundError crasharia o treino inteiro
+            return {"erro": "snapshot ausente"}
+        return veredito_de_patch(snap, _test_patch_de(tid), patch)
 
     # ---- reward: o juiz, com cache em disco, dedup por patch e 2 threads ----
     def reward_func(prompts=None, completions=None, task_id=None, **_):

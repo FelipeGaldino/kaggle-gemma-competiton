@@ -18,6 +18,7 @@ from treino_utils import (  # noqa: E402
     chave_cache,
     escolher_tarefas_smoke,
     extrair_patch,
+    filtrar_com_snapshot,
     id_da_tarefa,
     kws_validos,
     aplicar_patch_turing,
@@ -265,3 +266,26 @@ def test_vereditos_do_batch_dedup_e_cache(tmp_path):
     chamadas.clear()
     assert vereditos_do_batch(["t3"], [""], cache, julgar) == {}
     assert chamadas == []
+
+
+def test_filtrar_com_snapshot():
+    # tarefas_prompts.jsonl real: campo tem_snapshot presente — sem snapshot FORA
+    registros = [
+        {"task_id": "a", "tem_snapshot": True},
+        {"task_id": "b", "tem_snapshot": False},
+        {"task_id": "c", "tem_snapshot": True},
+    ]
+    mantidos, descartados = filtrar_com_snapshot(registros)
+    assert [r["task_id"] for r in mantidos] == ["a", "c"]
+    assert descartados == 1
+
+    # bundle do smoke (tasks_subset.jsonl): SEM o campo — tudo passa
+    bundle = [{"instance_id": "x"}, {"instance_id": "y"}]
+    mantidos2, descartados2 = filtrar_com_snapshot(bundle)
+    assert len(mantidos2) == 2
+    assert descartados2 == 0
+
+    # tudo sem snapshot: lista vazia (o treino deve parar com erro claro)
+    mantidos3, descartados3 = filtrar_com_snapshot([{"task_id": "z", "tem_snapshot": False}])
+    assert mantidos3 == []
+    assert descartados3 == 1

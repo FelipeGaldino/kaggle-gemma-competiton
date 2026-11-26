@@ -138,6 +138,17 @@ class CacheVereditos:
         tmp.replace(self.caminho)
 
 
+def filtrar_com_snapshot(registros: list[dict]) -> tuple[list[dict], int]:
+    """Mantém só registros julgáveis: o juiz extrai snapshots/<id>.tgz e
+    tarfile.open em arquivo ausente levanta FileNotFoundError — que NINGUÉM
+    captura (verificar -> vereditos_do_batch -> reward_func): o treino inteiro
+    crasha no 1º prompt sem snapshot. Nos dados reais só 19/129 têm snapshot.
+    Registros sem o campo tem_snapshot (bundle do smoke) passam.
+    Devolve (mantidos, descartados)."""
+    mantidos = [r for r in registros if r.get("tem_snapshot", True)]
+    return mantidos, len(registros) - len(mantidos)
+
+
 def batch_plan(rollouts: int, micro: int) -> tuple[int, int]:
     """(per_device_train_batch_size, gradient_accumulation_steps) tal que o
     produto == rollouts (o GRPOTrainer exige num_generations dividindo o batch
