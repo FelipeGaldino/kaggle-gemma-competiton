@@ -94,7 +94,12 @@ def vereditos_do_batch(
                 pool.submit(julgar, tids[i], patches[i]): k for k, i in faltando.items()
             }
             for fut, k in fut_para_k.items():
-                cache.set(k, fut.result())
+                try:
+                    cache.set(k, fut.result())
+                except Exception as exc:
+                    # qualquer crash do juiz vira veredito de erro — a amostra
+                    # sai com reward 0.0 e o treino NUNCA derruba por infra
+                    cache.set(k, {"erro": f"excecao no juiz: {exc.__class__.__name__}: {exc}"[:200]})
         cache.salvar()  # a sessão pode cair a qualquer momento
     return {k: v for k in set(chaves.values()) if (v := cache.get(k)) is not None}
 

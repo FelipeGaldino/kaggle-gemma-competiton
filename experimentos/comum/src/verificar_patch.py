@@ -166,7 +166,12 @@ def _rodar_pytest(venv: Path, workspace: Path, arquivos: list[str],
            "-p", "no:cacheprovider", f"--junitxml={xml.name}"]
     if filtro:
         cmd += ["-k", filtro]
-    subprocess.run(cmd, cwd=workspace, capture_output=True, text=True, timeout=900)
+    try:
+        subprocess.run(cmd, cwd=workspace, capture_output=True, text=True, timeout=900)
+    except subprocess.TimeoutExpired:
+        # suite pendurada: nenhum teste passou — o scoring real (timeout_seconds)
+        # tambem consideraria falha. NUNCA propagar: derrubaria o treino.
+        return {}
     resultados: dict[str, str] = {}
     try:
         conteudo = xml.read_text()
