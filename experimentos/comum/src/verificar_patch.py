@@ -101,6 +101,12 @@ def _venv_para(repo: str) -> Path:
             if py.exists():
                 break
         except Exception:
+            # nunca engolir em silêncio: na VM o create falhava dentro do
+            # processo de treino e a causa ficava invisível (26/11)
+            import traceback
+
+            print(f"[verificar_patch] venv.create falhou ({symlinks=}):\n"
+                  f"{traceback.format_exc()}", file=sys.stderr, flush=True)
             continue
     if not py.exists():  # ultimo recurso: python3 do sistema
         subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
