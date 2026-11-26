@@ -131,6 +131,9 @@ class CacheVereditos:
     def set(self, chave: str, veredito: dict) -> None:
         self._dados[chave] = veredito
 
+    def __len__(self):
+        return len(self._dados)
+
     def salvar(self) -> None:
         self.caminho.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.caminho.with_suffix(self.caminho.suffix + ".tmp")

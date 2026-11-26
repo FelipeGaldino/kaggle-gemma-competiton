@@ -170,8 +170,19 @@ def main() -> None:
             if not p.strip():
                 rewards.append(0.0)
                 continue
-            nota = reward_de_veredito(vereditos.get(chave_cache(tid, p)), patch_bytes=len(p))
+            nota = reward_de_veredito(vereditos.get(chave_cache(tid, p)), patch_bytes=len(p),
+                                      recompensa_formato=True)
             rewards.append(0.0 if nota is None else nota)
+        # diagnostico: cada batch grava as completions e imprime a media — sem
+        # isso um treino de reward toda zero passa despercebido (smoke L4 26/11)
+        pasta_amostra = Path(args.saida) / "amostras"
+        pasta_amostra.mkdir(parents=True, exist_ok=True)
+        with (pasta_amostra / "completos.jsonl").open("a") as f:
+            for tid, c in zip(tids, completions):
+                f.write(json.dumps({"task_id": tid, "texto": texto_de_completion(c)[:1500]},
+                                   ensure_ascii=False) + "\n")
+        print(f"[reward] n={len(rewards)} media={sum(rewards) / len(rewards):.3f} "
+              f"vazios={sum(1 for p in patches if not p.strip())} cache={len(cache)}", flush=True)
         return rewards
 
     # ---- configuracao PEFT (DoRA por padrao: paper ICML 2026) ----

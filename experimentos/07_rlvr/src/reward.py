@@ -28,17 +28,28 @@ REWARD_RESOLVIDO = 1.0
 FATOR_PARCIAL = 0.3
 PENALIDADE_REGRESSAO = 0.2
 MAX_REGRESSOES_CONTABILIZADAS = 2
+REWARD_FORMATO = 0.1  # diff estruturado que nao aplicou (caminhos/contexto errados)
 
 
-def reward_de_veredito(veredito: dict, patch_bytes: int | None = None) -> float | None:
+def reward_de_veredito(veredito: dict, patch_bytes: int | None = None,
+                       recompensa_formato: bool = False) -> float | None:
     """Converte um veredito em recompensa. Aceita DOIS schemas:
     - veredito live do verificar_patch: resolved, erro, fail_to_pass (passadas),
       ainda_falhando, regressoes, patch_bytes
     - entrada retroativa de resultado.json do gate: resolved_robusto,
       erro_verificacao, fail_to_pass (passadas), regressoes, patch_bytes
+
+    Escada do treino live (recompensa_formato=True): patch vazio 0.0 <
+    nao-aplicou 0.1 < aplicou-nao-resolveu 0.3*f2p < resolvido 1.0 — sem o
+    degrau de formato, todo patch alucinado vale 0.0 igual ao vazio e o GRPO
+    nao tem variancia nenhuma para aprender (smoke L4 26/11: 36 amostras
+    todas 0.0). Retroativo (gate) mantem a semantica antiga.
     """
     erro = veredito.get("erro") or veredito.get("erro_verificacao")
     if erro:
+        if (recompensa_formato and patch_bytes
+                and str(erro).startswith("patch do agente nao aplicou")):
+            return REWARD_FORMATO
         return None
     # o juiz robusto manda: resolved_robusto (verificar_patch) antes do "resolved"
     # interno do ADK, que pode ser False mesmo com patch correto (memoria 24/11)
