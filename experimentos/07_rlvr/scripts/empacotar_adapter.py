@@ -20,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[3]
 ADAPTERS = RAIZ / "experimentos" / "07_rlvr" / "adapters"
 PERMITIDOS = {"adapter_model.safetensors", "adapter_config.json"}
 
