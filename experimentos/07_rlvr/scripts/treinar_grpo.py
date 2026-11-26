@@ -175,6 +175,9 @@ def main() -> None:
         return rewards
 
     # ---- configuracao PEFT (DoRA por padrao: paper ICML 2026) ----
+    # regex restrita ao language_model: os q_proj/k_proj/... da TORRE DE VISAO
+    # do Gemma4 vem embrulhados em Gemma4ClippableLinear (nao nn.Linear) e o
+    # PEFT recusa — e a visao nao participa da tarefa de qualquer forma
     peft_config = LoraConfig(
         r=args.rank,
         lora_alpha=args.alfa,
@@ -182,7 +185,7 @@ def main() -> None:
         bias="none",
         task_type="CAUSAL_LM",
         use_dora=(args.peft == "dora"),
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        target_modules=r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$",
     )
 
     micro, accum = batch_plan(args.rollouts, args.micro_batch)
@@ -190,13 +193,16 @@ def main() -> None:
     # dtype precisa ser OBJETO torch.float16 (string pode ser ignorada)
     chave_dtype = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
     valor_dtype = "auto" if precisao["bf16"] else torch.float16
-    init_kwargs: dict = {chave_dtype: valor_dtype, "device_map": "auto",
-                         "low_cpu_mem_usage": True}
-    if torch.cuda.is_available():
-        # cap de VRAM na carga: sem margem, o check de tie_weights estoura
-        # OOM materializando o lm_head (vocab ~262k) — real no 31B QAT na L4
-        total = torch.cuda.get_device_properties(0).total_memory
-        init_kwargs["max_memory"] = {0: int(total * 0.80)}
+    # SEM device_map/accelerate: o hook de descompressao do compressed-tensors
+    # (ct_decompress_hook) tenta converter estruturas do accelerate no 1º
+    # forward e asserta 'offload.device == meta' — com carga direta (CPU->GPU)
+    # nao ha nada a converter. low_cpu_mem_usage evita copia integral em RAM.
+    init_kwargs: dict = {chave_dtype: valor_dtype, "low_cpu_mem_usage": True}
+    if args.quant4:
+        # QLoRA bnb (checkpoint bf16): quantiza na carga direto no GPU — o fluxo
+        # padrao, battle-tested (smoke 12b rodou assim). Mapa de UM device só,
+        # sem sharding multi-device do accelerate.
+        init_kwargs["device_map"] = {"": 0}
     if args.quant4:
         from transformers import BitsAndBytesConfig
 
@@ -228,8 +234,35 @@ def main() -> None:
     }
     config = GRPOConfig(**kws_validos(config_kwargs, set(inspect.signature(GRPOConfig.__init__).parameters)))
 
+    # Carrega o modelo AQUI (nao dentro do TRL) para pontar o compressed-tensors:
+    # os Linear do language_model no QAT w4a16 NAO tem .weight (peso empacotado,
+    # ex.: weight_packed) e o PEFT crasha ao ler metadata do shape. O peft NUNCA
+    # le .weight.shape dos nn.Linear (usa in/out_features) — so device/dtype
+    # (_get_base_layer_device_and_dtype) e a checagem DTensor. Entao sintetiza
+    # um .weight VAZIO no cuda: 0 bytes de VRAM, device/dtype corretos -> os
+    # params do LoRA nascem no device certo (fp32) e o forward segue no base
+    # empacotado, intacto.
+    from transformers import AutoModelForCausalLM
+
+    modelo = AutoModelForCausalLM.from_pretrained(args.modelo, **init_kwargs)
+    import re
+
+    padrao_alvo = re.compile(
+        r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$")
+    n_ponte = 0
+    for nome, mod in modelo.named_modules():
+        if padrao_alvo.fullmatch(nome) and not hasattr(mod, "weight") and hasattr(mod, "in_features"):
+            mod.weight = torch.nn.Parameter(
+                torch.empty(0, 0, dtype=torch.float32, device="cuda"),
+                requires_grad=False,
+            )
+            n_ponte += 1
+    print(f"ponte compressed-tensors -> PEFT: .weight sintetico em {n_ponte} modulos alvo")
+    if torch.cuda.is_available() and not args.quant4:
+        modelo.to("cuda")
+
     trainer = GRPOTrainer(
-        model=args.modelo,
+        model=modelo,
         reward_funcs=[reward_func],
         args=config,
         train_dataset=dataset,
