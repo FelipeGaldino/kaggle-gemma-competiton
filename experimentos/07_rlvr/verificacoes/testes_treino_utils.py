@@ -23,12 +23,24 @@ from treino_utils import (  # noqa: E402
     aplicar_patch_turing,
     dtype_modelo,
     montar_prompt,
+    montar_mensagens,
     patchar_kernel_turing,
     selecionar_precisao,
     tem_bf16_real,
     texto_de_completion,
     vereditos_do_batch,
 )
+
+
+def test_montar_mensagens():
+    # formato conversacional: o gemma-it recebe mensagens system+user, não texto cru
+    msgs = montar_mensagens("O parser quebra ao receber None")
+    assert isinstance(msgs, list)
+    assert msgs[0]["role"] == "system"
+    assert "git diff" in msgs[0]["content"]
+    assert msgs[1]["role"] == "user"
+    assert msgs[1]["content"] == "O parser quebra ao receber None"
+    assert len(msgs) == 2
 
 
 def test_montar_prompt():

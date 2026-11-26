@@ -12,6 +12,21 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 PROMPT_TEMPLATE = "{prompt}\n\nRespond with ONLY the git diff patch that fixes the bug. Do not explain."
+INSTRUCAO_PATCH = (
+    "You are an expert software engineer. You receive a bug report from a Python repository. "
+    "Respond with ONLY the git diff patch that fixes the bug, starting with 'diff --git'. "
+    "No explanations, no commentary, no markdown fences."
+)
+
+
+def montar_mensagens(problem: str) -> list:
+    """Formato conversacional (system+user) para modelos de instrução: o
+    Gemma-4-it respondia conversando a um prompt cru e nunca emitia git diff
+    (reward 0 em todos os rollouts do smoke na L4)."""
+    return [
+        {"role": "system", "content": INSTRUCAO_PATCH},
+        {"role": "user", "content": problem},
+    ]
 
 
 def montar_prompt(problem: str) -> str:
