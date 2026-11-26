@@ -246,6 +246,7 @@ def main() -> None:
         "seed": 42,
         "logging_steps": 5,
         "save_steps": 10,
+        "optim": "paged_adamw_8bit",  # estados do otimizador em 8-bit paginados
         "report_to": ["tensorboard"],  # métricas (loss/reward) persistidas no Drive
         "logging_dir": str(Path(args.saida) / "logs"),
         "model_init_kwargs": init_kwargs,
