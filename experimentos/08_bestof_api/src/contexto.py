@@ -114,3 +114,44 @@ def montar_contexto(conteudos: dict[str, str]) -> str:
     """Bloco de contexto para o prompt: cabecalho com caminho + codigo cercado."""
     blocos = [f"### {caminho}\n```\n{conteudo}\n```" for caminho, conteudo in conteudos.items()]
     return "\n\n".join(blocos)
+
+
+def escolher_por_conteudo(
+    problem: str,
+    caminhos: list[str],
+    snapshot: Path,
+    orcamento: int = ORCAMENTO_PADRAO,
+) -> list[str]:
+    """Fase 3: ranqueia pelos termos do bug DENTRO do conteudo dos .py (nao so
+    no nome do caminho — a fase 2 escolheu __init__.py por falso positivo do
+    nome do repo). Grandes (>TAM_MAX_ARQ) fora; orcamento de chars respeitado."""
+    tokens = {t for t in _tokens(problem) if len(t) >= 4}
+    tamanho: dict[str, int] = {}
+    conteudos: dict[str, str] = {}
+    with tarfile.open(snapshot, "r:gz") as t:
+        for m in t.getmembers():
+            if m.isfile() and m.name in caminhos:
+                tamanho[m.name] = m.size
+                if m.size <= TAM_MAX_ARQ:
+                    try:
+                        conteudos[m.name] = t.extractfile(m).read().decode("utf-8", errors="ignore").lower()
+                    except (OSError, tarfile.TarError):
+                        conteudos[m.name] = ""
+
+    pontuados = []
+    for c in caminhos:
+        s = tamanho.get(c, 0)
+        if s > TAM_MAX_ARQ:
+            continue
+        corpo = conteudos.get(c, "")
+        pontos = sum(1 for tok in tokens if tok in corpo)
+        pontuados.append((c, pontos, s))
+    pontuados.sort(key=lambda x: (-x[1], x[2]))
+
+    escolha: list[str] = []
+    total = 0
+    for c, _pontos, s in pontuados:
+        if total + s <= orcamento:
+            escolha.append(c)
+            total += s
+    return escolha

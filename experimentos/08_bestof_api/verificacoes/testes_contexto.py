@@ -90,3 +90,40 @@ def test_montar_contexto_formato(tmp_path):
     assert "### ./src/a.py" in texto
     assert "return 1" in texto
     assert texto.count("```") == 2
+
+
+def test_escolher_por_conteudo_ranqueia_pelo_corpo(tmp_path):
+    snap, arqs = _tgz(tmp_path)
+    # o bug fala de "soma" e "parcela" — so o conteudo de a.py menciona
+    snap2 = tmp_path / "snap2.tgz"
+    arqs2 = {
+        "./src/a.py": "def soma(parcela):\n    return parcela + 1\n",
+        "./src/outra.py": "def nada():\n    return 0\n",
+        "./tests/test_a.py": "def test_x():\n    assert x()\n",
+    }
+    with tarfile.open(snap2, "w:gz") as t:
+        for cam, conteudo in arqs2.items():
+            dados = conteudo.encode()
+            info = tarfile.TarInfo(cam)
+            info.size = len(dados)
+            t.addfile(info, io.BytesIO(dados))
+    escolha = ctx.escolher_por_conteudo(
+        problem="Fix the soma function: parcela is ignored",
+        caminhos=ctx.listar_py(snap2),
+        snapshot=snap2,
+    )
+    assert escolha[0] == "./src/a.py"
+
+
+def test_escolher_por_conteudo_respeita_orcamento_e_grandes(tmp_path):
+    snap, arqs = _tgz(tmp_path)
+    caminhos = ctx.listar_py(snap)
+    escolha = ctx.escolher_por_conteudo(
+        problem="x = 1 assignment is wrong",
+        caminhos=caminhos,
+        snapshot=snap,
+        orcamento=30,
+    )
+    total = sum(len(ctx.extrair_arquivos(snap, [c]).get(c, "")) for c in escolha)
+    assert total <= 30
+    assert "./src/grande.py" not in escolha      # >40000 chars: fora sem citacao
