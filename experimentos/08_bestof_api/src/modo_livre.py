@@ -78,9 +78,12 @@ def selecionar_por_conteudo(problema: str, pasta: Path, orcamento: int = ORCAMEN
 
 def _rodar(comando: str, cwd: Path, timeout: int = 180) -> subprocess.CompletedProcess:
     import os
+    # shell de LOGIN: o processo do MCP nao herda o PATH do usuario; -lc carrega
+    # .zprofile/.bash_profile e faz python/pytest do usuario serem encontrados.
+    shell = os.environ.get("SHELL") or "/bin/bash"
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")  # sem .pyc: pyc velho do
     return subprocess.run(  # 1o run mascara o patch editado no MESMO segundo
-        comando, shell=True, cwd=str(cwd), capture_output=True, text=True,
+        [shell, "-lc", comando], cwd=str(cwd), capture_output=True, text=True,
         timeout=timeout, env=env,
     )
 
@@ -104,6 +107,7 @@ def verificar_com_teste(pasta: Path, diff: str, comando: str, timeout: int = 180
 
         antes = _rodar(comando, repo, timeout)
         saida["baseline_falhou"] = antes.returncode != 0
+        saida["antes_fim"] = (antes.stdout + antes.stderr)[-300:]
         if not saida["baseline_falhou"]:
             saida["motivo"] = "sem_reproducao"   # comando ja passa: nada a corrigir
             return saida
@@ -118,6 +122,7 @@ def verificar_com_teste(pasta: Path, diff: str, comando: str, timeout: int = 180
 
         depois = _rodar(comando, repo, timeout)
         saida["depois_passou"] = depois.returncode == 0
+        saida["depois_fim"] = (depois.stdout + depois.stderr)[-300:]
         saida["resolved"] = saida["baseline_falhou"] and saida["depois_passou"]
         return saida
     finally:
