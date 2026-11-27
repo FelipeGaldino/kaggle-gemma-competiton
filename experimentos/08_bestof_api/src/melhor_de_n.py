@@ -103,19 +103,29 @@ def chamar_modelo(
     temperatura: float = 0.8,
     max_tokens: int = 4096,
     timeout: int = 180,
+    pensando: bool = False,
 ) -> str:
     """1 chamada de chat/completions (OpenAI-compatible). Devolve o texto da
-    resposta; HTTP != 200 ou resposta sem choices -> ErroAPI com detalhe."""
+    resposta; HTTP != 200 ou resposta sem choices -> ErroAPI com detalhe.
+
+    `pensando=False` DESLIGA o modo de raciocinio nos endpoints z.ai (glm-5.x
+    e modelo de raciocinio: com thinking ligado ele queima todo o max_tokens
+    em reasoning_content e `content` sai VAZIO — smoke 27/11, finish_reason
+    length, reasoning_tokens 4095/4096). Aqui quem verifica e o juiz, nao a
+    cadeia de raciocinio. Endpoints fora do z.ai nao recebem o campo."""
     url = f"{base_url.rstrip('/')}/chat/completions"
+    corpo = {
+        "model": modelo,
+        "messages": mensagens,
+        "temperature": temperatura,
+        "max_tokens": max_tokens,
+    }
+    if "z.ai" in base_url:
+        corpo["thinking"] = {"type": "enabled" if pensando else "disabled"}
     resposta = requests.post(
         url,
         headers={"Authorization": f"Bearer {chave}", "Content-Type": "application/json"},
-        json={
-            "model": modelo,
-            "messages": mensagens,
-            "temperature": temperatura,
-            "max_tokens": max_tokens,
-        },
+        json=corpo,
         timeout=timeout,
     )
     if resposta.status_code != 200:
@@ -195,6 +205,8 @@ def melhor_de_n(
             candidatos.append({"erro_api": erro_api})
             continue
         patch = extrair_patch(texto)
+        if "```" in patch:  # cercados de markdown saem com o diff (GLM adora) e
+            patch = patch.split("```")[0].strip()  # quebram o git apply no fim do arquivo
         if not patch:
             candidatos.append({"reward": 0.0, "patch_bytes": 0})
             continue

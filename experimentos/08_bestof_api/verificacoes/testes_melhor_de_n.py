@@ -82,6 +82,39 @@ def test_chamar_modelo_extrai_conteudo(monkeypatch):
     assert capturado["json"]["model"] == "m1"
 
 
+def test_chamar_modelo_desliga_pensamento_no_zai(monkeypatch):
+    guardado = {}
+    def espião(url, **k):
+        guardado["json"] = k.get("json")
+        return _Resp(200, json.dumps({"choices": [{"message": {"content": "ok"}}]}))
+
+    monkeypatch.setattr(mdn.requests, "post", espião)
+    mdn.chamar_modelo([{"role": "user", "content": "oi"}], chave="k")  # base_url padrao = z.ai
+    assert guardado["json"]["thinking"] == {"type": "disabled"}
+
+
+def test_chamar_modelo_omite_pensamento_fora_do_zai(monkeypatch):
+    guardado = {}
+    def espião(url, **k):
+        guardado["json"] = k.get("json")
+        return _Resp(200, json.dumps({"choices": [{"message": {"content": "ok"}}]}))
+
+    monkeypatch.setattr(mdn.requests, "post", espião)
+    mdn.chamar_modelo([{"role": "user", "content": "oi"}], chave="k", base_url="http://x/v1")
+    assert "thinking" not in guardado["json"]
+
+
+def test_chamar_modelo_pensamento_ativado_quando_pedido(monkeypatch):
+    guardado = {}
+    def espião(url, **k):
+        guardado["json"] = k.get("json")
+        return _Resp(200, json.dumps({"choices": [{"message": {"content": "ok"}}]}))
+
+    monkeypatch.setattr(mdn.requests, "post", espião)
+    mdn.chamar_modelo([{"role": "user", "content": "oi"}], chave="k", pensando=True)
+    assert guardado["json"]["thinking"] == {"type": "enabled"}
+
+
 PATCH_BOM = "diff --git a/f.py\n+++ b/f.py\n@@ -1 +1 @@\n-old\n+new"     # sem \n final: extrair_patch faz strip
 PATCH_RUIM = "diff --git a/g.py\n+++ b/g.py\n@@ -1 +1 @@\n-a\n+b"
 TAREFA = {"instance_id": "x_1", "problem_statement": "bug", "test_patch": "diff --git a/t.py"}
@@ -128,6 +161,15 @@ def test_melhor_de_n_so_conversa_sem_diff():
                             julgar_fn=lambda t, p: {"reward": 0.0, "veredito": {"vazio": True}}, chave="k")
     assert saida["campeao"] is None
     assert all(c["reward"] == 0.0 for c in saida["candidatos"])
+
+
+def test_melhor_de_n_corta_cercado_markdown_do_patch():
+    texto = "Segue o patch:\n```diff\n" + PATCH_BOM + "\n```\n"
+    chamadas = []
+    saida = mdn.melhor_de_n(TAREFA, n=1, gerar=lambda msgs: texto,
+                            julgar_fn=_julgador_falso({PATCH_BOM: 1.0}, chamadas), chave="k")
+    assert chamadas == [PATCH_BOM]          # sem ``` no patch julgado
+    assert saida["campeao"]["patch"] == PATCH_BOM
 
 
 def test_salvar_rollouts_append(tmp_path):
