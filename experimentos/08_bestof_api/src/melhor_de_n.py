@@ -11,6 +11,7 @@ Layouts suportados (sys.path inclui as pastas dos modulos reutilizados):
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -205,7 +206,8 @@ def melhor_de_n(
                 "patch_bytes": len(patch.encode()),
             }
         jul = julgados[patch]
-        candidatos.append({"reward": jul["reward"], "patch_bytes": jul["patch_bytes"]})
+        candidatos.append({"reward": jul["reward"], "patch_bytes": jul["patch_bytes"],
+                           "patch": patch, "veredito": jul["veredito"]})
 
     podio = [(p, j) for p, j in julgados.items() if j["reward"] is not None]
     campeao = None
@@ -230,17 +232,136 @@ def salvar_rollouts(registros: list[dict], caminho: Path = ROLLOUTS_PADRAO) -> i
     caminho.parent.mkdir(parents=True, exist_ok=True)
     with caminho.open("a") as arq:
         for reg in registros:
+            veredito = reg.get("veredito") or {}
+            f2p_passadas = reg.get("f2p_passadas")
+            f2p_total = reg.get("f2p_total")
+            if f2p_passadas is None:
+                f2p_passadas = len(veredito.get("fail_to_pass") or [])
+            if f2p_total is None:
+                f2p_total = len(veredito.get("fail_to_pass") or []) + len(veredito.get("ainda_falhando") or [])
             linha = {
                 "task_id": reg.get("task_id"),
                 "modelo": reg.get("modelo"),
                 "patch": reg.get("patch"),
                 "reward": reg.get("reward"),
-                "resolved_robusto": reg.get("veredito", {}).get("resolved_robusto"),
-                "f2p_passadas": reg.get("veredito", {}).get("fail_to_pass"),
-                "f2p_total": reg.get("veredito", {}).get("total_f2p"),
-                "regressoes": reg.get("veredito", {}).get("regressoes"),
-                "erro": reg.get("veredito", {}).get("erro"),
+                "resolved_robusto": reg.get("resolved_robusto", veredito.get("resolved_robusto")),
+                "f2p_passadas": f2p_passadas,
+                "f2p_total": f2p_total,
+                "regressoes": reg.get("regressoes", len(veredito.get("regressoes") or [])),
+                "erro": reg.get("erro", veredito.get("erro")),
                 "erro_api": reg.get("erro_api"),
             }
             arq.write(json.dumps(linha, ensure_ascii=False) + "\n")
     return len(registros)
+
+
+# ------------------------------- CLI ---------------------------------------
+
+def _resumo_veredito(veredito: dict) -> str:
+    if veredito.get("erro"):
+        return f"erro de verificacao: {veredito['erro']}"
+    if veredito.get("vazio"):
+        return "resposta sem diff"
+    passadas = len(veredito.get("fail_to_pass") or [])
+    falhando = len(veredito.get("ainda_falhando") or [])
+    regs = len(veredito.get("regressoes") or [])
+    return f"resolved={veredito.get('resolved_robusto')} | f2p {passadas}/{passadas + falhando} | regressoes {regs}"
+
+
+def _registros_rollout(saida: dict) -> list[dict]:
+    return [
+        {
+            "task_id": saida["task_id"],
+            "modelo": saida["modelo"],
+            "patch": c.get("patch"),
+            "reward": c.get("reward"),
+            "veredito": c.get("veredito") or {},
+            "erro_api": c.get("erro_api"),
+        }
+        for c in saida["candidatos"]
+        if c.get("patch") or c.get("erro_api")
+    ]
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        description="Best-of-N via API com o juiz do repo (experimento 08)."
+    )
+    parser.add_argument("--listar", action="store_true", help="lista as tarefas julgaveis (com snapshot)")
+    parser.add_argument("--tarefa", help="task_id (instance_id) para rodar Best-of-N unitario")
+    parser.add_argument("--coletar", type=int, metavar="K", help="roda nas K primeiras tarefas julgaveis (dados rotulados)")
+    parser.add_argument("--n", type=int, default=8, help="candidatos por tarefa (default 8)")
+    parser.add_argument("--modelo", default=DEFAULT_MODELO)
+    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    parser.add_argument("--temperatura", type=float, default=0.8)
+    parser.add_argument("--aceito", action="store_true", help="confirma: quero gastar API e tempo do juiz de verdade")
+    args = parser.parse_args(argv)
+
+    carregar_env()
+
+    if args.listar:
+        tarefas = tarefas_julgaveis()
+        print(f"{len(tarefas)} tarefas julgaveis:")
+        for t in tarefas:
+            print(f"  {t['instance_id']}  ({t.get('repo', '?')})")
+        return
+
+    if not args.tarefa and args.coletar is None:
+        parser.error("escolha --tarefa <id> (unitario) ou --coletar <K> (lote); --listar mostra as opcoes")
+
+    chave = chave_api()  # SystemExit claro ANTES de qualquer chamada
+
+    if args.coletar is not None:
+        if not args.aceito:
+            k = max(0, args.coletar)
+            custo_juiz_min = k * args.n * 2
+            sys.exit(
+                f"GUARDA: --coletar {k} com --n {args.n} faz ate {k * args.n} chamadas de API e "
+                f"ate {k * args.n} julgamentos (~{custo_juiz_min} min de juiz no pior caso). "
+                "Releia os custos e rode de novo com --aceito."
+            )
+        tarefas = tarefas_julgaveis()[: max(0, args.coletar)]
+        total_linhas = 0
+        for i, tarefa in enumerate(tarefas, 1):
+            print(f"\n[{i}/{len(tarefas)}] {tarefa['instance_id']} ...")
+            saida = melhor_de_n(
+                tarefa, n=args.n, modelo=args.modelo, base_url=args.base_url,
+                chave=chave, temperatura=args.temperatura,
+            )
+            campeao = saida["campeao"]
+            resumo = "nenhum patch valido" if campeao is None else f"campeao reward {campeao['reward']}"
+            print(f"  pedidos={saida['n_pedidos']} unicos={saida['n_unicos']} -> {resumo}")
+            total_linhas += salvar_rollouts(_registros_rollout(saida))
+        print(f"\nrollouts: +{total_linhas} linhas em {ROLLOUTS_PADRAO}")
+        return
+
+    # unitario
+    tarefas = {t["instance_id"]: t for t in tarefas_julgaveis()}
+    tarefa = tarefas.get(args.tarefa)
+    if tarefa is None:
+        sys.exit(f"tarefa {args.tarefa} sem snapshot ou nao encontrada; veja as opcoes com --listar")
+    print(f"tarefa {args.tarefa} — {args.n} candidatos via {args.modelo} ...\n")
+    saida = melhor_de_n(
+        tarefa, n=args.n, modelo=args.modelo, base_url=args.base_url,
+        chave=chave, temperatura=args.temperatura,
+    )
+    for i, c in enumerate(saida["candidatos"], 1):
+        if c.get("erro_api"):
+            print(f"  candidato {i}: ERRO API: {c['erro_api']}")
+        elif c.get("reward") == 0.0 and c.get("patch_bytes") == 0:
+            print(f"  candidato {i}: sem diff (reward 0.0)")
+        else:
+            print(f"  candidato {i}: reward {c.get('reward')} ({c.get('patch_bytes')} B)")
+    campeao = saida["campeao"]
+    print(f"\nunicos julgados: {saida['n_unicos']}")
+    if campeao is None:
+        print("CAMPEAO: nenhum patch valido entre os candidatos.")
+    else:
+        print(f"CAMPEAO reward {campeao['reward']}: {_resumo_veredito(campeao['veredito'])}\n")
+        print(campeao["patch"])
+    gravadas = salvar_rollouts(_registros_rollout(saida))
+    print(f"\nrollouts: +{gravadas} linhas em {ROLLOUTS_PADRAO}")
+
+
+if __name__ == "__main__":
+    main()
