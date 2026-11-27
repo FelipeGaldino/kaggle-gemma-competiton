@@ -269,6 +269,25 @@ def julgar_patch(tarefa: dict, patch: str, cache: CacheVereditos) -> dict:
     return {"reward": reward, "veredito": veredito}
 
 
+def extrair_patch_limpo(texto: str) -> str:
+    """diff extraido e sem cercado de markdown (o GLM adora embrulhar em ```
+    e o cercado quebrava o git apply no fim do arquivo)."""
+    patch = extrair_patch(texto)
+    if "```" in patch:
+        patch = patch.split("```")[0].strip()
+    return patch
+
+
+def candidatos_de(textos: list[str]) -> list[str]:
+    """Patches unicos e nao vazios, na ordem de chegada (dedup por igualdade)."""
+    unicos: list[str] = []
+    for t in textos:
+        p = extrair_patch_limpo(t)
+        if p and p not in unicos:
+            unicos.append(p)
+    return unicos
+
+
 def melhor_de_n(
     tarefa: dict,
     n: int = 8,
@@ -279,12 +298,16 @@ def melhor_de_n(
     modelo: str = DEFAULT_MODELO,
     base_url: str = DEFAULT_BASE_URL,
     chave: str = "",
+    contexto: str = "",
 ) -> dict:
     """N chamadas ao modelo -> N candidatos -> juiz em cada patch UNICO
     (dedup: patch identico julga 1x) -> campeao = maior reward, empate
     menor patch. ErroAPI de uma chamada vira candidato marcado e NAO
-    derruba o lote. Sem nenhum patch valido: campeao None (honesto)."""
+    derruba o lote. Sem nenhum patch valido: campeao None (honesto).
+    `contexto` (fase 2) entra no turno do usuario junto do problema."""
     mensagens = montar_mensagens(tarefa["problem_statement"])
+    if contexto:
+        mensagens[1]["content"] += "\n\nRepository code (context):\n" + contexto
     if gerar is None:
         gerar = lambda msgs: chamar_modelo(  # noqa: E731
             msgs, modelo=modelo, base_url=base_url, chave=chave, temperatura=temperatura
@@ -312,9 +335,7 @@ def melhor_de_n(
         if erro_api:
             candidatos.append({"erro_api": erro_api})
             continue
-        patch = extrair_patch(texto)
-        if "```" in patch:  # cercados de markdown saem com o diff (GLM adora) e
-            patch = patch.split("```")[0].strip()  # quebram o git apply no fim do arquivo
+        patch = extrair_patch_limpo(texto)
         if not patch:
             candidatos.append({"reward": 0.0, "patch_bytes": 0})
             continue
