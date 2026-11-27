@@ -147,7 +147,8 @@ def escolher_por_conteudo(
         return []
     genericos = {
         tok for tok in tokens
-        if sum(1 for c in candidatos if tok in conteudos.get(c, "")) > 0.4 * len(candidatos)
+        # max(1, ...): mesma armadilha do modo_livre com poucos arquivos
+        if sum(1 for c in candidatos if tok in conteudos.get(c, "")) > max(1, 0.4 * len(candidatos))
     }
     especificos = tokens - genericos
 
