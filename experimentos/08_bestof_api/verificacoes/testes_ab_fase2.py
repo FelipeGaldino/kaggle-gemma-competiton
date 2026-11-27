@@ -20,6 +20,12 @@ def test_candidatos_de_dedup_e_ordem():
     assert ab.candidatos_de(textos) == [PATCH_BOM, PATCH_OUTRO]
 
 
+def test_raiz_do_modulo_aponta_para_o_repo():
+    """Armadilha 2x cometida: parents[2] = experimentos/, raiz correta = parents[3]."""
+    assert (ab.RAIZ / "data-tests" / "tasks.jsonl").exists()
+    assert (ab.RAIZ / "data-tests" / "snapshots").is_dir()
+
+
 def test_tarefas_diversas_tem_repos_distintos(monkeypatch):
     tarefas = [
         {"instance_id": "a_1", "repo": "x/y"},

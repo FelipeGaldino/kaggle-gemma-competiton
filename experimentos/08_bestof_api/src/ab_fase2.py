@@ -16,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[3]  # parents[2] = experimentos/ (armadilha ja cometida 2x)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import melhor_de_n as mdn  # noqa: E402
