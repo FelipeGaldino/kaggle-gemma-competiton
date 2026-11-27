@@ -127,3 +127,26 @@ def test_escolher_por_conteudo_respeita_orcamento_e_grandes(tmp_path):
     total = sum(len(ctx.extrair_arquivos(snap, [c]).get(c, "")) for c in escolha)
     assert total <= 30
     assert "./src/grande.py" not in escolha      # >40000 chars: fora sem citacao
+
+
+def test_escolher_por_conteudo_descarta_tokens_genericos_e_capped(tmp_path):
+    """Token presente em TODO arquivo (ex.: nome do repo) nao pode ranquear nada;
+    maximo de 8 arquivos mesmo com orcamento sobrando."""
+    snap3 = tmp_path / "snap3.tgz"
+    # 10 arquivos: todos contêm "projeto"; so o a.py contém "alvo"
+    arqs3 = {f"./src/modulo{i}.py": "projeto\n" + ("x = 1\n" * 5) for i in range(9)}
+    arqs3["./src/alvo.py"] = "projeto\nalvo = calcular()\n"
+    with tarfile.open(snap3, "w:gz") as t:
+        for cam, conteudo in arqs3.items():
+            dados = conteudo.encode()
+            info = tarfile.TarInfo(cam)
+            info.size = len(dados)
+            t.addfile(info, io.BytesIO(dados))
+    escolha = ctx.escolher_por_conteudo(
+        problem="the alvo calculation is broken",
+        caminhos=ctx.listar_py(snap3),
+        snapshot=snap3,
+        orcamento=999999,
+    )
+    assert escolha[0] == "./src/alvo.py"         # o unico com o termo especifico
+    assert len(escolha) <= 8                     # cap de arquivos

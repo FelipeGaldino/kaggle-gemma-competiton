@@ -148,3 +148,18 @@ def test_sr_para_diff_arquivo_desconhecido_ignora_bloco():
         ">>>>>>> REPLACE\n"
     )
     assert psr.sr_para_diff({"src/a.py": ARQ}, resposta) == ""
+
+
+def test_sr_para_diff_normaliza_prefixo_ponto_barra():
+    """O snapshot guarda './src/x.py'; o modelo escreve 'src/x.py' — mesma coisa."""
+    resposta = (
+        "src/a.py\n"
+        "<<<<<<< SEARCH\n"
+        "    return a + b\n"
+        "=======\n"
+        "    return a + b  # A\n"
+        ">>>>>>> REPLACE\n"
+    )
+    diff = psr.sr_para_diff({"./src/a.py": ARQ}, resposta)  # chave COM ./ no snapshot
+    assert "diff --git a/src/a.py b/src/a.py" in diff
+    assert "+    return a + b  # A" in diff

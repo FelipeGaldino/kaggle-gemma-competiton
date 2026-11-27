@@ -116,6 +116,9 @@ def montar_contexto(conteudos: dict[str, str]) -> str:
     return "\n\n".join(blocos)
 
 
+MAX_ARQ_CONTEXTO = 8          # teto de arquivos no prompt (fase 3: 98 arquivos = ruido caro)
+
+
 def escolher_por_conteudo(
     problem: str,
     caminhos: list[str],
@@ -124,7 +127,8 @@ def escolher_por_conteudo(
 ) -> list[str]:
     """Fase 3: ranqueia pelos termos do bug DENTRO do conteudo dos .py (nao so
     no nome do caminho — a fase 2 escolheu __init__.py por falso positivo do
-    nome do repo). Grandes (>TAM_MAX_ARQ) fora; orcamento de chars respeitado."""
+    nome do repo). Grandes (>TAM_MAX_ARQ) fora; TOKENS GENERICOS (presentes em
+    >40% dos arquivos — nomes de pasta/repo) valhem 0; teto de 8 arquivos."""
     tokens = {t for t in _tokens(problem) if len(t) >= 4}
     tamanho: dict[str, int] = {}
     conteudos: dict[str, str] = {}
@@ -138,19 +142,27 @@ def escolher_por_conteudo(
                     except (OSError, tarfile.TarError):
                         conteudos[m.name] = ""
 
+    candidatos = [c for c in caminhos if tamanho.get(c, 0) <= TAM_MAX_ARQ]
+    if not candidatos:
+        return []
+    genericos = {
+        tok for tok in tokens
+        if sum(1 for c in candidatos if tok in conteudos.get(c, "")) > 0.4 * len(candidatos)
+    }
+    especificos = tokens - genericos
+
     pontuados = []
-    for c in caminhos:
-        s = tamanho.get(c, 0)
-        if s > TAM_MAX_ARQ:
-            continue
+    for c in candidatos:
         corpo = conteudos.get(c, "")
-        pontos = sum(1 for tok in tokens if tok in corpo)
-        pontuados.append((c, pontos, s))
+        pontos = sum(1 for tok in especificos if tok in corpo)
+        pontuados.append((c, pontos, tamanho.get(c, 0)))
     pontuados.sort(key=lambda x: (-x[1], x[2]))
 
     escolha: list[str] = []
     total = 0
     for c, _pontos, s in pontuados:
+        if len(escolha) >= MAX_ARQ_CONTEXTO:
+            break
         if total + s <= orcamento:
             escolha.append(c)
             total += s

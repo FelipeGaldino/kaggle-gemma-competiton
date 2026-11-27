@@ -93,6 +93,21 @@ def _caminho_limpo(caminho: str) -> str:
     return caminho.lstrip("./")
 
 
+def _achar_arquivo(conteudos: dict[str, str], caminho: str) -> str | None:
+    """O snapshot guarda './src/x.py'; o modelo escreve 'src/x.py' — mesma
+    coisa. Tenta o caminho tal qual, com './' na frente, e sem './'."""
+    if caminho in conteudos:
+        return caminho
+    com_ponto = "./" + caminho
+    if com_ponto in conteudos:
+        return com_ponto
+    sem_ponto = caminho.lstrip("./")
+    for chave in conteudos:
+        if chave.lstrip("./") == sem_ponto:
+            return chave
+    return None
+
+
 PROMPT_SR = (
     "You are an expert software engineer. You receive a bug report and the CURRENT code "
     "of the repository. Fix the bug by editing the code with SEARCH/REPLACE blocks, in "
@@ -128,26 +143,28 @@ def sr_para_diff(arquivos: dict[str, str], resposta: str) -> str:
     para o mesmo arquivo; nenhum bloco aplicado -> ''."""
     blocos = parsear_blocos(resposta)
     finais: dict[str, str] = {}
+    originais: dict[str, str] = {}
     ordem: list[str] = []
     for bloco in blocos:
-        caminho = bloco["caminho"]
-        if caminho is None or caminho not in arquivos:
+        chave = _achar_arquivo(arquivos, bloco["caminho"]) if bloco["caminho"] else None
+        if chave is None:
             continue
-        base = finais.get(caminho, arquivos[caminho])
+        base = finais.get(chave, arquivos[chave])
         novo = _aplicar_sr(base, bloco["search"], bloco["replace"])
         if novo is None or novo == base:
             continue
-        if caminho not in finais:
-            ordem.append(caminho)
-        finais[caminho] = novo  # proximo bloco do mesmo arquivo ve o estado novo
+        if chave not in finais:
+            ordem.append(chave)
+            originais[chave] = arquivos[chave]
+        finais[chave] = novo  # proximo bloco do mesmo arquivo ve o estado novo
 
     partes: list[str] = []
-    for caminho in ordem:
-        limpo = _caminho_limpo(caminho)
+    for chave in ordem:
+        limpo = _caminho_limpo(chave)
         cab = f"diff --git a/{limpo} b/{limpo}\n"
         hunks = difflib.unified_diff(
-            arquivos[caminho].splitlines(keepends=True),
-            finais[caminho].splitlines(keepends=True),
+            originais[chave].splitlines(keepends=True),
+            finais[chave].splitlines(keepends=True),
             fromfile=f"a/{limpo}",
             tofile=f"b/{limpo}",
         )
