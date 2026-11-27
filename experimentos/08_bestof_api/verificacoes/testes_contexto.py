@@ -1,0 +1,92 @@
+"""Testes de contexto (fase 2) — sempre por caminho explicito:
+./.venv/bin/python -m pytest experimentos/08_bestof_api/verificacoes/testes_contexto.py -v
+"""
+import io
+import sys
+import tarfile
+from pathlib import Path
+
+PROPRIO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROPRIO / "src"))
+import contexto as ctx
+
+
+def _tgz(tmp_path):
+    """Snapshot falso: repo minusculo com .py pequeno, grande (>40000), teste e .git."""
+    snap = tmp_path / "snap.tgz"
+    arqs = {
+        "./src/a.py": "def x():\n    return 1\n",
+        "./src/grande.py": "# grande\n" + ("x = 1\n" * 8000),  # >40000 chars
+        "./tests/test_a.py": "def test_x():\n    assert x()\n",
+        "./.git/config.py": "secreto = 1\n",
+    }
+    with tarfile.open(snap, "w:gz") as t:
+        for cam, conteudo in arqs.items():
+            dados = conteudo.encode()
+            info = tarfile.TarInfo(cam)
+            info.size = len(dados)
+            t.addfile(info, io.BytesIO(dados))
+    return snap, arqs
+
+
+def test_listar_py_sem_git(tmp_path):
+    snap, _ = _tgz(tmp_path)
+    caminhos = ctx.listar_py(snap)
+    assert "./src/a.py" in caminhos
+    assert "./tests/test_a.py" in caminhos
+    assert "./src/grande.py" in caminhos
+    assert all(".git" not in c for c in caminhos)
+
+
+def test_extrair_arquivos(tmp_path):
+    snap, arqs = _tgz(tmp_path)
+    conteudos = ctx.extrair_arquivos(snap, ["./src/a.py", "./nao_existe.py"])
+    assert set(conteudos) == {"./src/a.py"}
+    assert conteudos["./src/a.py"] == arqs["./src/a.py"]
+
+
+def test_escolher_prioriza_citados(tmp_path):
+    snap, _ = _tgz(tmp_path)
+    caminhos = ctx.listar_py(snap)
+    escolha = ctx.escolher_arquivos(
+        problem="Rewrite grande.py to fix the bug",
+        test_patch="",
+        caminhos=caminhos,
+        snapshot=snap,
+    )
+    assert "./src/grande.py" in escolha          # citado por nome: pode, mesmo grande
+    assert all(".git" not in c for c in escolha)
+
+
+def test_escolher_respeita_orcamento(tmp_path):
+    snap, _ = _tgz(tmp_path)
+    caminhos = ctx.listar_py(snap)
+    escolha = ctx.escolher_arquivos(
+        problem="bug in a.py, function x is wrong",
+        test_patch="--- a/tests/test_a.py\n+++ b/tests/test_a.py\n",
+        caminhos=caminhos,
+        snapshot=snap,
+        orcamento=25,
+    )
+    total = sum(len(ctx.extrair_arquivos(snap, escolha).get(c, "")) for c in escolha)
+    assert total <= 25
+    assert escolha == ["./src/a.py"]             # a.py (citado, 22 chars) cabe; test_a.py estouraria
+
+
+def test_escolher_tem_fallback_quando_nada_citado(tmp_path):
+    snap, _ = _tgz(tmp_path)
+    caminhos = ctx.listar_py(snap)
+    escolha = ctx.escolher_arquivos(
+        problem="something is broken somewhere",
+        test_patch="",
+        caminhos=caminhos,
+        snapshot=snap,
+    )
+    assert escolha                               # nunca vazio: cai p/ arquivos de src/
+
+
+def test_montar_contexto_formato(tmp_path):
+    texto = ctx.montar_contexto({"./src/a.py": "def x():\n    return 1\n"})
+    assert "### ./src/a.py" in texto
+    assert "return 1" in texto
+    assert texto.count("```") == 2
