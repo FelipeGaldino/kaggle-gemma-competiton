@@ -80,3 +80,62 @@ def test_chamar_modelo_extrai_conteudo(monkeypatch):
     assert saida == "diff --git a/x"
     assert capturado["url"] == "http://x/v4/chat/completions"
     assert capturado["json"]["model"] == "m1"
+
+
+PATCH_BOM = "diff --git a/f.py\n+++ b/f.py\n@@ -1 +1 @@\n-old\n+new"     # sem \n final: extrair_patch faz strip
+PATCH_RUIM = "diff --git a/g.py\n+++ b/g.py\n@@ -1 +1 @@\n-a\n+b"
+TAREFA = {"instance_id": "x_1", "problem_statement": "bug", "test_patch": "diff --git a/t.py"}
+
+
+def _julgador_falso(rewards, chamadas):
+    def julgar(tarefa, patch):
+        chamadas.append(patch)
+        return {"reward": rewards[patch], "veredito": {"resolved_robusto": rewards[patch] == 1.0}}
+    return julgar
+
+
+def test_melhor_de_n_escolhe_campeao_e_dedup():
+    fila = [PATCH_BOM, PATCH_BOM, "conversa sem diff", PATCH_RUIM]
+    chamadas = []
+    saida = mdn.melhor_de_n(
+        TAREFA, n=4,
+        gerar=lambda msgs: fila.pop(0),
+        julgar_fn=_julgador_falso({PATCH_BOM: 1.0, PATCH_RUIM: 0.1}, chamadas),
+        chave="k",
+    )
+    assert saida["n_pedidos"] == 4 and saida["n_unicos"] == 2
+    assert len(chamadas) == 2                      # dedup: juiz 1x por patch unico
+    assert saida["campeao"]["patch"] == PATCH_BOM and saida["campeao"]["reward"] == 1.0
+    assert len(saida["candidatos"]) == 4
+
+
+def test_melhor_de_n_erro_api_em_um_candidato_nao_derruba():
+    respostas = [mdn.ErroAPI("HTTP 429: rate limit"), PATCH_BOM]
+    chamadas = []
+    def gerar(msgs):
+        item = respostas.pop(0)
+        if isinstance(item, mdn.ErroAPI):
+            raise item
+        return item
+    saida = mdn.melhor_de_n(TAREFA, n=2, gerar=gerar,
+                            julgar_fn=_julgador_falso({PATCH_BOM: 1.0}, chamadas), chave="k")
+    assert saida["campeao"]["patch"] == PATCH_BOM
+    assert any(c.get("erro_api") for c in saida["candidatos"])
+
+
+def test_melhor_de_n_so_conversa_sem_diff():
+    saida = mdn.melhor_de_n(TAREFA, n=2, gerar=lambda msgs: "explicacao sem diff",
+                            julgar_fn=lambda t, p: {"reward": 0.0, "veredito": {"vazio": True}}, chave="k")
+    assert saida["campeao"] is None
+    assert all(c["reward"] == 0.0 for c in saida["candidatos"])
+
+
+def test_salvar_rollouts_append(tmp_path):
+    destino = tmp_path / "rollouts.jsonl"
+    reg = {"task_id": "x_1", "modelo": "m", "patch": PATCH_BOM, "reward": 1.0,
+           "resolved_robusto": True, "f2p_passadas": 2, "f2p_total": 2, "regressoes": 0,
+           "erro": None, "erro_api": None}
+    assert mdn.salvar_rollouts([reg, dict(reg, reward=0.0, patch=PATCH_RUIM)], destino) == 2
+    assert mdn.salvar_rollouts([dict(reg, task_id="x_2")], destino) == 1
+    linhas = [json.loads(l) for l in destino.read_text().strip().splitlines()]
+    assert len(linhas) == 3 and linhas[-1]["task_id"] == "x_2"
