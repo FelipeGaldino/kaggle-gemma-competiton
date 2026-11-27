@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import melhor_de_n as mdn  # noqa: E402
 import contexto as ctx  # noqa: E402
+import prompts_sr as psr  # noqa: E402
 
 candidatos_de = mdn.candidatos_de  # reexporta: helper puro vive no nucleo
 
@@ -58,14 +59,18 @@ def rodar_variante(
     preco: tuple[float, float] = (0.15, 0.50),
     n: int = 3,
     contexto: str = "",
+    estilo: str = "diff",
+    mensagens_fn=None,
 ) -> dict:
     """Roda 1 variante em 1 tarefa e devolve a linha de metricas.
 
     gerar(mensagens) -> (texto, uso) — o wrapper soma usage; julgar_fn como no
-    nucleo; reranquear_fn(problem, candidatos, contexto) -> idx (so variante C).
-    """
+    nucleo; reranquear_fn(problem, candidatos, contexto) -> idx (so variante C);
+    estilo registra diff|sr na linha; mensagens_fn(problem, contexto) permite
+    trocar o formato das mensagens (fase 3 usa montar_mensagens_sr)."""
     usos: list[dict] = []
     chamadas_julgadas: list[str] = []
+    mensagens_fn = mensagens_fn or _mensagens_com_contexto
 
     def gerar_contado(mensagens):
         texto, uso = gerar(mensagens)
@@ -80,17 +85,18 @@ def rodar_variante(
     campeao: dict | None = None
 
     if variante == "A":
-        patch = mdn.extrair_patch_limpo(gerar_contado(_mensagens_com_contexto(problem, "")))
+        patch = mdn.extrair_patch_limpo(gerar_contado(mensagens_fn(problem, "")))
         if patch:
             res = julgar_contado(tarefa, patch)
             campeao = {"patch": patch, "reward": res["reward"], "veredito": res["veredito"]}
     elif variante == "B":
         saida = mdn.melhor_de_n(
-            tarefa, n=n, gerar=gerar_contado, julgar_fn=julgar_contado, contexto=contexto
+            tarefa, n=n, gerar=gerar_contado, julgar_fn=julgar_contado,
+            contexto=contexto, mensagens_fn=mensagens_fn,
         )
         campeao = saida["campeao"]
     elif variante == "C":
-        textos = [gerar_contado(_mensagens_com_contexto(problem, contexto)) for _ in range(max(1, n))]
+        textos = [gerar_contado(mensagens_fn(problem, contexto)) for _ in range(max(1, n))]
         patches = mdn.candidatos_de(textos)
         if patches:
             idx = reranquear_fn(problem, patches, contexto) if reranquear_fn else 0
@@ -106,6 +112,7 @@ def rodar_variante(
     return {
         "task_id": tarefa["instance_id"],
         "variante": variante,
+        "estilo": estilo,
         "resolved": reward == 1.0,
         "reward_campeao": reward,
         "tokens_in": sum(u.get("prompt_tokens") or 0 for u in usos),
@@ -140,6 +147,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--modelo", default=mdn.DEFAULT_MODELO)
     parser.add_argument("--base-url", default=mdn.DEFAULT_BASE_URL)
     parser.add_argument("--temperatura", type=float, default=0.8)
+    parser.add_argument("--estilo", choices=["diff", "sr"], default="diff",
+                        help="diff = unified diff do modelo (fase 2); sr = SEARCH/REPLACE convertido localmente (fase 3)")
     parser.add_argument("--aceito", action="store_true", help="confirma gastar juiz de verdade")
     args = parser.parse_args(argv)
 
@@ -172,21 +181,49 @@ def main(argv: list[str] | None = None) -> None:
     def reranquear_fn(problem, candidatos, contexto_txt):
         return mdn.reranquear(problem, candidatos, contexto_txt, modelo=args.modelo, chave=chave, base_url=args.base_url)
 
+    estilo = args.estilo
+    if estilo == "sr":
+        # gerar converte a resposta SEARCH/REPLACE em diff com numeros calculados
+        def gerar_sr(mensagens, conteudos):
+            resposta, uso = mdn.chamar_modelo_com_uso(
+                mensagens, modelo=args.modelo, base_url=args.base_url, chave=chave,
+                temperatura=args.temperatura,
+            )
+            return psr.sr_para_diff(conteudos, resposta), uso
+
+        def mensagens_sr(problem, contexto_txt):
+            return psr.montar_mensagens_sr(problem, contexto_txt)
+
     linhas: list[dict] = []
     for i, tarefa in enumerate(tarefas, 1):
         snap = RAIZ / "data-tests" / "snapshots" / f"{tarefa['instance_id']}.tgz"
         caminhos = ctx.listar_py(snap)
-        escolhidos = ctx.escolher_arquivos(tarefa["problem_statement"], tarefa.get("test_patch") or "", caminhos, snap)
-        contexto = ctx.montar_contexto(ctx.extrair_arquivos(snap, escolhidos))
-        print(f"\n[{i}/{len(tarefas)}] {tarefa['instance_id']} — contexto: {len(escolhidos)} arquivos, "
-              f"{len(contexto)} chars ({', '.join(escolhidos[:4])}...)")
+        if estilo == "sr":
+            escolhidos = ctx.escolher_por_conteudo(tarefa["problem_statement"], caminhos, snap)
+        else:
+            escolhidos = ctx.escolher_arquivos(tarefa["problem_statement"], tarefa.get("test_patch") or "", caminhos, snap)
+        if not escolhidos:
+            escolhidos = ctx.escolher_arquivos(tarefa["problem_statement"], tarefa.get("test_patch") or "", caminhos, snap)
+        conteudos = ctx.extrair_arquivos(snap, escolhidos)
+        contexto = ctx.montar_contexto(conteudos)
+        print(f"\n[{i}/{len(tarefas)}] {tarefa['instance_id']} — estilo {estilo}, contexto: "
+              f"{len(escolhidos)} arquivos, {len(contexto)} chars ({', '.join(escolhidos[:4])}...)")
 
         for variante in ("A", "B", "C"):
-            linha = rodar_variante(
-                tarefa, variante, gerar=gerar, julgar_fn=julgar_fn,
-                reranquear_fn=reranquear_fn if variante == "C" else None,
-                n=args.n, contexto=contexto,
-            )
+            if variante == "A" or estilo != "sr":
+                linha = rodar_variante(
+                    tarefa, variante, gerar=gerar, julgar_fn=julgar_fn,
+                    reranquear_fn=reranquear_fn if variante == "C" else None,
+                    n=args.n, contexto=contexto,
+                )
+            else:
+                def gerar_sr_fechado(mensagens, _c=conteudos):
+                    return gerar_sr(mensagens, _c)
+                linha = rodar_variante(
+                    tarefa, variante, gerar=gerar_sr_fechado, julgar_fn=julgar_fn,
+                    reranquear_fn=reranquear_fn if variante == "C" else None,
+                    n=args.n, contexto=contexto, estilo="sr", mensagens_fn=mensagens_sr,
+                )
             linhas.append(linha)
             print(f"  {variante}: resolved={linha['resolved']} reward={linha['reward_campeao']} "
                   f"tokens={linha['tokens_in']}/{linha['tokens_out']} custo=${linha['custo_usd']:.6f} "

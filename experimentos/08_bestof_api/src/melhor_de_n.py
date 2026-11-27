@@ -299,15 +299,21 @@ def melhor_de_n(
     base_url: str = DEFAULT_BASE_URL,
     chave: str = "",
     contexto: str = "",
+    mensagens_fn=None,
 ) -> dict:
     """N chamadas ao modelo -> N candidatos -> juiz em cada patch UNICO
     (dedup: patch identico julga 1x) -> campeao = maior reward, empate
     menor patch. ErroAPI de uma chamada vira candidato marcado e NAO
     derruba o lote. Sem nenhum patch valido: campeao None (honesto).
-    `contexto` (fase 2) entra no turno do usuario junto do problema."""
-    mensagens = montar_mensagens(tarefa["problem_statement"])
-    if contexto:
-        mensagens[1]["content"] += "\n\nRepository code (context):\n" + contexto
+    `contexto` (fase 2) entra no turno do usuario junto do problema;
+    `mensagens_fn` (fase 3) troca o formato das mensagens (ex.: SR)."""
+    problem = tarefa["problem_statement"]
+    if mensagens_fn:
+        mensagens = mensagens_fn(problem, contexto)
+    else:
+        mensagens = montar_mensagens(problem)
+        if contexto:
+            mensagens[1]["content"] += "\n\nRepository code (context):\n" + contexto
     if gerar is None:
         gerar = lambda msgs: chamar_modelo(  # noqa: E731
             msgs, modelo=modelo, base_url=base_url, chave=chave, temperatura=temperatura

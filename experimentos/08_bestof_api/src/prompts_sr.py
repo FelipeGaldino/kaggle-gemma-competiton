@@ -93,6 +93,33 @@ def _caminho_limpo(caminho: str) -> str:
     return caminho.lstrip("./")
 
 
+PROMPT_SR = (
+    "You are an expert software engineer. You receive a bug report and the CURRENT code "
+    "of the repository. Fix the bug by editing the code with SEARCH/REPLACE blocks, in "
+    "EXACTLY this format:\n\n"
+    "path/to/file.py\n"
+    "<<<<<<< SEARCH\n"
+    "(exact lines copied verbatim from the current code)\n"
+    "=======\n"
+    "(replacement lines)\n"
+    ">>>>>>> REPLACE\n\n"
+    "Rules: SEARCH must be copied VERBATIM from the code shown in the context (enough "
+    "surrounding lines to be unique). Never invent line numbers or diff headers. "
+    "No explanations, no markdown fences — only the blocks."
+)
+
+
+def montar_mensagens_sr(problem: str, contexto: str = "") -> list[dict]:
+    """System de SR + usuario com problema e (opcional) codigo do repo."""
+    usuario = f"Bug report:\n{problem}\n"
+    if contexto:
+        usuario += f"\nCurrent repository code (context):\n{contexto}\n"
+    return [
+        {"role": "system", "content": PROMPT_SR},
+        {"role": "user", "content": usuario},
+    ]
+
+
 def sr_para_diff(arquivos: dict[str, str], resposta: str) -> str:
     """Converte blocos SEARCH/REPLACE em unified diff. Regras
     (docs/DESIGN_FASE3.md): bloco com arquivo desconhecido ou SEARCH nao

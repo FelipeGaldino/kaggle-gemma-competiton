@@ -101,3 +101,30 @@ def test_rodar_variante_b_usa_melhor_de_n(monkeypatch):
     assert len(chamadas) == 2                                # juiz nos 2 unicos
     assert linha["campeao_patch"] == PATCH_BOM
     assert linha["reward_campeao"] == 1.0 and linha["resolved"] is True
+    assert linha["estilo"] == "diff"                         # default
+
+
+def test_rodar_variante_estilo_sr_registrado():
+    linha = ab.rodar_variante(
+        TAREFA, "B", gerar=lambda m: (PATCH_BOM, {}), julgar_fn=_julgador_falso({PATCH_BOM: 1.0}, []),
+        preco=(0.15, 0.50), estilo="sr",
+    )
+    assert linha["estilo"] == "sr"
+
+
+def test_rodar_variante_usa_mensagens_fn_injetada():
+    sentinela = [{"role": "user", "content": "SR-STYLE"}]
+    recebidas = []
+
+    def mensagens_fn(problem, contexto_txt):
+        return sentinela
+
+    def gerar(mensagens):
+        recebidas.append(mensagens)
+        return PATCH_BOM, {}
+
+    ab.rodar_variante(
+        TAREFA, "A", gerar=gerar, julgar_fn=_julgador_falso({PATCH_BOM: 1.0}, []),
+        mensagens_fn=mensagens_fn,
+    )
+    assert recebidas == [sentinela]                          # A usou as mensagens do injetor, nao as de diff
