@@ -130,6 +130,53 @@ def test_chamar_modelo_json_malformado_vira_erro_api(monkeypatch):
         mdn.chamar_modelo([{"role": "user", "content": "oi"}], chave="k")
 
 
+def test_chamar_modelo_com_uso_devolve_usage(monkeypatch):
+    corpo = json.dumps({
+        "choices": [{"message": {"content": "diff --git a/x"}}],
+        "usage": {"prompt_tokens": 200, "completion_tokens": 500},
+    })
+
+    def fake_post(url, **k):
+        return _Resp(200, corpo)
+
+    monkeypatch.setattr(mdn.requests, "post", fake_post)
+    texto, uso = mdn.chamar_modelo_com_uso([{"role": "user", "content": "oi"}], chave="k")
+    assert texto == "diff --git a/x"
+    assert uso["prompt_tokens"] == 200 and uso["completion_tokens"] == 500
+
+
+def test_custo_usd():
+    uso = {"prompt_tokens": 1_000_000, "completion_tokens": 1_000_000}
+    assert mdn.custo_usd(uso, (0.15, 0.50)) == 0.65
+    assert mdn.custo_usd({}, (0.15, 0.50)) == 0.0
+    assert mdn.custo_usd({"prompt_tokens": 200, "completion_tokens": 500}) == round(
+        (200 * 0.15 + 500 * 0.50) / 1e6, 6
+    )
+
+
+TAREFA_RR = {"instance_id": "x_1", "problem_statement": "bug", "test_patch": "t"}
+
+
+def test_reranquear_escolhe_indice(monkeypatch):
+    corpo = json.dumps({"choices": [{"message": {"content": "2"}}]})
+    monkeypatch.setattr(mdn.requests, "post", lambda *a, **k: _Resp(200, corpo))
+    idx = mdn.reranquear("bug", [PATCH_RUIM, PATCH_BOM], "", chave="k")
+    assert idx == 1
+
+
+def test_reranquear_parse_ruim_cai_no_primeiro_nao_vazio(monkeypatch):
+    corpo = json.dumps({"choices": [{"message": {"content": "acho que o 5!"}}]})
+    monkeypatch.setattr(mdn.requests, "post", lambda *a, **k: _Resp(200, corpo))
+    idx = mdn.reranquear("bug", [PATCH_RUIM, PATCH_BOM], "", chave="k")
+    assert idx == 0
+
+
+def test_reranquear_erro_api_cai_no_primeiro_nao_vazio(monkeypatch):
+    monkeypatch.setattr(mdn.requests, "post", lambda *a, **k: (_ for _ in ()).throw(mdn.ErroAPI("HTTP 500")))
+    idx = mdn.reranquear("bug", ["sem diff", PATCH_BOM], "", chave="k")
+    assert idx == 1                              # 1o candidato NAO vazio
+
+
 PATCH_BOM = "diff --git a/f.py\n+++ b/f.py\n@@ -1 +1 @@\n-old\n+new"     # sem \n final: extrair_patch faz strip
 PATCH_RUIM = "diff --git a/g.py\n+++ b/g.py\n@@ -1 +1 @@\n-a\n+b"
 TAREFA = {"instance_id": "x_1", "problem_statement": "bug", "test_patch": "diff --git a/t.py"}

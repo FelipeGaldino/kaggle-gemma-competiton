@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -94,25 +95,20 @@ def tarefas_julgaveis(pasta: Path = RAIZ / "data-tests") -> list[dict]:
     return tarefas
 
 
-def chamar_modelo(
+def _post_chat(
     mensagens: list[dict],
     *,
-    modelo: str = DEFAULT_MODELO,
-    base_url: str = DEFAULT_BASE_URL,
-    chave: str = "",
-    temperatura: float = 0.8,
-    max_tokens: int = 4096,
-    timeout: int = 180,
-    pensando: bool = False,
-) -> str:
-    """1 chamada de chat/completions (OpenAI-compatible). Devolve o texto da
-    resposta; HTTP != 200 ou resposta sem choices -> ErroAPI com detalhe.
-
-    `pensando=False` DESLIGA o modo de raciocinio nos endpoints z.ai (glm-5.x
-    e modelo de raciocinio: com thinking ligado ele queima todo o max_tokens
-    em reasoning_content e `content` sai VAZIO — smoke 27/11, finish_reason
-    length, reasoning_tokens 4095/4096). Aqui quem verifica e o juiz, nao a
-    cadeia de raciocinio. Endpoints fora do z.ai nao recebem o campo."""
+    modelo: str,
+    base_url: str,
+    chave: str,
+    temperatura: float,
+    max_tokens: int,
+    timeout: int,
+    pensando: bool,
+) -> tuple[str, dict]:
+    """1 POST de chat/completions. Devolve (conteudo, corpo cru da resposta).
+    Qualquer falha (rede, HTTP != 200, JSON malformado, sem choices) vira
+    ErroAPI — o lote nunca morre por um chamador que nao tratou."""
     url = f"{base_url.rstrip('/')}/chat/completions"
     corpo = {
         "model": modelo,
@@ -143,7 +139,113 @@ def chamar_modelo(
     conteudo = (choices[0].get("message") or {}).get("content")
     if not isinstance(conteudo, str):
         raise ErroAPI(f"choices[0].message.content ausente: {str(dados)[:200]}")
+    return conteudo, dados
+
+
+def chamar_modelo(
+    mensagens: list[dict],
+    *,
+    modelo: str = DEFAULT_MODELO,
+    base_url: str = DEFAULT_BASE_URL,
+    chave: str = "",
+    temperatura: float = 0.8,
+    max_tokens: int = 4096,
+    timeout: int = 180,
+    pensando: bool = False,
+) -> str:
+    """1 chamada de chat/completions (OpenAI-compatible). Devolve o texto da
+    resposta; qualquer falha -> ErroAPI com detalhe.
+
+    `pensando=False` DESLIGA o modo de raciocinio nos endpoints z.ai (glm-5.x
+    e modelo de raciocinio: com thinking ligado ele queima todo o max_tokens
+    em reasoning_content e `content` sai VAZIO — smoke 27/11, finish_reason
+    length, reasoning_tokens 4095/4096). Aqui quem verifica e o juiz, nao a
+    cadeia de raciocinio. Endpoints fora do z.ai nao recebem o campo."""
+    conteudo, _ = _post_chat(
+        mensagens, modelo=modelo, base_url=base_url, chave=chave,
+        temperatura=temperatura, max_tokens=max_tokens, timeout=timeout,
+        pensando=pensando,
+    )
     return conteudo
+
+
+def chamar_modelo_com_uso(
+    mensagens: list[dict],
+    *,
+    modelo: str = DEFAULT_MODELO,
+    base_url: str = DEFAULT_BASE_URL,
+    chave: str = "",
+    temperatura: float = 0.8,
+    max_tokens: int = 4096,
+    timeout: int = 180,
+    pensando: bool = False,
+) -> tuple[str, dict]:
+    """Igual a chamar_modelo, devolvendo tambem o `usage` da API
+    (tokens in/out) para contabilidade de custo do A/B (fase 2)."""
+    conteudo, corpo = _post_chat(
+        mensagens, modelo=modelo, base_url=base_url, chave=chave,
+        temperatura=temperatura, max_tokens=max_tokens, timeout=timeout,
+        pensando=pensando,
+    )
+    return conteudo, corpo.get("usage") or {}
+
+
+def custo_usd(uso: dict, preco: tuple[float, float] = (0.15, 0.50)) -> float:
+    """Custo estimado em USD: (prompt_tokens x p_in + completion_tokens x
+    p_out) / 1e6. Preco default = glm-5.3-flash (US$0.15/0.50 por 1M)."""
+    p_in, p_out = preco
+    custo = (uso.get("prompt_tokens") or 0) * p_in + (uso.get("completion_tokens") or 0) * p_out
+    return round(custo / 1e6, 6)
+
+
+PROMPT_RERANK = (
+    "You are selecting among candidate patches for a Python bug. "
+    "Pick the patch MOST LIKELY to make the failing tests pass, considering "
+    "the bug report and the real repository code provided as context. "
+    "Answer with ONLY the number of the best patch (1-based). No explanation."
+)
+
+
+def reranquear(
+    problem: str,
+    candidatos: list[str],
+    contexto: str,
+    *,
+    modelo: str = DEFAULT_MODELO,
+    chave: str = "",
+    base_url: str = DEFAULT_BASE_URL,
+    pensando: bool = False,
+) -> int | None:
+    """O modelo barato elege o melhor candidato (fase 2, variante C).
+    Devolve o indice (0-based). Fallback honesto: erro de API ou parse ruim
+    -> indice do 1o candidato que TEM diff; nenhum -> None."""
+    com_patch = [i for i, c in enumerate(candidatos) if extrair_patch(c)]
+    if not com_patch:
+        return None
+    lista = "\n\n".join(
+        f"--- PATCH {i + 1} ---\n{c[:8000]}" for i, c in enumerate(candidatos)
+    )
+    usuario = f"Bug report:\n{problem}\n"
+    if contexto:
+        usuario += f"\nRepository code (context):\n{contexto[:30000]}\n"
+    usuario += f"\nCandidate patches:\n{lista}"
+    mensagens = [
+        {"role": "system", "content": PROMPT_RERANK},
+        {"role": "user", "content": usuario},
+    ]
+    try:
+        resposta = chamar_modelo(
+            mensagens, modelo=modelo, chave=chave, base_url=base_url,
+            temperatura=0.0, pensando=pensando,
+        )
+        m = re.search(r"\d+", resposta)
+        if m:
+            n = int(m.group())
+            if 1 <= n <= len(candidatos):
+                return n - 1
+    except ErroAPI:
+        pass
+    return com_patch[0]  # fallback: 1o candidato com diff
 
 
 def julgar_patch(tarefa: dict, patch: str, cache: CacheVereditos) -> dict:
