@@ -115,6 +115,21 @@ def test_chamar_modelo_pensamento_ativado_quando_pedido(monkeypatch):
     assert guardado["json"]["thinking"] == {"type": "enabled"}
 
 
+def test_chamar_modelo_falha_de_rede_vira_erro_api(monkeypatch):
+    def rede_cai(*a, **k):
+        raise mdn.requests.exceptions.ConnectionError("conexao recusada")
+
+    monkeypatch.setattr(mdn.requests, "post", rede_cai)
+    with pytest.raises(mdn.ErroAPI, match="conexao recusada"):
+        mdn.chamar_modelo([{"role": "user", "content": "oi"}], chave="k")
+
+
+def test_chamar_modelo_json_malformado_vira_erro_api(monkeypatch):
+    monkeypatch.setattr(mdn.requests, "post", lambda *a, **k: _Resp(200, "<html>gateway</html>"))
+    with pytest.raises(mdn.ErroAPI):
+        mdn.chamar_modelo([{"role": "user", "content": "oi"}], chave="k")
+
+
 PATCH_BOM = "diff --git a/f.py\n+++ b/f.py\n@@ -1 +1 @@\n-old\n+new"     # sem \n final: extrair_patch faz strip
 PATCH_RUIM = "diff --git a/g.py\n+++ b/g.py\n@@ -1 +1 @@\n-a\n+b"
 TAREFA = {"instance_id": "x_1", "problem_statement": "bug", "test_patch": "diff --git a/t.py"}

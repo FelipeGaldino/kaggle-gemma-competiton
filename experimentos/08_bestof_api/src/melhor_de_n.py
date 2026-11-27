@@ -122,21 +122,27 @@ def chamar_modelo(
     }
     if "z.ai" in base_url:
         corpo["thinking"] = {"type": "enabled" if pensando else "disabled"}
-    resposta = requests.post(
-        url,
-        headers={"Authorization": f"Bearer {chave}", "Content-Type": "application/json"},
-        json=corpo,
-        timeout=timeout,
-    )
+    try:
+        resposta = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {chave}", "Content-Type": "application/json"},
+            json=corpo,
+            timeout=timeout,
+        )
+    except requests.RequestException as exc:
+        raise ErroAPI(f"falha de rede: {exc.__class__.__name__}: {exc}"[:200]) from exc
     if resposta.status_code != 200:
         raise ErroAPI(f"HTTP {resposta.status_code}: {resposta.text[:200]}")
-    corpo = resposta.json()
-    choices = corpo.get("choices") or []
+    try:
+        dados = resposta.json()
+    except ValueError as exc:
+        raise ErroAPI(f"resposta nao-JSON (HTTP 200): {resposta.text[:120]}") from exc
+    choices = dados.get("choices") or []
     if not choices:
-        raise ErroAPI(f"resposta sem choices: {str(corpo)[:200]}")
+        raise ErroAPI(f"resposta sem choices: {str(dados)[:200]}")
     conteudo = (choices[0].get("message") or {}).get("content")
     if not isinstance(conteudo, str):
-        raise ErroAPI(f"choices[0].message.content ausente: {str(corpo)[:200]}")
+        raise ErroAPI(f"choices[0].message.content ausente: {str(dados)[:200]}")
     return conteudo
 
 
