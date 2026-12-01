@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/candidate.json",
+    "sha256": "63c921a2e56e7cdc8251dfa9a846e4c912f601f02190e4d0dff8254fd32fcec0",
+    "bytes": 4373
+  },
+  "artifact": {
+    "path": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/arquitetura-v01.html",
+    "sha256": "89bdba6761b30c208dda5ee1466edaa050717e020a2cc7ec331aa083b738138f",
+    "bytes": 948439
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"pt-BR\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "architecture",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "pt-BR",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar",
+          "ru"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar, ru."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/review-3/arquitetura-v01.finalize.json",
+    "summaryReceipt": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/review-3/arquitetura-v01.finalize-summary.json",
+    "browserCheckReceipt": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/review-3/arquitetura-v01.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-23T02:15:25.015Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3446,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 5,
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "agente-dados",
+            "from": "agente",
+            "to": "dados",
+            "label": "extrai snapshot",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "config-loop",
+            "from": "config",
+            "to": "loop",
+            "label": "budgets · endpoint",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "point": [
+            918.25,
+            236
+          ]
+        },
+        {
+          "left": {
+            "id": "loop-prompts",
+            "from": "loop",
+            "to": "prompts",
+            "label": "prompt de sistema",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "rodar-juiz",
+            "from": "rodar",
+            "to": "juiz",
+            "label": "veredito robusto",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            631,
+            378
+          ]
+        },
+        {
+          "left": {
+            "id": "loop-tools",
+            "from": "loop",
+            "to": "tools",
+            "label": "tool call",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "rodar-juiz",
+            "from": "rodar",
+            "to": "juiz",
+            "label": "veredito robusto",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            631,
+            364
+          ]
+        },
+        {
+          "left": {
+            "id": "loop-glm",
+            "from": "loop",
+            "to": "glm",
+            "label": "chat (tool_calls)",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "rodar-juiz",
+            "from": "rodar",
+            "to": "juiz",
+            "label": "veredito robusto",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            631,
+            411.0519609728144
+          ]
+        },
+        {
+          "left": {
+            "id": "config-loop",
+            "from": "config",
+            "to": "loop",
+            "label": "budgets · endpoint",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "agente-revisor",
+            "from": "agente",
+            "to": "revisor",
+            "label": "patch completo → revisão",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            918.25,
+            250
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "rodar-juiz",
+            "from": "rodar",
+            "to": "juiz",
+            "label": "veredito robusto",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 3,
+          "stretch": 1.056
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "agente → dados crosses config → loop: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "loop → prompts crosses rodar → juiz: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "loop → tools crosses rodar → juiz: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "loop → glm crosses rodar → juiz: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "config → loop crosses agente → revisor: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "rodar → juiz needs 3 bends: move node rodar or juiz so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

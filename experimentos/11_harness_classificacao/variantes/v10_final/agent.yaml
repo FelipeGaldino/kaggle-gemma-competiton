@@ -1,0 +1,21 @@
+# v10_final: submissao do Kaggle — melhor config com evidencia.
+#   - 1 LlmAgent unico (linhagem publica 0.18-0.22: lb-0-22-3-tweaks, budget-fit, budget-aware-v2);
+#   - SEM adapter (os adapters oficiais sao no-op: lora_B=0) e SEM skill (skill script pode nao rodar no scorer, topico 065);
+#   - as 3 graph tools ficam DECLARADAS como rede de seguranca (tool nao declarada = ValueError, tarefa 0, topico 315)
+#     e o prompt PROIBE chama-las (140/142 chamadas medidas voltaram vazias, topico 308/319; sem beneficio, E32);
+#   - prompt com as 3 correcoes da esteira v8 (Anotacoes.md): CI != codigo, gate precisa exercitar o arquivo mudado,
+#     usar a funcao da stdlib citada pelo issue + teste verde existente nao valida comportamento novo.
+name: swe_v10_final_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+generate_content_config: !include configs/sampling.yaml

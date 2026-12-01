@@ -1,0 +1,776 @@
+{
+ "fastapi_15661": {
+  "tarefa": "fastapi_15661",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15588": {
+  "tarefa": "fastapi_15588",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15589": {
+  "tarefa": "fastapi_15589",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15030": {
+  "tarefa": "fastapi_15030",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14962": {
+  "tarefa": "fastapi_14962",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15280": {
+  "tarefa": "fastapi_15280",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14964": {
+  "tarefa": "fastapi_14964",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15023": {
+  "tarefa": "fastapi_15023",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14986": {
+  "tarefa": "fastapi_14986",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14978": {
+  "tarefa": "fastapi_14978",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7505": {
+  "tarefa": "requests_7505",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7502": {
+  "tarefa": "requests_7502",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7433": {
+  "tarefa": "requests_7433",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7427": {
+  "tarefa": "requests_7427",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7315": {
+  "tarefa": "requests_7315",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7328": {
+  "tarefa": "requests_7328",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7309": {
+  "tarefa": "requests_7309",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_7205": {
+  "tarefa": "requests_7205",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_4070": {
+  "tarefa": "rich_4070",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_4077": {
+  "tarefa": "rich_4077",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_4079": {
+  "tarefa": "rich_4079",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_4076": {
+  "tarefa": "rich_4076",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_4075": {
+  "tarefa": "rich_4075",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_4006": {
+  "tarefa": "rich_4006",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14258": {
+  "tarefa": "fastapi_14258",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14851": {
+  "tarefa": "fastapi_14851",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14873": {
+  "tarefa": "fastapi_14873",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_13920": {
+  "tarefa": "fastapi_13920",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14794": {
+  "tarefa": "fastapi_14794",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14786": {
+  "tarefa": "fastapi_14786",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14492": {
+  "tarefa": "fastapi_14492",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14479": {
+  "tarefa": "fastapi_14479",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14463": {
+  "tarefa": "fastapi_14463",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_12942": {
+  "tarefa": "fastapi_12942",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14099": {
+  "tarefa": "fastapi_14099",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14609": {
+  "tarefa": "fastapi_14609",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14372": {
+  "tarefa": "fastapi_14372",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14349": {
+  "tarefa": "fastapi_14349",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14512": {
+  "tarefa": "fastapi_14512",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14487": {
+  "tarefa": "fastapi_14487",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_11355": {
+  "tarefa": "fastapi_11355",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14485": {
+  "tarefa": "fastapi_14485",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14482": {
+  "tarefa": "fastapi_14482",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14306": {
+  "tarefa": "fastapi_14306",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14458": {
+  "tarefa": "fastapi_14458",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14459": {
+  "tarefa": "fastapi_14459",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14448": {
+  "tarefa": "fastapi_14448",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14455": {
+  "tarefa": "fastapi_14455",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_9753": {
+  "tarefa": "fastapi_9753",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14430": {
+  "tarefa": "fastapi_14430",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_5077": {
+  "tarefa": "fastapi_5077",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_9555": {
+  "tarefa": "fastapi_9555",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14361": {
+  "tarefa": "fastapi_14361",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_13207": {
+  "tarefa": "fastapi_13207",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14360": {
+  "tarefa": "fastapi_14360",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14356": {
+  "tarefa": "fastapi_14356",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_5624": {
+  "tarefa": "fastapi_5624",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14419": {
+  "tarefa": "fastapi_14419",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14301": {
+  "tarefa": "fastapi_14301",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14262": {
+  "tarefa": "fastapi_14262",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14266": {
+  "tarefa": "fastapi_14266",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14246": {
+  "tarefa": "fastapi_14246",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14186": {
+  "tarefa": "fastapi_14186",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_9425": {
+  "tarefa": "fastapi_9425",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_13713": {
+  "tarefa": "fastapi_13713",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14077": {
+  "tarefa": "fastapi_14077",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3718": {
+  "tarefa": "rich_3718",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3934": {
+  "tarefa": "rich_3934",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3953": {
+  "tarefa": "rich_3953",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3944": {
+  "tarefa": "rich_3944",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3942": {
+  "tarefa": "rich_3942",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3938": {
+  "tarefa": "rich_3938",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3882": {
+  "tarefa": "rich_3882",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3894": {
+  "tarefa": "rich_3894",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3935": {
+  "tarefa": "rich_3935",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3905": {
+  "tarefa": "rich_3905",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3930": {
+  "tarefa": "rich_3930",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "httpx_3672": {
+  "tarefa": "httpx_3672",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14791": {
+  "tarefa": "fastapi_14791",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15800": {
+  "tarefa": "fastapi_15800",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15785": {
+  "tarefa": "fastapi_15785",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14371": {
+  "tarefa": "fastapi_14371",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14605": {
+  "tarefa": "fastapi_14605",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15763": {
+  "tarefa": "fastapi_15763",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14583": {
+  "tarefa": "fastapi_14583",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_15745": {
+  "tarefa": "fastapi_15745",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14297": {
+  "tarefa": "fastapi_14297",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14303": {
+  "tarefa": "fastapi_14303",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_13537": {
+  "tarefa": "fastapi_13537",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14953": {
+  "tarefa": "fastapi_14953",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_13786": {
+  "tarefa": "fastapi_13786",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_14616": {
+  "tarefa": "fastapi_14616",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "fastapi_11194": {
+  "tarefa": "fastapi_11194",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_6757": {
+  "tarefa": "requests_6757",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_6629": {
+  "tarefa": "requests_6629",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_6644": {
+  "tarefa": "requests_6644",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_6589": {
+  "tarefa": "requests_6589",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "requests_6592": {
+  "tarefa": "requests_6592",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3180": {
+  "tarefa": "rich_3180",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3486": {
+  "tarefa": "rich_3486",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3777": {
+  "tarefa": "rich_3777",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3468": {
+  "tarefa": "rich_3468",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3782": {
+  "tarefa": "rich_3782",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3772": {
+  "tarefa": "rich_3772",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3296": {
+  "tarefa": "rich_3296",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3675": {
+  "tarefa": "rich_3675",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3676": {
+  "tarefa": "rich_3676",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3518": {
+  "tarefa": "rich_3518",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3535": {
+  "tarefa": "rich_3535",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3521": {
+  "tarefa": "rich_3521",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3506": {
+  "tarefa": "rich_3506",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3480": {
+  "tarefa": "rich_3480",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3472": {
+  "tarefa": "rich_3472",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3454": {
+  "tarefa": "rich_3454",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3471": {
+  "tarefa": "rich_3471",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3470": {
+  "tarefa": "rich_3470",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3469": {
+  "tarefa": "rich_3469",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3052": {
+  "tarefa": "rich_3052",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3278": {
+  "tarefa": "rich_3278",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_2943": {
+  "tarefa": "rich_2943",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_2725": {
+  "tarefa": "rich_2725",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3105": {
+  "tarefa": "rich_3105",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3130": {
+  "tarefa": "rich_3130",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3043": {
+  "tarefa": "rich_3043",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3067": {
+  "tarefa": "rich_3067",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3006": {
+  "tarefa": "rich_3006",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3064": {
+  "tarefa": "rich_3064",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3063": {
+  "tarefa": "rich_3063",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ },
+ "rich_3061": {
+  "tarefa": "rich_3061",
+  "gold_aplica": true,
+  "test_patch_aplica": true,
+  "status": "JULGAVEL(pipeline-juiz)"
+ }
+}

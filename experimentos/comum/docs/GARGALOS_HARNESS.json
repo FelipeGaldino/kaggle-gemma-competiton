@@ -1,0 +1,28 @@
+{
+  "_nota": "Reconstruído a partir de 00_SINTESE.md/RESULTADOS_EXPERIMENTOS.md após o incidente filter-repo de 30/11 (o original foi perdido). Estado resumido por gargalo; o detalhamento vivo está em GARGALOS_HARNESS.md e nos relatórios de investigacao/.",
+  "atualizado": "2026-11-30",
+  "gargalos": {
+    "G1": {"nome": "edição falha por indentação/âncora", "estado": "mitigado (robust-edit; v11 gate feedback)"},
+    "G2": {"nome": "patch vazio", "estado": "melhorado (best-so-far + entrega antecipada; E2)"},
+    "G3": {"nome": "trava/pergunta/repete; heredoc no Code Mode", "estado": "parcial"},
+    "G4": {"nome": "orçamento curto", "estado": "30/7 validado pelo E2; 12h globais no Kaggle"},
+    "G5": {"nome": "docs_src FastAPI", "estado": "corrigido: premissa errada (15/129, não 67); receita na v12"},
+    "G6": {"nome": "verifier local ruidoso", "estado": "corrigido 22/11 (re-install pós-patch)"},
+    "G7": {"nome": "parsers vLLM divergem", "estado": "perfis prontos; validação com Gemma pendente (E1)"},
+    "G8": {"nome": "LoRA desalinhado", "estado": "receita no rel. 02 (pool sintético → SFT → GRPO)"},
+    "G9": {"nome": "lógica errada no arquivo certo", "estado": "REVISADO: taxonomia original contaminada pelo juiz doente; v11 converteu o caso real (5077) no pareado"},
+    "G10": {"nome": "escopo errado (CI)", "estado": "gate.py bloqueia NO_PYTHON_SOURCE_CHANGED (v11-r2)"},
+    "G11": {"nome": "falso negativo do juiz local", "estado": "absorvido em G16"},
+    "G12": {"nome": "sandbox importa pacote errado", "estado": "corrigido (sandbox_fiel .pth)"},
+    "G13": {"nome": "read_file rejeita número em string", "estado": "prompt v11: inteiros JSON"},
+    "G14": {"nome": "write_file recusa /tmp", "estado": "prompt: repro via run_command"},
+    "G15": {"nome": "infra de API apaga o patch", "estado": "corrigido (porta efêmera, pré-voo, resgate)"},
+    "G16": {"nome": "juiz injulgável por repo", "estado": "corrigido (overlay por data)"},
+    "G17": {"nome": "baseline pendura", "estado": "guarda injulgável; cache de baseline pendente (Q9)"}
+  },
+  "placares": {
+    "v1_kaggle": 0.12, "v3_kaggle": 0.15, "baseline_oficial": 0.20, "topo": 0.24,
+    "v11_painel18_glm": "15/18", "v8_painel18_glm_pareado": "12/18",
+    "denominador_julgaveis": "105/129 (24 com gold corrompido no dataset)"
+  }
+}

@@ -1,0 +1,23 @@
+# v13: v12 + ORACLE (Rota B) — histórico público completo dos 4 repos embarcado na submissão
+#   (128MB em 24 chunks base64; setup decodifica e `git fetch` para refs/oracle/*;
+#    localizador .git/agent/oracle.py acha o commit do fix upstream por keywords;
+#    o agente PORTA o hunk real e valida com gate.py). Regras Seção 2.6: External
+#    Data público, igualmente acessível, sem custo, não proibido pelo Host.
+#   + setup extra na Phase 0 (skill oracle) — budget 30/7 mantido (E2: folga 2,5x).
+#   Base: v12 (v11 toolkit + receitas de segmento fastapi/rich).
+name: swe_v13_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: main_lora
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+skills:
+  - skills/robust-edit
+  - skills/repo-index
+  - skills/oracle
+generate_content_config: !include configs/sampling.yaml

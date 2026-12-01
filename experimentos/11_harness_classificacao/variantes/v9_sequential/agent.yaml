@@ -1,0 +1,10 @@
+# v9_sequential — a SUA ideia "classificar -> rotear -> varios agentes", no formato que o scorer aceita,
+# para testar em A/B contra v9_harness na sua esteira (NAO usar no Kaggle antes de vencer o controle).
+# Motivo honesto: medido neste harness, multi-agente perde; bugs conhecidos (forum 119): SequentialAgent
+# recomeca do stage 1 no continuation-nudge; duplica contexto -> compaccao; orcamento por agente nao existe.
+# Mitigacoes aqui: classificador SEM tools + include_contents none; saida em output_key; {classification}; classe de baixo custo.
+agent_class: SequentialAgent
+name: swe_v9_sequential_router
+sub_agents:
+  - config_path: prompts/classifier.yaml
+  - config_path: prompts/router.yaml

@@ -1,0 +1,10 @@
+# Orcamento por tarefa. 30 chamadas / 7 min PROVADO completar dentro das 12h (v3, COMPLETE).
+# Corte de chamadas custa caro: 50->25 chamadas perdeu 14 tarefas no ablate do forum 157.
+# O teto GLOBAL de 12h erra a submissao INTEIRA (forum 008) — na pratica a maioria termina
+# em 2-4 min; se o trace do v6 mostrar tarefas batendo 7 min com frequencia, cortar para 6.
+# timeout_seconds tambem limita o pytest da verificacao (fase 2), por isso >= 180.
+evaluation:
+  timeout_seconds: 420
+  max_tool_calls: 30
+  max_time_minutes: 7
+  max_turns: 80

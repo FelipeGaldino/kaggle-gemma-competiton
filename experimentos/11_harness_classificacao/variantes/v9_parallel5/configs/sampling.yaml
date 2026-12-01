@@ -1,0 +1,8 @@
+# Um sampling para TODOS os agentes. temp 0.2, thinking ligado (forum 157: off = 23/129),
+# max_output 8192 (16384 reserva metade da janela e cada chamada pode queimar minutos de decode).
+temperature: 0.2
+top_p: 0.95
+max_output_tokens: 8192
+thinking_config:
+  thinking_budget: 4096
+  include_thoughts: true

@@ -1,0 +1,9 @@
+# temp 0.2 (linhagem publica 0.18-0.22 + nosso teste; 0.4/1.0 empatam com 0.2 dentro do ruido).
+# top_p 0.95. thinking LIGADO (desligar cai para 23/129). thinking_budget e so liga/desliga neste harness;
+# nao existe controle numerico no template do Gemma 4. max_output_tokens 8192 (nao 16384: reserva metade da janela!).
+temperature: 0.2
+top_p: 0.95
+max_output_tokens: 8192
+thinking_config:
+  thinking_budget: 4096
+  include_thoughts: true

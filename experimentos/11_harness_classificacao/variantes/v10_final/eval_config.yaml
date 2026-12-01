@@ -1,0 +1,8 @@
+# Orçamento calibrado pelo MINERACAO_ACHADOS [tópico 157/242]: 5.5 min Kaggle = sweet spot
+# (50→25 calls = -14 tasks; 8 min arrisca timeout), aqui 5 min conservador e 40 calls
+# (teto da linhagem lb-0-22-3-tweaks que fez 0.22). timeout_seconds por chamada = 120.
+evaluation:
+  timeout_seconds: 120
+  max_tool_calls: 40
+  max_time_minutes: 5
+  max_turns: 80

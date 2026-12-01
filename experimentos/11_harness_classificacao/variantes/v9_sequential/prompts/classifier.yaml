@@ -1,0 +1,7 @@
+# Estagio 1: CLASSIFICADOR. Sem tools. include_contents none. output_key para o proximo estagio.
+name: classifier
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include classifier.md
+include_contents: none
+output_key: classification
+generate_content_config: !include ../configs/sampling.yaml

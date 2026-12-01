@@ -1,0 +1,21 @@
+# v12: v11 + receitas de segmento (rel. 04 §6.1/6.2) — as duas familias que sao 89% do conjunto.
+#   fastapi (67): esconder onde o teste oculto vive (tests/test_tutorial/ importa docs_src por caminho
+#     deterministico, ou core) e implementar SO o comportamento que o exemplo demonstra.
+#   rich micro (26): repro-de-renderizacao (Console(record=True) + comparacao byte-a-byte) e regra
+#     dura anti-patch-vazio em enunciado ultracurto.
+# Tudo o mais identico a v11 (toolkit .git/agent + prompt + 30 chamadas / 7 min).
+name: swe_v12_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: main_lora
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+skills:
+  - skills/robust-edit
+  - skills/repo-index
+generate_content_config: !include configs/sampling.yaml

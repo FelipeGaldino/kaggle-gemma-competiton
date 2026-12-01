@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-23T13:58:52.311Z",
+  "specification": {
+    "path": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/candidate.json",
+    "sha256": "33b610bf290a607c1011ad63765861c11f4cf5c96674950c69d3a91fd8c14959",
+    "bytes": 4447
+  },
+  "artifact": {
+    "path": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/arquitetura-v01.html",
+    "sha256": "89bdba6761b30c208dda5ee1466edaa050717e020a2cc7ec331aa083b738138f",
+    "bytes": 948439
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/felipe/.nvm/versions/node/v22.19.0/bin/node",
+        "/Users/felipe/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/candidate.json",
+        "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/arquitetura-v01.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "37a8a6c7-8ae1-49d6-b91b-e43ea7e800c6",
+        "stage": "check",
+        "type": "architecture",
+        "input": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/candidate.json",
+        "output": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/arquitetura-v01.html",
+        "error": "Final artifact check failed; the previous artifact was preserved.",
+        "diagnostics": [
+          {
+            "code": "composition/desktop-readability",
+            "severity": "error",
+            "message": "Final artifact failed composition/desktop-readability.",
+            "subject": {
+              "check": "composition"
+            },
+            "evidence": {
+              "owner": {
+                "kind": "edge",
+                "id": "rodar-agente",
+                "from": "rodar",
+                "to": "agente"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1429,
+              "scale": 0.6508047585724283,
+              "text": "1 tarefa × N agentes",
+              "detail": "edge",
+              "sourceFontPx": 8,
+              "projectedFontPx": 5.206438068579426,
+              "minimumProjectedFontPx": 6
+            },
+            "supportedFixes": [
+              "Preserve the semantic text and any supplied coordinates, routes, sides, channels, and labels. Compactly reflow automatic spacing and empty corridors so the complete viewBox width is at most 1240px (current 1429px; 8px source text at 930px desktop budget). If supplied geometry fixes that width, use a renderer-supported semantic text-size setting or renderer-level fix instead. Position-only label controls cannot repair its projection."
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "checker": {
+          "ok": false,
+          "file": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/arquitetura-v01.html",
+          "artifact": {
+            "sha256": "7b72bd05d5907000143595eb8219d79650aa14c6dcc554188dfe52ff01198d8b",
+            "bytes": 948797
+          },
+          "checks": [
+            {
+              "name": "single_svg",
+              "ok": true,
+              "details": [
+                "found 1 <svg> block(s)"
+              ]
+            },
+            {
+              "name": "finite_svg",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "orthogonal_arrows",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "label_route_clearance",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "relationship_crossings",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "relationship_corridors",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "container_border_runs",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "route_rhythm",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "legend_clearance",
+              "ok": true,
+              "details": []
+            }
+          ],
+          "composition": {
+            "schemaVersion": 1,
+            "profile": "showcase",
+            "status": "fail",
+            "summary": {
+              "errors": 1,
+              "warnings": 0
+            },
+            "metrics": {
+              "properCrossings": 0,
+              "resolvedCrossovers": 5,
+              "ambiguousCorridors": 0,
+              "arrowheadCollisions": 0,
+              "containerBorderRuns": 0,
+              "labelRouteClearanceIssues": 0,
+              "labelCanvasOverflowIssues": 0,
+              "minLabelRouteClearance": 11.5,
+              "desktopReadabilityIssues": 1,
+              "viewportHeightIssues": 0,
+              "minProjectedNodeTextPx": 5.206438068579426,
+              "maxBends": 3,
+              "routesOverSuggestedBends": 1,
+              "maxStretch": 1.179,
+              "routesOverSuggestedStretch": 0,
+              "minSegmentPx": 24,
+              "minInteriorSegmentPx": 268.5,
+              "shortSegmentCount": 0,
+              "shortEndpointSegmentCount": 0,
+              "shortInteriorSegmentCount": 0,
+              "microSegmentCount": 0
+            },
+            "suggestedLimits": {
+              "bendsPerRelationship": 2,
+              "stretch": 1.35,
+              "segmentPx": 16,
+              "microSegmentPx": 8
+            },
+            "routeReview": {
+              "crossings": [
+                {
+                  "left": {
+                    "id": "loop-glm",
+                    "from": "loop",
+                    "to": "glm",
+                    "label": "chat (tool_calls)",
+                    "collectionIndex": 5,
+                    "artifactIndex": 6
+                  },
+                  "right": {
+                    "id": "revisor-loop",
+                    "from": "revisor",
+                    "to": "loop",
+                    "label": "problemas → 1 rodada de reparo",
+                    "collectionIndex": 9,
+                    "artifactIndex": 10
+                  },
+                  "point": [
+                    1100,
+                    418
+                  ],
+                  "sharedNode": "loop"
+                },
+                {
+                  "left": {
+                    "id": "config-loop",
+                    "from": "config",
+                    "to": "loop",
+                    "label": "budgets · endpoint",
+                    "collectionIndex": 7,
+                    "artifactIndex": 8
+                  },
+                  "right": {
+                    "id": "agente-revisor",
+                    "from": "agente",
+                    "to": "revisor",
+                    "label": "patch completo → revisão",
+                    "collectionIndex": 8,
+                    "artifactIndex": 9
+                  },
+                  "point": [
+                    948,
+                    250
+                  ]
+                },
+                {
+                  "left": {
+                    "id": "config-loop",
+                    "from": "config",
+                    "to": "loop",
+                    "label": "budgets · endpoint",
+                    "collectionIndex": 7,
+                    "artifactIndex": 8
+                  },
+                  "right": {
+                    "id": "rodar-placar",
+                    "from": "rodar",
+                    "to": "placar",
+                    "label": "escreve",
+                    "collectionIndex": 13,
+                    "artifactIndex": 14
+                  },
+                  "point": [
+                    948,
+                    122
+                  ]
+                },
+                {
+                  "left": {
+                    "id": "agente-revisor",
+                    "from": "agente",
+                    "to": "revisor",
+                    "label": "patch completo → revisão",
+                    "collectionIndex": 8,
+                    "artifactIndex": 9
+                  },
+                  "right": {
+                    "id": "rodar-placar",
+                    "from": "rodar",
+                    "to": "placar",
+                    "label": "escreve",
+                    "collectionIndex": 13,
+                    "artifactIndex": 14
+                  },
+                  "point": [
+                    1131.25,
+                    250
+                  ]
+                },
+                {
+                  "left": {
+                    "id": "revisor-loop",
+                    "from": "revisor",
+                    "to": "loop",
+                    "label": "problemas → 1 rodada de reparo",
+                    "collectionIndex": 9,
+                    "artifactIndex": 10
+                  },
+                  "right": {
+                    "id": "rodar-placar",
+                    "from": "rodar",
+                    "to": "placar",
+                    "label": "escreve",
+                    "collectionIndex": 13,
+                    "artifactIndex": 14
+                  },
+                  "point": [
+                    1131.25,
+                    418
+                  ]
+                }
+              ],
+              "crowdedSides": [
+                {
+                  "node": "loop",
+                  "label": "loop.py",
+                  "side": "left",
+                  "relationships": 4,
+                  "sidePx": 60,
+                  "neededPx": 74
+                }
+              ],
+              "detours": [
+                {
+                  "relationship": {
+                    "id": "loop-glm",
+                    "from": "loop",
+                    "to": "glm",
+                    "label": "chat (tool_calls)",
+                    "collectionIndex": 5,
+                    "artifactIndex": 6
+                  },
+                  "bends": 3,
+                  "stretch": 1.081
+                }
+              ]
+            },
+            "leadingSpace": {
+              "measured": true,
+              "emptyTopPx": 10,
+              "emptyTopRatio": 0.01,
+              "occupiedTop": 10,
+              "viewBoxTop": 0,
+              "canvasHeight": 954,
+              "typicalNodeHeight": 60,
+              "reviewSuggested": false
+            },
+            "desktopReadability": {
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "availableDiagramWidth": 930,
+              "actualBudgetPx": 930,
+              "limit": "legacy",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "hardFloorPx": 6,
+              "hardFloorMet": false,
+              "minimumOwner": {
+                "kind": "edge",
+                "id": "rodar-agente",
+                "from": "rodar",
+                "to": "agente"
+              },
+              "minimumSourceTextPx": 8,
+              "minimumProjectedTextPx": 5.206438068579426,
+              "semanticTextCount": 40
+            },
+            "issues": [
+              {
+                "severity": "error",
+                "code": "composition/desktop-readability",
+                "owner": {
+                  "kind": "edge",
+                  "id": "rodar-agente",
+                  "from": "rodar",
+                  "to": "agente"
+                },
+                "viewportWidth": 1440,
+                "viewportHeight": 900,
+                "availableDiagramWidth": 930,
+                "budgetBasis": "legacy-930",
+                "readerContract": "declared-wide-v1",
+                "requestedTargetPx": 7.5,
+                "requestedTargetMet": false,
+                "budgetLimit": "legacy",
+                "viewBoxWidth": 1429,
+                "scale": 0.6508047585724283,
+                "text": "1 tarefa × N agentes",
+                "detail": "edge",
+                "sourceFontPx": 8,
+                "projectedFontPx": 5.206438068579426,
+                "minimumProjectedFontPx": 6
+              }
+            ]
+          }
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: meta.locale \"pt-BR\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/desktop-readability",
+      "severity": "error",
+      "message": "Final artifact failed composition/desktop-readability.",
+      "subject": {
+        "check": "composition"
+      },
+      "evidence": {
+        "owner": {
+          "kind": "edge",
+          "id": "rodar-agente",
+          "from": "rodar",
+          "to": "agente"
+        },
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "availableDiagramWidth": 930,
+        "budgetBasis": "legacy-930",
+        "readerContract": "declared-wide-v1",
+        "requestedTargetPx": 7.5,
+        "requestedTargetMet": false,
+        "budgetLimit": "legacy",
+        "viewBoxWidth": 1429,
+        "scale": 0.6508047585724283,
+        "text": "1 tarefa × N agentes",
+        "detail": "edge",
+        "sourceFontPx": 8,
+        "projectedFontPx": 5.206438068579426,
+        "minimumProjectedFontPx": 6
+      },
+      "supportedFixes": [
+        "Preserve the semantic text and any supplied coordinates, routes, sides, channels, and labels. Compactly reflow automatic spacing and empty corridors so the complete viewBox width is at most 1240px (current 1429px; 8px source text at 930px desktop budget). If supplied geometry fixes that width, use a renderer-supported semantic text-size setting or renderer-level fix instead. Position-only label controls cannot repair its projection."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/review-2/arquitetura-v01.finalize.json",
+    "summaryReceipt": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/nova_solucao/archify/review-2/arquitetura-v01.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-11-23T13:58:52.854Z",
+  "durationMs": 543,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-23T02:15:25.015Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

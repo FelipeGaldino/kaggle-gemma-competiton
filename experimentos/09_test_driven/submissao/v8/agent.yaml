@@ -1,0 +1,24 @@
+# v8: o port da disciplina validada localmente no experimento 09 (rodada B: 10/19,
+# +3 conversoes, zero perdas) sobre a base v6. Mudancas vs v6:
+#   1. SEM sub-agentes e SEM graph tools (evidencia local + forum 119/150/157:
+#      delegacao nao ganha e graph tools sem beneficio; agente unico e pequeno).
+#   2. GATE de verificacao: submit_patch sem teste/repro apos a ultima edicao e
+#      PROIBIDO (validado: 69% vs 12,5% de resolucao com verificacao).
+#   3. Mapa de simbolos (stdlib ast) gerado pelo setup do repo-index em
+#      .git/agent/mapa.txt — o modelo ve a anatomia do repo ANTES de decidir.
+#   4. Skill scripts mantidos (robust-edit, repo-index); adapters oficiais mantidos.
+name: swe_v8_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: main_lora
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+skills:
+  - skills/robust-edit
+  - skills/repo-index
+generate_content_config: !include configs/sampling.yaml

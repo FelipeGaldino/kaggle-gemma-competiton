@@ -1,0 +1,1562 @@
+[
+  {
+    "tarefa": "requests_6592",
+    "resolved": true,
+    "voltas": 6,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 579,
+    "chamadas_llm": 6,
+    "tokens_entrada": 6736,
+    "tokens_saida": 288,
+    "custo_usd": 0.0012,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 720,
+        "tokens_saida": 42,
+        "custo_usd": 0.000129
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 813,
+        "tokens_saida": 49,
+        "custo_usd": 0.000146
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1165,
+        "tokens_saida": 58,
+        "custo_usd": 0.000204
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1220,
+        "tokens_saida": 73,
+        "custo_usd": 0.000219
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 1373,
+        "tokens_saida": 61,
+        "custo_usd": 0.000236
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 1445,
+        "tokens_saida": 5,
+        "custo_usd": 0.000219
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_requests.TestPreparingURLs::test_status_code_425"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115016_requests_6592",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_6629",
+    "resolved": true,
+    "voltas": 8,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 763,
+    "chamadas_llm": 8,
+    "tokens_entrada": 12838,
+    "tokens_saida": 408,
+    "custo_usd": 0.0021,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 832,
+        "tokens_saida": 21,
+        "custo_usd": 0.000135
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 887,
+        "tokens_saida": 21,
+        "custo_usd": 0.000144
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1250,
+        "tokens_saida": 13,
+        "custo_usd": 0.000194
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1479,
+        "tokens_saida": 13,
+        "custo_usd": 0.000228
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 1743,
+        "tokens_saida": 13,
+        "custo_usd": 0.000268
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 2036,
+        "tokens_saida": 180,
+        "custo_usd": 0.000395
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 2231,
+        "tokens_saida": 102,
+        "custo_usd": 0.000386
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 2380,
+        "tokens_saida": 45,
+        "custo_usd": 0.00038
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_requests::test_json_decode_errors_are_serializable_deserializable"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115143_requests_6629",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_7309",
+    "resolved": true,
+    "voltas": 9,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 842,
+    "chamadas_llm": 9,
+    "tokens_entrada": 21387,
+    "tokens_saida": 1041,
+    "custo_usd": 0.0037,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 752,
+        "tokens_saida": 28,
+        "custo_usd": 0.000127
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 825,
+        "tokens_saida": 14,
+        "custo_usd": 0.000131
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1257,
+        "tokens_saida": 162,
+        "custo_usd": 0.00027
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1418,
+        "tokens_saida": 47,
+        "custo_usd": 0.000236
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2261,
+        "tokens_saida": 507,
+        "custo_usd": 0.000593
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 2708,
+        "tokens_saida": 124,
+        "custo_usd": 0.000468
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 3898,
+        "tokens_saida": 87,
+        "custo_usd": 0.000628
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 4093,
+        "tokens_saida": 67,
+        "custo_usd": 0.000647
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 4175,
+        "tokens_saida": 5,
+        "custo_usd": 0.000629
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; &quot;boundary2=something_else&quot; ; no_equals -expected7]",
+      "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; 'boundary2=something_else' ; no_equals -expected6]",
+      "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; boundary2=&quot;something_else&quot; ; no_equals -expected5]",
+      "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; boundary2='something_else' ; no_equals -expected4]",
+      "tests.test_utils::test_get_encoding_from_headers[value3-ISO-8859-1]"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115316_requests_7309",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_7205",
+    "resolved": true,
+    "voltas": 8,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 755,
+    "chamadas_llm": 8,
+    "tokens_entrada": 15660,
+    "tokens_saida": 1187,
+    "custo_usd": 0.0029,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 795,
+        "tokens_saida": 24,
+        "custo_usd": 0.000131
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1233,
+        "tokens_saida": 12,
+        "custo_usd": 0.000191
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1724,
+        "tokens_saida": 159,
+        "custo_usd": 0.000338
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1897,
+        "tokens_saida": 678,
+        "custo_usd": 0.000624
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2269,
+        "tokens_saida": 164,
+        "custo_usd": 0.000422
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 2439,
+        "tokens_saida": 118,
+        "custo_usd": 0.000425
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 2603,
+        "tokens_saida": 27,
+        "custo_usd": 0.000404
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 2700,
+        "tokens_saida": 5,
+        "custo_usd": 0.000407
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_utils.TestGetNetrcAuth::test_empty_default_credentials_ignored"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115354_requests_7205",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_6589",
+    "resolved": true,
+    "voltas": 8,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 576,
+    "chamadas_llm": 8,
+    "tokens_entrada": 14028,
+    "tokens_saida": 490,
+    "custo_usd": 0.0023,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 707,
+        "tokens_saida": 31,
+        "custo_usd": 0.000122
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1142,
+        "tokens_saida": 12,
+        "custo_usd": 0.000177
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1599,
+        "tokens_saida": 157,
+        "custo_usd": 0.000318
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1735,
+        "tokens_saida": 43,
+        "custo_usd": 0.000282
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 1911,
+        "tokens_saida": 85,
+        "custo_usd": 0.000329
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 2164,
+        "tokens_saida": 99,
+        "custo_usd": 0.000374
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 2287,
+        "tokens_saida": 58,
+        "custo_usd": 0.000372
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 2483,
+        "tokens_saida": 5,
+        "custo_usd": 0.000375
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_requests.TestRequests::test_content_length_for_string_data_counts_bytes"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115426_requests_6589",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "requests_6644",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 588,
+    "chamadas_llm": 12,
+    "tokens_entrada": 17692,
+    "tokens_saida": 1047,
+    "custo_usd": 0.0032,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 717,
+        "tokens_saida": 25,
+        "custo_usd": 0.00012
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 757,
+        "tokens_saida": 15,
+        "custo_usd": 0.000121
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1071,
+        "tokens_saida": 475,
+        "custo_usd": 0.000398
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1202,
+        "tokens_saida": 62,
+        "custo_usd": 0.000211
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 1256,
+        "tokens_saida": 25,
+        "custo_usd": 0.000201
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 1360,
+        "tokens_saida": 101,
+        "custo_usd": 0.000255
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 1491,
+        "tokens_saida": 145,
+        "custo_usd": 0.000296
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 1604,
+        "tokens_saida": 71,
+        "custo_usd": 0.000276
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 1838,
+        "tokens_saida": 54,
+        "custo_usd": 0.000303
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 1936,
+        "tokens_saida": 30,
+        "custo_usd": 0.000305
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 2193,
+        "tokens_saida": 39,
+        "custo_usd": 0.000348
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 2267,
+        "tokens_saida": 5,
+        "custo_usd": 0.000343
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115559_requests_6644",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_6757",
+    "resolved": false,
+    "voltas": 11,
+    "motivo_fim": "parou: 4 voltas sem progresso",
+    "patch_bytes": 0,
+    "chamadas_llm": 11,
+    "tokens_entrada": 27788,
+    "tokens_saida": 2075,
+    "custo_usd": 0.0052,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 727,
+        "tokens_saida": 26,
+        "custo_usd": 0.000122
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1188,
+        "tokens_saida": 86,
+        "custo_usd": 0.000221
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1272,
+        "tokens_saida": 10,
+        "custo_usd": 0.000196
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 2097,
+        "tokens_saida": 38,
+        "custo_usd": 0.000334
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2418,
+        "tokens_saida": 74,
+        "custo_usd": 0.0004
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 2532,
+        "tokens_saida": 526,
+        "custo_usd": 0.000643
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 2973,
+        "tokens_saida": 408,
+        "custo_usd": 0.00065
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 3380,
+        "tokens_saida": 388,
+        "custo_usd": 0.000701
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 3624,
+        "tokens_saida": 73,
+        "custo_usd": 0.00058
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 3678,
+        "tokens_saida": 25,
+        "custo_usd": 0.000564
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 3899,
+        "tokens_saida": 421,
+        "custo_usd": 0.000795
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115744_requests_6757",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "requests_7315",
+    "resolved": true,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 524,
+    "chamadas_llm": 12,
+    "tokens_entrada": 26643,
+    "tokens_saida": 1044,
+    "custo_usd": 0.0045,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 817,
+        "tokens_saida": 25,
+        "custo_usd": 0.000135
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 856,
+        "tokens_saida": 12,
+        "custo_usd": 0.000134
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1069,
+        "tokens_saida": 45,
+        "custo_usd": 0.000183
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1645,
+        "tokens_saida": 14,
+        "custo_usd": 0.000254
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2210,
+        "tokens_saida": 80,
+        "custo_usd": 0.000371
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 2306,
+        "tokens_saida": 81,
+        "custo_usd": 0.000386
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 2459,
+        "tokens_saida": 74,
+        "custo_usd": 0.000406
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 2695,
+        "tokens_saida": 12,
+        "custo_usd": 0.00041
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 2829,
+        "tokens_saida": 369,
+        "custo_usd": 0.000609
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 3085,
+        "tokens_saida": 251,
+        "custo_usd": 0.000588
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 3279,
+        "tokens_saida": 47,
+        "custo_usd": 0.000515
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 3393,
+        "tokens_saida": 34,
+        "custo_usd": 0.000526
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_adapters::test_request_url_handles_leading_path_separators"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115825_requests_7315",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_7328",
+    "resolved": true,
+    "voltas": 9,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 536,
+    "chamadas_llm": 9,
+    "tokens_entrada": 13577,
+    "tokens_saida": 741,
+    "custo_usd": 0.0024,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 764,
+        "tokens_saida": 32,
+        "custo_usd": 0.000131
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 815,
+        "tokens_saida": 23,
+        "custo_usd": 0.000134
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1117,
+        "tokens_saida": 13,
+        "custo_usd": 0.000174
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1516,
+        "tokens_saida": 361,
+        "custo_usd": 0.000408
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 1568,
+        "tokens_saida": 154,
+        "custo_usd": 0.000312
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 1725,
+        "tokens_saida": 64,
+        "custo_usd": 0.000291
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 1961,
+        "tokens_saida": 24,
+        "custo_usd": 0.000306
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 2021,
+        "tokens_saida": 56,
+        "custo_usd": 0.000331
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 2090,
+        "tokens_saida": 14,
+        "custo_usd": 0.00032
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_requests.TestRequests::test_redirect_history_no_self_reference"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_115946_requests_7328",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "requests_7427",
+    "resolved": true,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 1289,
+    "chamadas_llm": 12,
+    "tokens_entrada": 67134,
+    "tokens_saida": 3912,
+    "custo_usd": 0.012,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 749,
+        "tokens_saida": 40,
+        "custo_usd": 0.000132
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1222,
+        "tokens_saida": 14,
+        "custo_usd": 0.00019
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 2585,
+        "tokens_saida": 14,
+        "custo_usd": 0.000395
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 3948,
+        "tokens_saida": 64,
+        "custo_usd": 0.000624
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 4790,
+        "tokens_saida": 729,
+        "custo_usd": 0.001083
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 5483,
+        "tokens_saida": 1238,
+        "custo_usd": 0.001441
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 6746,
+        "tokens_saida": 76,
+        "custo_usd": 0.00105
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 7939,
+        "tokens_saida": 475,
+        "custo_usd": 0.001428
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 8047,
+        "tokens_saida": 1064,
+        "custo_usd": 0.001739
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 8319,
+        "tokens_saida": 40,
+        "custo_usd": 0.001268
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 8611,
+        "tokens_saida": 95,
+        "custo_usd": 0.001339
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 8695,
+        "tokens_saida": 63,
+        "custo_usd": 0.001336
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_utils::test_should_bypass_proxies_no_proxy_domain_boundary[http://prelocalhost/-False]"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_120141_requests_7427",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "requests_7433",
+    "resolved": true,
+    "voltas": 8,
+    "motivo_fim": "PRONTO",
+    "patch_bytes": 739,
+    "chamadas_llm": 8,
+    "tokens_entrada": 10148,
+    "tokens_saida": 618,
+    "custo_usd": 0.0018,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 784,
+        "tokens_saida": 20,
+        "custo_usd": 0.000128
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 824,
+        "tokens_saida": 14,
+        "custo_usd": 0.000131
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1088,
+        "tokens_saida": 74,
+        "custo_usd": 0.0002
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1176,
+        "tokens_saida": 80,
+        "custo_usd": 0.000216
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 1300,
+        "tokens_saida": 82,
+        "custo_usd": 0.000236
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 1508,
+        "tokens_saida": 136,
+        "custo_usd": 0.000294
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 1616,
+        "tokens_saida": 201,
+        "custo_usd": 0.000343
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 1852,
+        "tokens_saida": 11,
+        "custo_usd": 0.000283
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_requests.TestRequests::test_getattr_proxy_stream_follows_redirect"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_120335_requests_7433",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "requests_7502",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 0,
+    "chamadas_llm": 12,
+    "tokens_entrada": 46883,
+    "tokens_saida": 3792,
+    "custo_usd": 0.0089,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 679,
+        "tokens_saida": 44,
+        "custo_usd": 0.000124
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 894,
+        "tokens_saida": 12,
+        "custo_usd": 0.00014
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1530,
+        "tokens_saida": 155,
+        "custo_usd": 0.000307
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 2755,
+        "tokens_saida": 86,
+        "custo_usd": 0.000456
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2867,
+        "tokens_saida": 176,
+        "custo_usd": 0.000518
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 3675,
+        "tokens_saida": 228,
+        "custo_usd": 0.000665
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 4269,
+        "tokens_saida": 299,
+        "custo_usd": 0.00079
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 4853,
+        "tokens_saida": 142,
+        "custo_usd": 0.000799
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 5253,
+        "tokens_saida": 1249,
+        "custo_usd": 0.001412
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 5615,
+        "tokens_saida": 123,
+        "custo_usd": 0.000904
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 6571,
+        "tokens_saida": 616,
+        "custo_usd": 0.001294
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 7922,
+        "tokens_saida": 662,
+        "custo_usd": 0.001519
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_120523_requests_7502",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "requests_7505",
+    "resolved": true,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 1220,
+    "chamadas_llm": 12,
+    "tokens_entrada": 34923,
+    "tokens_saida": 2564,
+    "custo_usd": 0.0065,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 767,
+        "tokens_saida": 551,
+        "custo_usd": 0.000391
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1599,
+        "tokens_saida": 53,
+        "custo_usd": 0.000266
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1916,
+        "tokens_saida": 50,
+        "custo_usd": 0.000312
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 2244,
+        "tokens_saida": 516,
+        "custo_usd": 0.000595
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2733,
+        "tokens_saida": 186,
+        "custo_usd": 0.000503
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 3055,
+        "tokens_saida": 12,
+        "custo_usd": 0.000464
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 3345,
+        "tokens_saida": 325,
+        "custo_usd": 0.000664
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 3565,
+        "tokens_saida": 262,
+        "custo_usd": 0.000666
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 3723,
+        "tokens_saida": 190,
+        "custo_usd": 0.000653
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 3883,
+        "tokens_saida": 267,
+        "custo_usd": 0.000716
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 3987,
+        "tokens_saida": 105,
+        "custo_usd": 0.000651
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 4106,
+        "tokens_saida": 47,
+        "custo_usd": 0.000639
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [
+      "tests.test_requests.TestRequests::test_post_getattr_proxy_read_only"
+    ],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_120754_requests_7505",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "httpx_3672",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 1029,
+    "chamadas_llm": 12,
+    "tokens_entrada": 64248,
+    "tokens_saida": 2344,
+    "custo_usd": 0.0108,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 807,
+        "tokens_saida": 39,
+        "custo_usd": 0.000141
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1155,
+        "tokens_saida": 13,
+        "custo_usd": 0.00018
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 2448,
+        "tokens_saida": 22,
+        "custo_usd": 0.000378
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 3761,
+        "tokens_saida": 13,
+        "custo_usd": 0.000571
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 5063,
+        "tokens_saida": 74,
+        "custo_usd": 0.000796
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 5242,
+        "tokens_saida": 148,
+        "custo_usd": 0.00086
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 6285,
+        "tokens_saida": 13,
+        "custo_usd": 0.000949
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 7242,
+        "tokens_saida": 896,
+        "custo_usd": 0.001534
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 7306,
+        "tokens_saida": 374,
+        "custo_usd": 0.001283
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 7702,
+        "tokens_saida": 255,
+        "custo_usd": 0.001283
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 8381,
+        "tokens_saida": 468,
+        "custo_usd": 0.001491
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 8856,
+        "tokens_saida": 29,
+        "custo_usd": 0.001343
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_121054_httpx_3672",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "rich_3064",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 475,
+    "chamadas_llm": 12,
+    "tokens_entrada": 37147,
+    "tokens_saida": 1398,
+    "custo_usd": 0.0063,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 876,
+        "tokens_saida": 41,
+        "custo_usd": 0.000152
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1054,
+        "tokens_saida": 11,
+        "custo_usd": 0.000164
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1525,
+        "tokens_saida": 419,
+        "custo_usd": 0.000438
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 1632,
+        "tokens_saida": 252,
+        "custo_usd": 0.000371
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2500,
+        "tokens_saida": 252,
+        "custo_usd": 0.000501
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 3264,
+        "tokens_saida": 49,
+        "custo_usd": 0.000514
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 4103,
+        "tokens_saida": 139,
+        "custo_usd": 0.000685
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 4222,
+        "tokens_saida": 39,
+        "custo_usd": 0.000653
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 4274,
+        "tokens_saida": 24,
+        "custo_usd": 0.000653
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 4472,
+        "tokens_saida": 73,
+        "custo_usd": 0.000707
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 4565,
+        "tokens_saida": 71,
+        "custo_usd": 0.00072
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 4660,
+        "tokens_saida": 28,
+        "custo_usd": 0.000713
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_121146_rich_3064",
+    "velho_resolvida": true
+  },
+  {
+    "tarefa": "rich_3469",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 0,
+    "chamadas_llm": 12,
+    "tokens_entrada": 41112,
+    "tokens_saida": 2967,
+    "custo_usd": 0.0076,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 880,
+        "tokens_saida": 88,
+        "custo_usd": 0.000176
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 992,
+        "tokens_saida": 177,
+        "custo_usd": 0.000237
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 1534,
+        "tokens_saida": 54,
+        "custo_usd": 0.000257
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 2608,
+        "tokens_saida": 299,
+        "custo_usd": 0.000541
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 2861,
+        "tokens_saida": 213,
+        "custo_usd": 0.000536
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 3260,
+        "tokens_saida": 265,
+        "custo_usd": 0.000621
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 3387,
+        "tokens_saida": 285,
+        "custo_usd": 0.000651
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 3897,
+        "tokens_saida": 411,
+        "custo_usd": 0.00079
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 4029,
+        "tokens_saida": 252,
+        "custo_usd": 0.00073
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 4385,
+        "tokens_saida": 547,
+        "custo_usd": 0.000931
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 6289,
+        "tokens_saida": 174,
+        "custo_usd": 0.00103
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 6990,
+        "tokens_saida": 202,
+        "custo_usd": 0.001149
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_121234_rich_3469",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "rich_3772",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 312,
+    "chamadas_llm": 12,
+    "tokens_entrada": 52552,
+    "tokens_saida": 1629,
+    "custo_usd": 0.0087,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 895,
+        "tokens_saida": 194,
+        "custo_usd": 0.000231
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1003,
+        "tokens_saida": 119,
+        "custo_usd": 0.00021
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 2081,
+        "tokens_saida": 17,
+        "custo_usd": 0.000321
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 3244,
+        "tokens_saida": 380,
+        "custo_usd": 0.000677
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 4245,
+        "tokens_saida": 144,
+        "custo_usd": 0.000709
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 5000,
+        "tokens_saida": 141,
+        "custo_usd": 0.000821
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 5614,
+        "tokens_saida": 275,
+        "custo_usd": 0.00098
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 5798,
+        "tokens_saida": 63,
+        "custo_usd": 0.000901
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 5848,
+        "tokens_saida": 22,
+        "custo_usd": 0.000888
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 6090,
+        "tokens_saida": 133,
+        "custo_usd": 0.00098
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 6327,
+        "tokens_saida": 66,
+        "custo_usd": 0.000982
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 6407,
+        "tokens_saida": 75,
+        "custo_usd": 0.000999
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_121335_rich_3772",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "fastapi_12942",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 0,
+    "chamadas_llm": 12,
+    "tokens_entrada": 59943,
+    "tokens_saida": 3538,
+    "custo_usd": 0.0108,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 1661,
+        "tokens_saida": 22,
+        "custo_usd": 0.00026
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1734,
+        "tokens_saida": 20,
+        "custo_usd": 0.00027
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 2654,
+        "tokens_saida": 91,
+        "custo_usd": 0.000444
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 2878,
+        "tokens_saida": 20,
+        "custo_usd": 0.000442
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 3715,
+        "tokens_saida": 287,
+        "custo_usd": 0.000701
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 4580,
+        "tokens_saida": 285,
+        "custo_usd": 0.00083
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 4709,
+        "tokens_saida": 1138,
+        "custo_usd": 0.001275
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 6757,
+        "tokens_saida": 148,
+        "custo_usd": 0.001088
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 6843,
+        "tokens_saida": 820,
+        "custo_usd": 0.001436
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 7974,
+        "tokens_saida": 52,
+        "custo_usd": 0.001222
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 8086,
+        "tokens_saida": 413,
+        "custo_usd": 0.001419
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 8352,
+        "tokens_saida": 242,
+        "custo_usd": 0.001374
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_130021_fastapi_12942",
+    "velho_resolvida": false
+  },
+  {
+    "tarefa": "fastapi_5077",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 1320,
+    "chamadas_llm": 12,
+    "tokens_entrada": 39545,
+    "tokens_saida": 909,
+    "custo_usd": 0.0064,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 2055,
+        "tokens_saida": 47,
+        "custo_usd": 0.000332
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 2218,
+        "tokens_saida": 13,
+        "custo_usd": 0.000339
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 2757,
+        "tokens_saida": 183,
+        "custo_usd": 0.000505
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 2938,
+        "tokens_saida": 56,
+        "custo_usd": 0.000469
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 3009,
+        "tokens_saida": 135,
+        "custo_usd": 0.000519
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 3464,
+        "tokens_saida": 104,
+        "custo_usd": 0.000572
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 3578,
+        "tokens_saida": 27,
+        "custo_usd": 0.00055
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 3682,
+        "tokens_saida": 46,
+        "custo_usd": 0.000575
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 3785,
+        "tokens_saida": 107,
+        "custo_usd": 0.000621
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 3916,
+        "tokens_saida": 31,
+        "custo_usd": 0.000603
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 3992,
+        "tokens_saida": 80,
+        "custo_usd": 0.000639
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 4151,
+        "tokens_saida": 80,
+        "custo_usd": 0.000663
+      }
+    ],
+    "verificou_antes_de_entregar": true,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_130157_fastapi_5077",
+    "velho_resolvida": false
+  }
+]

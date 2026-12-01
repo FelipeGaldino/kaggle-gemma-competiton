@@ -1,0 +1,30 @@
+[
+ {
+  "repo": "fastapi",
+  "bytes": 5334538,
+  "sha256": "15cfd8a8384e56ee0fddc3740e4b7cb1bba82145de2049869d1695606b86ca54",
+  "chunks": 2,
+  "prefix": "oracle_fastapi"
+ },
+ {
+  "repo": "rich",
+  "bytes": 3901310,
+  "sha256": "0144b3c427e93aae9d7046c4f0153618403f121e1c5ff747c55f85baa6517a27",
+  "chunks": 2,
+  "prefix": "oracle_rich"
+ },
+ {
+  "repo": "requests",
+  "bytes": 4398043,
+  "sha256": "fd9b58fde70da90fe409491542f503374800269db9fc4b2b9e4ae35ad5ebb4aa",
+  "chunks": 2,
+  "prefix": "oracle_requests"
+ },
+ {
+  "repo": "httpx",
+  "bytes": 2221892,
+  "sha256": "46552894cf217a0a07cf9c7a094db4ff762d08aa0892f4a754f0973e56355737",
+  "chunks": 1,
+  "prefix": "oracle_httpx"
+ }
+]

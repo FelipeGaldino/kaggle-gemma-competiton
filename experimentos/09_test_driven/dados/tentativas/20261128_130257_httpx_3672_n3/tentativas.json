@@ -1,0 +1,275 @@
+[
+  {
+    "tarefa": "httpx_3672",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 0,
+    "chamadas_llm": 12,
+    "tokens_entrada": 65949,
+    "tokens_saida": 912,
+    "custo_usd": 0.0103,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 1434,
+        "tokens_saida": 62,
+        "custo_usd": 0.000246
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 2116,
+        "tokens_saida": 10,
+        "custo_usd": 0.000322
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 3388,
+        "tokens_saida": 41,
+        "custo_usd": 0.000529
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 3565,
+        "tokens_saida": 27,
+        "custo_usd": 0.000548
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 4152,
+        "tokens_saida": 14,
+        "custo_usd": 0.00063
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 5400,
+        "tokens_saida": 27,
+        "custo_usd": 0.000824
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 5787,
+        "tokens_saida": 281,
+        "custo_usd": 0.001009
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 6987,
+        "tokens_saida": 45,
+        "custo_usd": 0.001071
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 7603,
+        "tokens_saida": 34,
+        "custo_usd": 0.001157
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 7717,
+        "tokens_saida": 48,
+        "custo_usd": 0.001182
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 8354,
+        "tokens_saida": 72,
+        "custo_usd": 0.001289
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 9446,
+        "tokens_saida": 251,
+        "custo_usd": 0.001542
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_130257_httpx_3672",
+    "tentativa": 1,
+    "segundos": 37.3
+  },
+  {
+    "tarefa": "httpx_3672",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 0,
+    "chamadas_llm": 12,
+    "tokens_entrada": 77880,
+    "tokens_saida": 4063,
+    "custo_usd": 0.0137,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 1434,
+        "tokens_saida": 53,
+        "custo_usd": 0.000242
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 2377,
+        "tokens_saida": 55,
+        "custo_usd": 0.000384
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 3321,
+        "tokens_saida": 132,
+        "custo_usd": 0.000564
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 4402,
+        "tokens_saida": 88,
+        "custo_usd": 0.000704
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 5341,
+        "tokens_saida": 121,
+        "custo_usd": 0.000862
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 6421,
+        "tokens_saida": 257,
+        "custo_usd": 0.001092
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 7035,
+        "tokens_saida": 270,
+        "custo_usd": 0.00119
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 7407,
+        "tokens_saida": 98,
+        "custo_usd": 0.00116
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 8518,
+        "tokens_saida": 705,
+        "custo_usd": 0.00163
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 9508,
+        "tokens_saida": 1249,
+        "custo_usd": 0.002051
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 10560,
+        "tokens_saida": 959,
+        "custo_usd": 0.002063
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 11556,
+        "tokens_saida": 76,
+        "custo_usd": 0.001771
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_130334_httpx_3672",
+    "tentativa": 2,
+    "segundos": 72.0
+  },
+  {
+    "tarefa": "httpx_3672",
+    "resolved": false,
+    "voltas": 12,
+    "motivo_fim": "",
+    "patch_bytes": 0,
+    "chamadas_llm": 12,
+    "tokens_entrada": 70594,
+    "tokens_saida": 1234,
+    "custo_usd": 0.0112,
+    "uso_por_volta": [
+      {
+        "volta": 1,
+        "tokens_entrada": 1434,
+        "tokens_saida": 53,
+        "custo_usd": 0.000242
+      },
+      {
+        "volta": 2,
+        "tokens_entrada": 1926,
+        "tokens_saida": 23,
+        "custo_usd": 0.0003
+      },
+      {
+        "volta": 3,
+        "tokens_entrada": 3194,
+        "tokens_saida": 40,
+        "custo_usd": 0.000499
+      },
+      {
+        "volta": 4,
+        "tokens_entrada": 4466,
+        "tokens_saida": 28,
+        "custo_usd": 0.000684
+      },
+      {
+        "volta": 5,
+        "tokens_entrada": 4980,
+        "tokens_saida": 10,
+        "custo_usd": 0.000752
+      },
+      {
+        "volta": 6,
+        "tokens_entrada": 6252,
+        "tokens_saida": 27,
+        "custo_usd": 0.000951
+      },
+      {
+        "volta": 7,
+        "tokens_entrada": 6415,
+        "tokens_saida": 259,
+        "custo_usd": 0.001092
+      },
+      {
+        "volta": 8,
+        "tokens_entrada": 6916,
+        "tokens_saida": 85,
+        "custo_usd": 0.00108
+      },
+      {
+        "volta": 9,
+        "tokens_entrada": 7901,
+        "tokens_saida": 194,
+        "custo_usd": 0.001282
+      },
+      {
+        "volta": 10,
+        "tokens_entrada": 8382,
+        "tokens_saida": 251,
+        "custo_usd": 0.001383
+      },
+      {
+        "volta": 11,
+        "tokens_entrada": 9185,
+        "tokens_saida": 121,
+        "custo_usd": 0.001438
+      },
+      {
+        "volta": 12,
+        "tokens_entrada": 9543,
+        "tokens_saida": 143,
+        "custo_usd": 0.001503
+      }
+    ],
+    "verificou_antes_de_entregar": false,
+    "fail_to_pass": [],
+    "regressoes": [],
+    "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/execucoes/20261128_130446_httpx_3672",
+    "tentativa": 3,
+    "segundos": 46.5
+  }
+]

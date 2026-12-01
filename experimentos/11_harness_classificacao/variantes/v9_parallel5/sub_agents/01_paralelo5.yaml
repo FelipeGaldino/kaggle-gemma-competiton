@@ -1,0 +1,9 @@
+agent_class: ParallelAgent
+name: cinco_investigadores
+description: Cinco hipoteses independentes em paralelo; todos READ-ONLY; repro apenas em /tmp.
+sub_agents:
+  - config_path: h1.yaml
+  - config_path: h2.yaml
+  - config_path: h3.yaml
+  - config_path: h4.yaml
+  - config_path: h5.yaml

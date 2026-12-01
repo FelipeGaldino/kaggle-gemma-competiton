@@ -1,0 +1,10 @@
+# Idêntico à linhagem pública 0.18-0.22 (lb-0-22-3-tweaks, budget-fit, budget-aware-v2):
+# temp 0.2 / top_p 0.95 / 8192 de saída / thinking 4096 ligado com thoughts visíveis.
+# MINERACAO_ACHADOS [tópico 157]: thinking off = 23/129, summaries off = 35/129 — não mexer.
+# [tópico 230]: include_thoughts não desliga thinking; desligar seria thinking_budget: 0 (não é o caso).
+temperature: 0.2
+top_p: 0.95
+max_output_tokens: 8192
+thinking_config:
+  thinking_budget: 4096
+  include_thoughts: true

@@ -1,0 +1,11 @@
+{
+  "tarefa": "httpx_3672",
+  "n": 3,
+  "temperatura": 0.7,
+  "resolvidas": 0,
+  "pass_at_n": false,
+  "nota_local": "0/3",
+  "melhor_patch": null,
+  "custo_total_usd": 0.0352,
+  "pasta": "/Users/felipe/Projetos/Repositorios/kaggle-gemma-competiton/experimentos/09_test_driven/dados/tentativas/20261128_130257_httpx_3672_n3"
+}

@@ -1,0 +1,1869 @@
+{
+  "gerado_em": "2026-11-29T20:37:07",
+  "registros": [
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_6592",
+      "pasta": "20261128_105853_requests_6592",
+      "resolved": true,
+      "voltas": 5,
+      "max_voltas": 8,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 4,
+      "ler": 1,
+      "rodar": 2,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 579,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 5,
+      "tempo_agente_s": 11.7,
+      "tempo_juiz_s": 70.7,
+      "t_submit_s": 11.7,
+      "t_primeira_edicao_s": 6.1,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_6629",
+      "pasta": "20261128_110017_requests_6629",
+      "resolved": true,
+      "voltas": 7,
+      "max_voltas": 8,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 5,
+      "ler": 1,
+      "rodar": 3,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 732,
+      "patch_real": true,
+      "primeira_edicao_chamada": 4,
+      "submeteu": true,
+      "submit_chamada": 7,
+      "tempo_agente_s": 21.6,
+      "tempo_juiz_s": 70.9,
+      "t_submit_s": 21.6,
+      "t_primeira_edicao_s": 8.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7309",
+      "pasta": "20261128_110152_requests_7309",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 7,
+      "ler": 3,
+      "rodar": 2,
+      "editar": 2,
+      "invalidos": 1,
+      "edicoes_ok": 2,
+      "patch_bytes": 2061,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 23.1,
+      "tempo_juiz_s": 2.9,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 7.7,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7205",
+      "pasta": "20261128_110220_requests_7205",
+      "resolved": true,
+      "voltas": 7,
+      "max_voltas": 8,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 5,
+      "ler": 1,
+      "rodar": 3,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 839,
+      "patch_real": true,
+      "primeira_edicao_chamada": 4,
+      "submeteu": true,
+      "submit_chamada": 7,
+      "tempo_agente_s": 41.8,
+      "tempo_juiz_s": 5.5,
+      "t_submit_s": 41.8,
+      "t_primeira_edicao_s": 33.6,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_6589",
+      "pasta": "20261128_110310_requests_6589",
+      "resolved": true,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 7,
+      "ler": 2,
+      "rodar": 4,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 442,
+      "patch_real": true,
+      "primeira_edicao_chamada": 4,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 20.4,
+      "tempo_juiz_s": 70.7,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 16.0,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_6644",
+      "pasta": "20261128_110443_requests_6644",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 0,
+      "rodar": 7,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 729,
+      "patch_real": true,
+      "primeira_edicao_chamada": 5,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 30.6,
+      "tempo_juiz_s": 4.9,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 27.6,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_6757",
+      "pasta": "20261128_110520_requests_6757",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 7,
+      "ler": 1,
+      "rodar": 3,
+      "editar": 3,
+      "invalidos": 1,
+      "edicoes_ok": 0,
+      "patch_bytes": 272,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 35.0,
+      "tempo_juiz_s": 3.0,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": -11743809.5,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7315",
+      "pasta": "20261128_110601_requests_7315",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 3,
+      "rodar": 4,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 583,
+      "patch_real": true,
+      "primeira_edicao_chamada": 6,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 18.6,
+      "tempo_juiz_s": 5.1,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 14.3,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7328",
+      "pasta": "20261128_110626_requests_7328",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 7,
+      "ler": 3,
+      "rodar": 3,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 579,
+      "patch_real": true,
+      "primeira_edicao_chamada": 6,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 63.0,
+      "tempo_juiz_s": 85.8,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 36.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7427",
+      "pasta": "20261128_110857_requests_7427",
+      "resolved": true,
+      "voltas": 7,
+      "max_voltas": 8,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 5,
+      "ler": 1,
+      "rodar": 3,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 822,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 7,
+      "tempo_agente_s": 17.3,
+      "tempo_juiz_s": 5.2,
+      "t_submit_s": 17.3,
+      "t_primeira_edicao_s": 8.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7433",
+      "pasta": "20261128_110922_requests_7433",
+      "resolved": true,
+      "voltas": 7,
+      "max_voltas": 8,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 6,
+      "ler": 1,
+      "rodar": 4,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 739,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 7,
+      "tempo_agente_s": 59.5,
+      "tempo_juiz_s": 85.8,
+      "t_submit_s": 59.5,
+      "t_primeira_edicao_s": 6.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7502",
+      "pasta": "20261128_111149_requests_7502",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 3,
+      "rodar": 5,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 272,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 22.1,
+      "tempo_juiz_s": 41.6,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": -11748984.3,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "requests_7505",
+      "pasta": "20261128_111255_requests_7505",
+      "resolved": true,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 3,
+      "rodar": 3,
+      "editar": 2,
+      "invalidos": 0,
+      "edicoes_ok": 2,
+      "patch_bytes": 2549,
+      "patch_real": true,
+      "primeira_edicao_chamada": 6,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 67.9,
+      "tempo_juiz_s": 85.7,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 18.4,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "httpx_3672",
+      "pasta": "20261128_111531_httpx_3672",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 4,
+      "rodar": 4,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 19.9,
+      "tempo_juiz_s": 3.0,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "rich_3064",
+      "pasta": "20261128_111600_rich_3064",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 3,
+      "rodar": 5,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 29.7,
+      "tempo_juiz_s": 3.0,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "rich_3469",
+      "pasta": "20261128_111640_rich_3469",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 0,
+      "rodar": 8,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 35.1,
+      "tempo_juiz_s": 3.0,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "rich_3772",
+      "pasta": "20261128_111720_rich_3772",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 0,
+      "rodar": 7,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 65.0,
+      "tempo_juiz_s": 1804.9,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "fastapi_12942",
+      "pasta": "20261128_114832_fastapi_12942",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 7,
+      "ler": 2,
+      "rodar": 4,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 1334,
+      "patch_real": true,
+      "primeira_edicao_chamada": 6,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 26.9,
+      "tempo_juiz_s": 5.7,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 18.6,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09 (8 voltas)",
+      "tarefa": "fastapi_5077",
+      "pasta": "20261128_114914_fastapi_5077",
+      "resolved": false,
+      "voltas": 8,
+      "max_voltas": 8,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 8,
+      "ler": 2,
+      "rodar": 4,
+      "editar": 2,
+      "invalidos": 0,
+      "edicoes_ok": 2,
+      "patch_bytes": 1021,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 32.0,
+      "tempo_juiz_s": 5.4,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 13.9,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_6592",
+      "pasta": "20261128_115016_requests_6592",
+      "resolved": true,
+      "voltas": 6,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 4,
+      "ler": 0,
+      "rodar": 3,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 579,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 6,
+      "tempo_agente_s": 14.3,
+      "tempo_juiz_s": 70.3,
+      "t_submit_s": 14.3,
+      "t_primeira_edicao_s": 6.7,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_6629",
+      "pasta": "20261128_115143_requests_6629",
+      "resolved": true,
+      "voltas": 8,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 7,
+      "ler": 5,
+      "rodar": 1,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 763,
+      "patch_real": true,
+      "primeira_edicao_chamada": 6,
+      "submeteu": true,
+      "submit_chamada": 8,
+      "tempo_agente_s": 20.0,
+      "tempo_juiz_s": 70.4,
+      "t_submit_s": 20.0,
+      "t_primeira_edicao_s": 13.8,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7309",
+      "pasta": "20261128_115316_requests_7309",
+      "resolved": true,
+      "voltas": 9,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 7,
+      "ler": 1,
+      "rodar": 4,
+      "editar": 2,
+      "invalidos": 1,
+      "edicoes_ok": 2,
+      "patch_bytes": 842,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 9,
+      "tempo_agente_s": 30.6,
+      "tempo_juiz_s": 5.3,
+      "t_submit_s": 30.6,
+      "t_primeira_edicao_s": 6.6,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7205",
+      "pasta": "20261128_115354_requests_7205",
+      "resolved": true,
+      "voltas": 8,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 7,
+      "ler": 1,
+      "rodar": 3,
+      "editar": 3,
+      "invalidos": 0,
+      "edicoes_ok": 3,
+      "patch_bytes": 755,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 8,
+      "tempo_agente_s": 24.6,
+      "tempo_juiz_s": 5.2,
+      "t_submit_s": 24.6,
+      "t_primeira_edicao_s": 16.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_6589",
+      "pasta": "20261128_115426_requests_6589",
+      "resolved": true,
+      "voltas": 8,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 6,
+      "ler": 1,
+      "rodar": 4,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 576,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 8,
+      "tempo_agente_s": 20.1,
+      "tempo_juiz_s": 70.5,
+      "t_submit_s": 20.1,
+      "t_primeira_edicao_s": 12.3,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_6644",
+      "pasta": "20261128_115559_requests_6644",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 10,
+      "ler": 1,
+      "rodar": 6,
+      "editar": 3,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 588,
+      "patch_real": true,
+      "primeira_edicao_chamada": 7,
+      "submeteu": true,
+      "submit_chamada": 12,
+      "tempo_agente_s": 98.7,
+      "tempo_juiz_s": 4.9,
+      "t_submit_s": 98.7,
+      "t_primeira_edicao_s": 94.3,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_6757",
+      "pasta": "20261128_115744_requests_6757",
+      "resolved": false,
+      "voltas": 11,
+      "max_voltas": 12,
+      "motivo_fim": "parou: 4 voltas sem progresso",
+      "chamadas_ferramenta": 11,
+      "ler": 1,
+      "rodar": 6,
+      "editar": 4,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 35.2,
+      "tempo_juiz_s": 3.2,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7315",
+      "pasta": "20261128_115825_requests_7315",
+      "resolved": true,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 11,
+      "ler": 3,
+      "rodar": 6,
+      "editar": 2,
+      "invalidos": 1,
+      "edicoes_ok": 2,
+      "patch_bytes": 524,
+      "patch_real": true,
+      "primeira_edicao_chamada": 5,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 74.2,
+      "tempo_juiz_s": 5.0,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 74.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7328",
+      "pasta": "20261128_115946_requests_7328",
+      "resolved": true,
+      "voltas": 9,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 7,
+      "ler": 1,
+      "rodar": 5,
+      "editar": 1,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 536,
+      "patch_real": true,
+      "primeira_edicao_chamada": 4,
+      "submeteu": true,
+      "submit_chamada": 9,
+      "tempo_agente_s": 27.1,
+      "tempo_juiz_s": 85.6,
+      "t_submit_s": 27.1,
+      "t_primeira_edicao_s": 19.5,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7427",
+      "pasta": "20261128_120141_requests_7427",
+      "resolved": true,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 12,
+      "ler": 2,
+      "rodar": 8,
+      "editar": 2,
+      "invalidos": 0,
+      "edicoes_ok": 2,
+      "patch_bytes": 1289,
+      "patch_real": true,
+      "primeira_edicao_chamada": 6,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 105.4,
+      "tempo_juiz_s": 5.4,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 55.0,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7433",
+      "pasta": "20261128_120335_requests_7433",
+      "resolved": true,
+      "voltas": 8,
+      "max_voltas": 12,
+      "motivo_fim": "PRONTO",
+      "chamadas_ferramenta": 7,
+      "ler": 1,
+      "rodar": 5,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 739,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": true,
+      "submit_chamada": 8,
+      "tempo_agente_s": 20.2,
+      "tempo_juiz_s": 85.6,
+      "t_submit_s": 20.2,
+      "t_primeira_edicao_s": 6.0,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": true,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7502",
+      "pasta": "20261128_120523_requests_7502",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 12,
+      "ler": 6,
+      "rodar": 6,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 65.6,
+      "tempo_juiz_s": 83.7,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "requests_7505",
+      "pasta": "20261128_120754_requests_7505",
+      "resolved": true,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 12,
+      "ler": 5,
+      "rodar": 6,
+      "editar": 1,
+      "invalidos": 0,
+      "edicoes_ok": 1,
+      "patch_bytes": 1220,
+      "patch_real": true,
+      "primeira_edicao_chamada": 8,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 91.3,
+      "tempo_juiz_s": 86.1,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 33.8,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "httpx_3672",
+      "pasta": "20261128_121054_httpx_3672",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 11,
+      "ler": 6,
+      "rodar": 3,
+      "editar": 2,
+      "invalidos": 1,
+      "edicoes_ok": 2,
+      "patch_bytes": 1029,
+      "patch_real": true,
+      "primeira_edicao_chamada": 9,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 44.4,
+      "tempo_juiz_s": 5.1,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 41.9,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "rich_3064",
+      "pasta": "20261128_121146_rich_3064",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 9,
+      "ler": 3,
+      "rodar": 5,
+      "editar": 1,
+      "invalidos": 3,
+      "edicoes_ok": 1,
+      "patch_bytes": 475,
+      "patch_real": true,
+      "primeira_edicao_chamada": 8,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 41.1,
+      "tempo_juiz_s": 4.9,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 38.6,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "rich_3469",
+      "pasta": "20261128_121234_rich_3469",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 12,
+      "ler": 1,
+      "rodar": 11,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 55.8,
+      "tempo_juiz_s": 3.5,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "rich_3772",
+      "pasta": "20261128_121335_rich_3772",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 11,
+      "ler": 6,
+      "rodar": 3,
+      "editar": 2,
+      "invalidos": 1,
+      "edicoes_ok": 1,
+      "patch_bytes": 312,
+      "patch_real": true,
+      "primeira_edicao_chamada": 10,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 41.0,
+      "tempo_juiz_s": 2762.6,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 35.5,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "fastapi_12942",
+      "pasta": "20261128_130021_fastapi_12942",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 12,
+      "ler": 0,
+      "rodar": 12,
+      "editar": 0,
+      "invalidos": 0,
+      "edicoes_ok": 0,
+      "patch_bytes": 0,
+      "patch_real": false,
+      "primeira_edicao_chamada": null,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 63.2,
+      "tempo_juiz_s": 3.9,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": null,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": false
+        }
+      }
+    },
+    {
+      "rodada": "09b (12 voltas)",
+      "tarefa": "fastapi_5077",
+      "pasta": "20261128_130157_fastapi_5077",
+      "resolved": false,
+      "voltas": 12,
+      "max_voltas": 12,
+      "motivo_fim": "(exaustão de voltas)",
+      "chamadas_ferramenta": 12,
+      "ler": 1,
+      "rodar": 9,
+      "editar": 2,
+      "invalidos": 0,
+      "edicoes_ok": 2,
+      "patch_bytes": 1320,
+      "patch_real": true,
+      "primeira_edicao_chamada": 3,
+      "submeteu": false,
+      "submit_chamada": null,
+      "tempo_agente_s": 35.2,
+      "tempo_juiz_s": 5.4,
+      "t_submit_s": null,
+      "t_primeira_edicao_s": 9.2,
+      "sobrevive": {
+        "30/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/5min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        },
+        "40/7min": {
+          "completo": true,
+          "submit": false,
+          "patch": true
+        }
+      }
+    }
+  ],
+  "resumo": {
+    "09 (8 voltas)|30/7min|completo": {
+      "sobrevivem": 19,
+      "total": 19,
+      "pct": 100.0,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 7,
+      "tarefas_mortas": []
+    },
+    "09b (12 voltas)|30/7min|completo": {
+      "sobrevivem": 19,
+      "total": 19,
+      "pct": 100.0,
+      "resolvidas_que_sobrevivem": 10,
+      "resolvidas_total": 10,
+      "tarefas_mortas": []
+    },
+    "09 (8 voltas)|30/7min|submit": {
+      "sobrevivem": 5,
+      "total": 19,
+      "pct": 26.3,
+      "resolvidas_que_sobrevivem": 5,
+      "resolvidas_total": 7,
+      "tarefas_mortas": [
+        "requests_7309",
+        "requests_6589",
+        "requests_6644",
+        "requests_6757",
+        "requests_7315",
+        "requests_7328",
+        "requests_7502",
+        "requests_7505",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772",
+        "fastapi_12942",
+        "fastapi_5077"
+      ]
+    },
+    "09b (12 voltas)|30/7min|submit": {
+      "sobrevivem": 8,
+      "total": 19,
+      "pct": 42.1,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 10,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7315",
+        "requests_7427",
+        "requests_7502",
+        "requests_7505",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772",
+        "fastapi_12942",
+        "fastapi_5077"
+      ]
+    },
+    "09 (8 voltas)|30/7min|patch": {
+      "sobrevivem": 13,
+      "total": 19,
+      "pct": 68.4,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 7,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7502",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772"
+      ]
+    },
+    "09b (12 voltas)|30/7min|patch": {
+      "sobrevivem": 15,
+      "total": 19,
+      "pct": 78.9,
+      "resolvidas_que_sobrevivem": 10,
+      "resolvidas_total": 10,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7502",
+        "rich_3469",
+        "fastapi_12942"
+      ]
+    },
+    "09 (8 voltas)|40/5min|completo": {
+      "sobrevivem": 19,
+      "total": 19,
+      "pct": 100.0,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 7,
+      "tarefas_mortas": []
+    },
+    "09b (12 voltas)|40/5min|completo": {
+      "sobrevivem": 19,
+      "total": 19,
+      "pct": 100.0,
+      "resolvidas_que_sobrevivem": 10,
+      "resolvidas_total": 10,
+      "tarefas_mortas": []
+    },
+    "09 (8 voltas)|40/5min|submit": {
+      "sobrevivem": 5,
+      "total": 19,
+      "pct": 26.3,
+      "resolvidas_que_sobrevivem": 5,
+      "resolvidas_total": 7,
+      "tarefas_mortas": [
+        "requests_7309",
+        "requests_6589",
+        "requests_6644",
+        "requests_6757",
+        "requests_7315",
+        "requests_7328",
+        "requests_7502",
+        "requests_7505",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772",
+        "fastapi_12942",
+        "fastapi_5077"
+      ]
+    },
+    "09b (12 voltas)|40/5min|submit": {
+      "sobrevivem": 8,
+      "total": 19,
+      "pct": 42.1,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 10,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7315",
+        "requests_7427",
+        "requests_7502",
+        "requests_7505",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772",
+        "fastapi_12942",
+        "fastapi_5077"
+      ]
+    },
+    "09 (8 voltas)|40/5min|patch": {
+      "sobrevivem": 13,
+      "total": 19,
+      "pct": 68.4,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 7,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7502",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772"
+      ]
+    },
+    "09b (12 voltas)|40/5min|patch": {
+      "sobrevivem": 15,
+      "total": 19,
+      "pct": 78.9,
+      "resolvidas_que_sobrevivem": 10,
+      "resolvidas_total": 10,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7502",
+        "rich_3469",
+        "fastapi_12942"
+      ]
+    },
+    "09 (8 voltas)|40/7min|completo": {
+      "sobrevivem": 19,
+      "total": 19,
+      "pct": 100.0,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 7,
+      "tarefas_mortas": []
+    },
+    "09b (12 voltas)|40/7min|completo": {
+      "sobrevivem": 19,
+      "total": 19,
+      "pct": 100.0,
+      "resolvidas_que_sobrevivem": 10,
+      "resolvidas_total": 10,
+      "tarefas_mortas": []
+    },
+    "09 (8 voltas)|40/7min|submit": {
+      "sobrevivem": 5,
+      "total": 19,
+      "pct": 26.3,
+      "resolvidas_que_sobrevivem": 5,
+      "resolvidas_total": 7,
+      "tarefas_mortas": [
+        "requests_7309",
+        "requests_6589",
+        "requests_6644",
+        "requests_6757",
+        "requests_7315",
+        "requests_7328",
+        "requests_7502",
+        "requests_7505",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772",
+        "fastapi_12942",
+        "fastapi_5077"
+      ]
+    },
+    "09b (12 voltas)|40/7min|submit": {
+      "sobrevivem": 8,
+      "total": 19,
+      "pct": 42.1,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 10,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7315",
+        "requests_7427",
+        "requests_7502",
+        "requests_7505",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772",
+        "fastapi_12942",
+        "fastapi_5077"
+      ]
+    },
+    "09 (8 voltas)|40/7min|patch": {
+      "sobrevivem": 13,
+      "total": 19,
+      "pct": 68.4,
+      "resolvidas_que_sobrevivem": 7,
+      "resolvidas_total": 7,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7502",
+        "httpx_3672",
+        "rich_3064",
+        "rich_3469",
+        "rich_3772"
+      ]
+    },
+    "09b (12 voltas)|40/7min|patch": {
+      "sobrevivem": 15,
+      "total": 19,
+      "pct": 78.9,
+      "resolvidas_que_sobrevivem": 10,
+      "resolvidas_total": 10,
+      "tarefas_mortas": [
+        "requests_6757",
+        "requests_7502",
+        "rich_3469",
+        "fastapi_12942"
+      ]
+    },
+    "09 (8 voltas)|_dist": {
+      "chamadas_min_med_max": [
+        4,
+        7,
+        8
+      ],
+      "tempo_agente_min_med_max": [
+        11.7,
+        29.7,
+        67.9
+      ],
+      "submits_s_ordenados": [
+        11.7,
+        17.3,
+        21.6,
+        41.8,
+        59.5
+      ],
+      "n_submeteram": 5
+    },
+    "09b (12 voltas)|_dist": {
+      "chamadas_min_med_max": [
+        4,
+        11,
+        12
+      ],
+      "tempo_agente_min_med_max": [
+        14.3,
+        41.0,
+        105.4
+      ],
+      "submits_s_ordenados": [
+        14.3,
+        20.0,
+        20.1,
+        20.2,
+        24.6,
+        27.1,
+        30.6,
+        98.7
+      ],
+      "n_submeteram": 8
+    }
+  }
+}

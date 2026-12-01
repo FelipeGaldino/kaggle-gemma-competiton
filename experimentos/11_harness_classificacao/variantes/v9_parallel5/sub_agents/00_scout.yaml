@@ -1,0 +1,17 @@
+name: scout
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Indexa o repo e a issue; grava indice em .git/agent e devolve resumo curto.
+instruction: !include ../prompts/scout.md
+tools:
+  - run_command
+  - read_file
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+skills:
+  - skills/triage
+output_key: repo_map
+include_contents: default
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+generate_content_config: !include ../configs/sampling.yaml

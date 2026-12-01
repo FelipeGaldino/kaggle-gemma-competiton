@@ -1,0 +1,23 @@
+# v9_harness: o que a v8 nao tem — INDICE + CLASSIFICACAO + ROTEAMENTO, sem perder o nucleo que funciona.
+#   - nucleo identico ao budget-first single agent (linhagem publica 0.18-0.22 + corretivos do harness);
+#   - NOVO: skill `triage` (deterministica, sem LLM) roda no Phase 0 e entrega indice + classe;
+#   - NOVO: roteamento por classe no prompt (rota so muda QUAIS regras se aplicam; nao existe multi-agente);
+#   - candidatos de patch selecionados por teste (1 fix + 1 teste + 1 reparo), NAO best-of-N.
+name: swe_v9_harness_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  # graph tools declaradas como REDE DE SEGURANCA (nao declarar + o harness anuncia = ValueError -> tarefa 0).
+  # o prompt proibe chama-las: 140/142 chamadas medidas voltaram vazias.
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+skills:
+  - skills/triage
+generate_content_config: !include configs/sampling.yaml

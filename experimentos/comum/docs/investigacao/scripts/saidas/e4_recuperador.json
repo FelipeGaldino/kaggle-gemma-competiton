@@ -1,0 +1,487 @@
+{
+ "fastapi_12942": {
+  "arquivos": [],
+  "hunks": [
+   {
+    "path": "fastapi/_compat.py",
+    "veredito": "fix_present",
+    "onde": "fastapi/_compat/shared.py (módulo movido)"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "fastapi_5077": {
+  "arquivos": [
+   {
+    "path": "fastapi/dependencies/utils.py",
+    "instalada": "fastapi-0.141.1.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "fastapi/dependencies/utils.py",
+    "veredito": "fix_present",
+    "onde": "fastapi/dependencies/utils.py:215"
+   },
+   {
+    "path": "fastapi/dependencies/utils.py",
+    "veredito": "fix_present",
+    "onde": "fastapi/dependencies/utils.py:215"
+   }
+  ],
+  "recuperaveis": 2,
+  "total_hunks": 2,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "httpx_3672": {
+  "arquivos": [],
+  "hunks": [
+   {
+    "path": "src/httpx/_network.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_network.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_network.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_parsers.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_parsers.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_pool.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_pool.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_server.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_server.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_server.py",
+    "veredito": "nao_encontrada_no_pacote"
+   },
+   {
+    "path": "src/httpx/_server.py",
+    "veredito": "nao_encontrada_no_pacote"
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 11,
+  "nao_mapeados": [
+   "src/ahttpx/_parsers.py (sem pacote instalado)",
+   "src/ahttpx/_pool.py (sem pacote instalado)",
+   "src/ahttpx/_server.py (sem pacote instalado)"
+  ],
+  "veredito": "PARCIAL(3 arquivo(s) sem versão instalada)"
+ },
+ "requests_6589": {
+  "arquivos": [
+   {
+    "path": "src/requests/utils.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/utils.py",
+    "veredito": "divergiu_parcial",
+    "via": "ctx",
+    "r_instalada_gold": 0.64,
+    "r_snapshot_gold": 0.8
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "SEM_FIX_UPSTREAM"
+ },
+ "requests_6592": {
+  "arquivos": [
+   {
+    "path": "src/requests/status_codes.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/status_codes.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/status_codes.py:82"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_6629": {
+  "arquivos": [
+   {
+    "path": "src/requests/exceptions.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/exceptions.py",
+    "veredito": "recuperado_janela",
+    "via": "ctx",
+    "r_instalada_gold": 0.91,
+    "r_snapshot_gold": 0.58
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_6644": {
+  "arquivos": [
+   {
+    "path": "src/requests/adapters.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/adapters.py",
+    "veredito": "divergiu_parcial",
+    "via": "ctx",
+    "r_instalada_gold": 0.6,
+    "r_snapshot_gold": 0.84
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "SEM_FIX_UPSTREAM"
+ },
+ "requests_6757": {
+  "arquivos": [
+   {
+    "path": "src/requests/compat.py",
+    "instalada": "requests-2.34.2.dist-info"
+   },
+   {
+    "path": "src/requests/utils.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/compat.py",
+    "veredito": "fix_dubio",
+    "detalhe": "1ª linha casou, sequência não"
+   },
+   {
+    "path": "src/requests/utils.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/utils.py:52"
+   },
+   {
+    "path": "src/requests/utils.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/utils.py:164"
+   }
+  ],
+  "recuperaveis": 2,
+  "total_hunks": 3,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_7205": {
+  "arquivos": [
+   {
+    "path": "src/requests/utils.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/utils.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/utils.py:268"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_7309": {
+  "arquivos": [
+   {
+    "path": "src/requests/utils.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/utils.py",
+    "veredito": "fix_dubio",
+    "detalhe": "1ª linha casou, sequência não"
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "SEM_FIX_UPSTREAM"
+ },
+ "requests_7315": {
+  "arquivos": [
+   {
+    "path": "src/requests/adapters.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/adapters.py",
+    "veredito": "divergiu_parcial",
+    "via": "ctx",
+    "r_instalada_gold": 0.73,
+    "r_snapshot_gold": 0.87
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "SEM_FIX_UPSTREAM"
+ },
+ "requests_7328": {
+  "arquivos": [
+   {
+    "path": "src/requests/sessions.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/sessions.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/sessions.py:208"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_7427": {
+  "arquivos": [
+   {
+    "path": "src/requests/utils.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/utils.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/utils.py:854"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_7433": {
+  "arquivos": [
+   {
+    "path": "src/requests/models.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/models.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/models.py:599"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "requests_7502": {
+  "arquivos": [
+   {
+    "path": "src/requests/models.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/models.py",
+    "veredito": "fix_dubio",
+    "detalhe": "1ª linha casou, sequência não"
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "SEM_FIX_UPSTREAM"
+ },
+ "requests_7505": {
+  "arquivos": [
+   {
+    "path": "src/requests/_types.py",
+    "instalada": "requests-2.34.2.dist-info"
+   },
+   {
+    "path": "src/requests/models.py",
+    "instalada": "requests-2.34.2.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "src/requests/_types.py",
+    "veredito": "divergiu_parcial",
+    "via": "ctx",
+    "r_instalada_gold": 0.67,
+    "r_snapshot_gold": 0.75
+   },
+   {
+    "path": "src/requests/models.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/requests/models.py:90"
+   },
+   {
+    "path": "src/requests/models.py",
+    "veredito": "divergiu_parcial",
+    "via": "ctx",
+    "r_instalada_gold": 0.69,
+    "r_snapshot_gold": 0.94
+   },
+   {
+    "path": "src/requests/models.py",
+    "veredito": "instalada_igual_snapshot_sem_fix",
+    "via": "ctx",
+    "r_instalada_gold": 0.81,
+    "r_snapshot_gold": 0.89
+   },
+   {
+    "path": "src/requests/models.py",
+    "veredito": "divergiu_parcial",
+    "via": "ctx",
+    "r_instalada_gold": 0.8,
+    "r_snapshot_gold": 0.78
+   },
+   {
+    "path": "src/requests/models.py",
+    "veredito": "recuperado_janela",
+    "via": "ctx",
+    "r_instalada_gold": 0.9,
+    "r_snapshot_gold": 0.79
+   }
+  ],
+  "recuperaveis": 2,
+  "total_hunks": 6,
+  "nao_mapeados": [],
+  "veredito": "PARCIAL"
+ },
+ "rich_3064": {
+  "arquivos": [
+   {
+    "path": "rich/markdown.py",
+    "instalada": "rich-15.0.0.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "rich/markdown.py",
+    "veredito": "fix_dubio",
+    "detalhe": "1ª linha casou, sequência não"
+   }
+  ],
+  "recuperaveis": 0,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "SEM_FIX_UPSTREAM"
+ },
+ "rich_3469": {
+  "arquivos": [
+   {
+    "path": "rich/markdown.py",
+    "instalada": "rich-15.0.0.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "rich/markdown.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/rich/markdown.py:698"
+   }
+  ],
+  "recuperaveis": 1,
+  "total_hunks": 1,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ },
+ "rich_3772": {
+  "arquivos": [
+   {
+    "path": "rich/traceback.py",
+    "instalada": "rich-15.0.0.dist-info"
+   }
+  ],
+  "hunks": [
+   {
+    "path": "rich/traceback.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/rich/traceback.py:17"
+   },
+   {
+    "path": "rich/traceback.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/rich/traceback.py:445"
+   },
+   {
+    "path": "rich/traceback.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/rich/traceback.py:472"
+   },
+   {
+    "path": "rich/traceback.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/rich/traceback.py:495"
+   },
+   {
+    "path": "rich/traceback.py",
+    "veredito": "fix_present",
+    "onde": "site-packages/rich/traceback.py:507"
+   },
+   {
+    "path": "rich/traceback.py",
+    "veredito": "fix_dubio",
+    "detalhe": "1ª linha casou, sequência não"
+   }
+  ],
+  "recuperaveis": 5,
+  "total_hunks": 6,
+  "nao_mapeados": [],
+  "veredito": "RECUPERADO"
+ }
+}

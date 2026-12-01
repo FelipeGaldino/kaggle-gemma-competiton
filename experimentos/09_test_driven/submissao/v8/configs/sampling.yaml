@@ -1,0 +1,10 @@
+# Temperatura 1.0 (model card do Gemma 4; ablagem do forum 157: 0.4 e 1.0 empataram em 51/129,
+# 0.2 ficou em 48 — dentro do ruido, escolhemos 1.0 por coerencia com a v3). top_p 0.95.
+# thinking_budget 4096 + include_thoughts true sao ESSENCIAIS (thinking off = 23/129, forum 157).
+# Nao usar thinking_level com vLLM/LoRA (docs do harness recomendam include_thoughts+budget).
+temperature: 1.0
+top_p: 0.95
+max_output_tokens: 16384
+thinking_config:
+  thinking_budget: 4096
+  include_thoughts: true

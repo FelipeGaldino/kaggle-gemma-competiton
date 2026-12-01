@@ -1,0 +1,215 @@
+{
+ "fastapi_12942": {
+  "arquivos_alvo": [
+   "fastapi/_compat.py"
+  ],
+  "candidatos": 2,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "185cecd891ee9591fd0f3beb65b412339d152bf4",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "fastapi_5077": {
+  "arquivos_alvo": [
+   "fastapi/dependencies/utils.py"
+  ],
+  "candidatos": 61,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "1c1e584abd5cb98920bf22966f7a8b79d3ec64be",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "httpx_3672": {
+  "arquivos_alvo": [
+   "src/ahttpx/_parsers.py",
+   "src/ahttpx/_pool.py",
+   "src/ahttpx/_server.py"
+  ],
+  "candidatos": 0,
+  "containment_oracle": 0.0,
+  "containment_runtime": 0.0,
+  "commit_runtime": null,
+  "recuperado_oracle": false,
+  "recuperado_runtime": false
+ },
+ "requests_6589": {
+  "arquivos_alvo": [
+   "src/requests/utils.py"
+  ],
+  "candidatos": 16,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "3fd309a5c14e4cfbd96bea6c8e71b4958fe090bb",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_6592": {
+  "arquivos_alvo": [
+   "src/requests/status_codes.py"
+  ],
+  "candidatos": 3,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "b37878d3407995e41fd3c160fd04d5d0afda1130",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_6629": {
+  "arquivos_alvo": [
+   "src/requests/exceptions.py"
+  ],
+  "candidatos": 3,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "3ff3ff21dd45957c9e143cd500291959bb15f690",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_6644": {
+  "arquivos_alvo": [
+   "src/requests/adapters.py"
+  ],
+  "candidatos": 17,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "60389df6d69ce833164696dcf36cbb43336d3426",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_6757": {
+  "arquivos_alvo": [
+   "src/requests/compat.py",
+   "src/requests/utils.py"
+  ],
+  "candidatos": 14,
+  "containment_oracle": 0.93,
+  "containment_runtime": 0.93,
+  "commit_runtime": "4e383642a9ebb82a67eaeed199d0fbbb31991e3c",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7205": {
+  "arquivos_alvo": [
+   "src/requests/utils.py"
+  ],
+  "candidatos": 8,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7309": {
+  "arquivos_alvo": [
+   "src/requests/utils.py"
+  ],
+  "candidatos": 5,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7315": {
+  "arquivos_alvo": [
+   "src/requests/adapters.py"
+  ],
+  "candidatos": 4,
+  "containment_oracle": 0.0,
+  "containment_runtime": 0.0,
+  "commit_runtime": null,
+  "recuperado_oracle": false,
+  "recuperado_runtime": false
+ },
+ "requests_7328": {
+  "arquivos_alvo": [
+   "src/requests/sessions.py"
+  ],
+  "candidatos": 7,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "ef439eb779c1eba7cbdeeeb302b11e1e061b4b7d",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7427": {
+  "arquivos_alvo": [
+   "src/requests/utils.py"
+  ],
+  "candidatos": 3,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7433": {
+  "arquivos_alvo": [
+   "src/requests/models.py"
+  ],
+  "candidatos": 9,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "6404f345e562d962abe6700a1c357ec1e7e18232",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7502": {
+  "arquivos_alvo": [
+   "src/requests/models.py"
+  ],
+  "candidatos": 2,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "requests_7505": {
+  "arquivos_alvo": [
+   "src/requests/_types.py",
+   "src/requests/models.py"
+  ],
+  "candidatos": 1,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "rich_3064": {
+  "arquivos_alvo": [
+   "rich/markdown.py"
+  ],
+  "candidatos": 13,
+  "containment_oracle": 0.57,
+  "containment_runtime": 0.57,
+  "commit_runtime": "dbf66e8bb9d9391a268e4db8b0d3408a58a27da9",
+  "recuperado_oracle": false,
+  "recuperado_runtime": false
+ },
+ "rich_3469": {
+  "arquivos_alvo": [
+   "rich/markdown.py"
+  ],
+  "candidatos": 7,
+  "containment_oracle": 1.0,
+  "containment_runtime": 1.0,
+  "commit_runtime": "06a7555c367f10285bb86764ee3cb7e51856a694",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ },
+ "rich_3772": {
+  "arquivos_alvo": [
+   "rich/traceback.py"
+  ],
+  "candidatos": 9,
+  "containment_oracle": 0.79,
+  "containment_runtime": 0.79,
+  "commit_runtime": "0008a01d0516f59f1cba919e6ce3339972f39740",
+  "recuperado_oracle": true,
+  "recuperado_runtime": true
+ }
+}

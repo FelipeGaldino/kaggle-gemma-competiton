@@ -1,0 +1,214 @@
+[
+ {
+  "tarefa": "fastapi_12942",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 4,
+  "dels": 0,
+  "vazio": false
+ },
+ {
+  "tarefa": "fastapi_5077",
+  "label": true,
+  "score": 9.0,
+  "violacoes": [
+   "1 churn de def"
+  ],
+  "n_files": 1,
+  "adds": 11,
+  "dels": 2,
+  "vazio": false
+ },
+ {
+  "tarefa": "httpx_3672",
+  "label": false,
+  "score": 0.0,
+  "violacoes": [
+   "5 arquivos",
+   "2 import(s) novo(s)",
+   "63 adds",
+   "6 churn de def"
+  ],
+  "n_files": 5,
+  "adds": 63,
+  "dels": 15,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_6589",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 3,
+  "dels": 0,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_6592",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 1,
+  "dels": 1,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_6629",
+  "label": true,
+  "score": 9.0,
+  "violacoes": [
+   "1 churn de def"
+  ],
+  "n_files": 1,
+  "adds": 7,
+  "dels": 0,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_6644",
+  "label": true,
+  "score": 9.0,
+  "violacoes": [
+   "1 import(s) novo(s)"
+  ],
+  "n_files": 1,
+  "adds": 6,
+  "dels": 0,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_6757",
+  "label": false,
+  "score": 3.4,
+  "violacoes": [
+   "tests/CI",
+   "2 arquivos",
+   "26 adds"
+  ],
+  "n_files": 2,
+  "adds": 26,
+  "dels": 2,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7205",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 9,
+  "dels": 1,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7309",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 1,
+  "dels": 2,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7315",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 0,
+  "dels": 2,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7328",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 7,
+  "dels": 3,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7427",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 9,
+  "dels": 1,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7433",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 3,
+  "dels": 3,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7502",
+  "label": true,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 3,
+  "dels": 1,
+  "vazio": false
+ },
+ {
+  "tarefa": "requests_7505",
+  "label": true,
+  "score": 6.3,
+  "violacoes": [
+   "2 arquivos",
+   "1 import(s) novo(s)",
+   "17 adds",
+   "1 churn de def"
+  ],
+  "n_files": 2,
+  "adds": 17,
+  "dels": 5,
+  "vazio": false
+ },
+ {
+  "tarefa": "rich_3064",
+  "label": false,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 8,
+  "dels": 9,
+  "vazio": false
+ },
+ {
+  "tarefa": "rich_3469",
+  "label": false,
+  "score": 10.0,
+  "violacoes": [],
+  "n_files": 1,
+  "adds": 1,
+  "dels": 1,
+  "vazio": false
+ },
+ {
+  "tarefa": "rich_3772",
+  "label": null,
+  "score": 9.7,
+  "violacoes": [
+   "18 adds"
+  ],
+  "n_files": 1,
+  "adds": 18,
+  "dels": 0,
+  "vazio": false
+ }
+]

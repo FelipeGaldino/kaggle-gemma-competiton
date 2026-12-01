@@ -1,0 +1,35 @@
+# venv / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.archify/
+
+# segredos
+.env
+*.token
+
+# dados pesados da competição / regeneráveis (não versionar)
+data-tests/snapshots/
+data-tests/tasks.jsonl
+experimentos/comum/dados/
+experimentos/comum/artefatos/
+experimentos/comum/harness/
+experimentos/comum/oracle_bundles/
+experimentos/comum/repos_dominio/
+experimentos/comum/repos_filtrados/
+experimentos/07_rlvr/dados/
+experimentos/03_opencode/externo/
+
+# resultados de execução (pesados/regeneráveis)
+experimentos/10_esteira_harness/resultados/
+experimentos/09_test_driven/execucoes/
+experimentos/09_test_driven/verificacoes/
+experimentos/09_test_driven/dados_diagnostico/
+*.log
+
+# repos externos embutidos
+experimentos/04_nova_solucao/repos_estudados/
+experimentos/07_rlvr/repos_estudados/
+*.safetensors
+experimentos/07_rlvr/variantes/

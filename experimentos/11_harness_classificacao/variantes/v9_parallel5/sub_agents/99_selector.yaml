@@ -1,0 +1,19 @@
+name: synthesizer_selector
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Sintetiza as 5 hipoteses, escolhe uma, aplica o patch, testa e submete. UNICO escritor.
+instruction: !include ../prompts/selector.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+output_key: decision
+include_contents: default
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+generate_content_config: !include ../configs/sampling.yaml

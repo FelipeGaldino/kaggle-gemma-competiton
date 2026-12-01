@@ -1,0 +1,12 @@
+name: investigador_3
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Investigador read-only 3.
+instruction: !include ../prompts/inv3.md
+tools:
+  - run_command
+  - read_file
+output_key: hyp_3
+include_contents: none
+disallow_transfer_to_parent: true
+disallow_transfer_to_peers: true
+generate_content_config: !include ../configs/sampling.yaml

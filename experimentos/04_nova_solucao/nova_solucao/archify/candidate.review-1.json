@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": { "mode": "auto" },
+  "meta": {
+    "title": "Nova Solução v0.1 — agente SWE próprio (nova_solucao/)",
+    "subtitle": "Loop próprio em Python com as lições provadas: aider (edição validada), pr-agent (revisor), superpowers (disciplina), trae (trajetória) e swe-kit (orçamento em 2 fases)",
+    "output": "nova_solucao/archify/arquitetura-v01.html",
+    "quality_profile": "showcase",
+    "locale": "pt-BR"
+  },
+  "components": [
+    { "id": "rodar", "type": "backend", "label": "rodar.py", "sublabel": "CLI · N agentes paralelos · placar" },
+    { "id": "agente", "type": "backend", "label": "agente.py", "sublabel": "1 agente por tarefa · snapshot limpo" },
+    { "id": "loop", "type": "backend", "label": "loop.py", "sublabel": "chat→tool→chat · orçamento 2 fases · anti-repetição" },
+    { "id": "tools", "type": "backend", "label": "tools.py", "sublabel": "shell · read · write · edit · status", "tag": "aider: count==1" },
+    { "id": "revisor", "type": "backend", "label": "revisor.py", "sublabel": "pr-agent · só linhas + · máx 2 passadas" },
+    { "id": "prompts", "type": "backend", "label": "prompts/system.md", "sublabel": "5 fases · evidência antes de afirmação" },
+    { "id": "trajetoria", "type": "database", "label": "trajetoria.py", "sublabel": "JSONL por passo · export LoRA (M5)" },
+    { "id": "config", "type": "backend", "label": "config.py", "sublabel": "endpoint/chave/budgets por env" },
+    { "id": "glm", "type": "external", "label": "GLM (zcoding)", "sublabel": "OpenAI-compatível · tool_calls nativo" },
+    { "id": "dados", "type": "database", "label": "dados/", "sublabel": "tasks.jsonl + snapshots .tgz" },
+    { "id": "juiz", "type": "backend", "label": "verificar_patch.py", "sublabel": "juiz único: f2p completo + 0 regressões" },
+    { "id": "placar", "type": "database", "label": "resumo.json", "sublabel": "placar · melhor patch por tarefa" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "linha nova · nova_solucao/", "wraps": ["rodar", "agente", "loop", "tools", "revisor", "prompts", "trajetoria", "config"] },
+    { "kind": "region", "label": "compartilhado com a linha velha", "wraps": ["dados", "juiz"] }
+  ],
+  "connections": [
+    { "id": "rodar-agente", "from": "rodar", "to": "agente", "label": "1 tarefa × N agentes" },
+    { "id": "agente-dados", "from": "agente", "to": "dados", "label": "extrai snapshot" },
+    { "id": "agente-loop", "from": "agente", "to": "loop", "label": "executa" },
+    { "id": "loop-prompts", "from": "loop", "to": "prompts", "label": "prompt de sistema" },
+    { "id": "loop-tools", "from": "loop", "to": "tools", "label": "tool call" },
+    { "id": "loop-glm", "from": "loop", "to": "glm", "label": "chat (tool_calls)", "variant": "emphasis" },
+    { "id": "loop-trajetoria", "from": "loop", "to": "trajetoria", "label": "grava cada passo" },
+    { "id": "config-loop", "from": "config", "to": "loop", "label": "budgets · endpoint" },
+    { "id": "agente-revisor", "from": "agente", "to": "revisor", "label": "patch completo → revisão" },
+    { "id": "revisor-loop", "from": "revisor", "to": "loop", "label": "problemas → 1 rodada de reparo", "variant": "dashed" },
+    { "id": "agente-rodar", "from": "agente", "to": "rodar", "label": "patch" },
+    { "id": "rodar-juiz", "from": "rodar", "to": "juiz", "label": "veredito robusto" },
+    { "id": "juiz-dados", "from": "juiz", "to": "dados", "label": "test_patch oficial" },
+    { "id": "rodar-placar", "from": "rodar", "to": "placar", "label": "escreve" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Lições nos módulos", "items": [
+      "aider: o harness valida count(old)==1 antes de aplicar o edit",
+      "pr-agent: revisor julga só as linhas + e quebras reais",
+      "superpowers: evidência antes de afirmação; debug de 1 hipótese",
+      "trae: loop próprio com trajetória em arquivo (JSONL)",
+      "swe-kit: orçamento em 2 fases (explorar 15 / trabalhar 15)"
+    ] },
+    { "dot": "rose", "title": "Regras duras", "items": [
+      "Guard: agente nunca toca testes/ ou configs de runner",
+      "Patch vazio é falha do run, não resultado",
+      "Offline exceto a API do LLM; relógio único de 7 min",
+      "Linha velha congelada: o juiz e os dados são compartilhados"
+    ] }
+  ]
+}

@@ -1,0 +1,23 @@
+# v11: evolucao 100% generalizavel da v8 (sem vazar dados, funciona em qualquer repo Python).
+# Deltas medidos sobre v8 (mantendo 30 chamadas / 7 min validados pelo E2):
+#   1. Toolkit deterministico instalado em .git/agent/ a ZERO chamadas extras de setup:
+#      - context.py: call-sites/irmas (C6) + teste vizinho + git log (few-shot gratis)
+#      - gate.py: sintaxe + RED-before/GREEN-after + content gate (anti-S4) +
+#        guardiao de propriedades (E5) + best-so-far automatico (E2) + pick (C4).
+#   2. Prompt corrigido: remove instrucao equivocada de docs_src (rel. 04: 87,6% e src),
+#      exige repro que falha pre-fix + caso adversario N>=2 (anti-S1/S2/S5).
+name: swe_v11_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: main_lora
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+skills:
+  - skills/robust-edit
+  - skills/repo-index
+generate_content_config: !include configs/sampling.yaml

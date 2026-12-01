@@ -1,0 +1,17 @@
+# v9_parallel5 — a proposta "5 investigadores em paralelo" no maximo que o scorer aceita.
+# Estrutura: scout (indexa) -> ParallelAgent com 5 hipoteses READ-ONLY -> sintetizador/seletor (unico escritor).
+# Evidencia que limita (ver RELATORIO_5_INVESTIGADORES.md):
+#   - ParallelAgent EXECUTA no google-adk 1.39.1 (testado: 2 ramos em 0,31s), mas o host diz
+#     "we don't support parallel calls" (forum 349) = serving sem concorrencia => 5 ramos = 5x fila, MESMO relogio.
+#   - Orcamento e GLOBAL (um EvaluationBudget por tarefa; sem orcamento por agente).
+#   - Excecao num ramo cancela os irmaos (ExceptionGroup do TaskGroup).
+#   - Nudge reinicia a arvore do estagio 1 (is_resumable=False).
+#   - submit_patch unico: ultima chamada vence; so o sintetizador escreve.
+#NAO MEDIDO. Testar na esteira contra v9_harness antes de qualquer envio.
+agent_class: SequentialAgent
+name: swe_v9_parallel5
+description: Cinco investigadores read-only em paralelo + sintetizador unico escritor.
+sub_agents:
+  - config_path: sub_agents/00_scout.yaml
+  - config_path: sub_agents/01_paralelo5.yaml
+  - config_path: sub_agents/99_selector.yaml
